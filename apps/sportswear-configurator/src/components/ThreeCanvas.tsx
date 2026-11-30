@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
+import { reaction } from 'mobx';
 import { ThreeViewer, EnvironmentPlugin, OrbitControlsPlugin, CenterModelPlugin, ViewerStore, StatsPlugin, useViewerStore } from '@trikomi/core';
 import { useConfigStore } from '../store/ConfiguratorStore';
 import { SportswearConfigurator, type SportswearModelDef } from '@trikomi/core/sportswear';
@@ -77,6 +78,24 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
     dom.addEventListener('pointerup', handleGlobalPointerUp);
     dom.addEventListener('pointercancel', handleGlobalPointerUp);
 
+    // Keep a consistent, slightly closer camera distance across initial fit and all view switches
+    const FIT_DIST = 1.3;
+    const applyConsistentZoom = () => {
+      const cam = viewer.camera;
+      const orbit = viewer.getPlugin(OrbitControlsPlugin);
+      const target = orbit && orbit.controls ? orbit.controls.target.clone() : cam.position.clone().set(0, 0, 0);
+      const dir = cam.position.clone().sub(target);
+      if (dir.lengthSq() === 0) return;
+      dir.normalize().multiplyScalar(FIT_DIST);
+      cam.position.copy(target.clone().add(dir));
+      if (orbit && orbit.controls) orbit.controls.update();
+    };
+    // Registered after the configurator's own reactions, so they run after the SDK applies its fixed view position
+    const zoomDisposers = [
+      reaction(() => configStore.viewTrigger, (t) => { if (t) applyConsistentZoom(); }),
+      reaction(() => configStore.isLoading, (loading) => { if (!loading) applyConsistentZoom(); }),
+    ];
+
     const currentModelDef = AVAILABLE_MODELS[0];
     const url = contextStore?.options?.model || currentModelDef.url;
     const svgUrl = currentModelDef.svg;
@@ -89,6 +108,7 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
       configStore.onLogosChanged = undefined;
       dom.removeEventListener('pointerup', handleGlobalPointerUp);
       dom.removeEventListener('pointercancel', handleGlobalPointerUp);
+      zoomDisposers.forEach(d => d());
       configurator.dispose();
       viewer.dispose();
     };

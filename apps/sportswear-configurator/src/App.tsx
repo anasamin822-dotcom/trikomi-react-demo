@@ -13,9 +13,9 @@ import './app.css';
 const A = import.meta.env.BASE_URL + 'assets/';
 const SWATCHES = ['#0a0a0f', '#f1f1f1', '#7c3aed', '#4f46e5', '#22c8f0', '#f472b6'];
 const FABRICS = [
-  { id: 'mesh', label: 'Mesh', note: 'Breathable' },
-  { id: 'knit', label: 'Knit', note: 'Textured' },
-  { id: 'smooth', label: 'Smooth', note: 'Sleek' },
+  { id: 'mesh', label: 'Mesh', note: 'Breathable', img: 'fabric-mesh.jpg' },
+  { id: 'knit', label: 'Knit', note: 'Textured', img: 'fabric-knit.jpg' },
+  { id: 'smooth', label: 'Smooth', note: 'Sleek', img: 'fabric-smooth.jpg' },
 ] as const;
 const VIEWS = [['front', 'Front'], ['back', 'Back'], ['left', 'Left'], ['right', 'Right']] as const;
 // Row -> layer, same mapping verified from the live SDK colour order.
@@ -78,7 +78,7 @@ const App = observer(() => {
         <h4>Fabric</h4>
         <div className="fabrics">
           {FABRICS.map(f => (
-            <button key={f.id} className={store.fabricType === f.id ? 'sel' : ''} onClick={() => store.setFabricType(f.id)}>
+            <button key={f.id} className={store.fabricType === f.id ? 'sel' : ''} onClick={() => store.setFabricType(f.id)} style={{ backgroundImage: `linear-gradient(rgba(5,8,20,.12),rgba(5,8,20,.58)), url(${A + f.img})` }}>
               <b>{f.label}</b><small>{f.note}</small>
             </button>
           ))}
