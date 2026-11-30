@@ -55,7 +55,7 @@ button{font-family:inherit}
 .drag{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:13px;color:#c3c6dd;pointer-events:none}
 .carousel-arrow{background:rgba(18,24,48,.8);border-color:rgba(255,255,255,.14);color:#fff}
 .carousel-arrow:hover{background:#1b2a55}
-.carousel-arrow.left{left:70px}
+.carousel-arrow.left{left:20px}
 
 .info{grid-area:info;margin-top:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding-top:clamp(20px,5vh,56px);display:flex;flex-direction:column;scrollbar-width:none}
 .eyebrow{font:italic 700 22px 'Exo 2',sans-serif;letter-spacing:.3em;color:#a78bfa;white-space:nowrap}
@@ -105,7 +105,7 @@ button{font-family:inherit}
   .info .sub,.info .bar,.info .fabric,.info .feat,.eyebrow{display:none}
   .info h1{font-size:24px;margin:0}
   .cta{margin:0;padding:10px 0 0}.add{height:54px;font-size:16px;max-width:none;width:100%}
-  .carousel-arrow.left{left:68px}
+  .carousel-arrow.left{left:20px}
 }
 /* Tablet portrait: stage on top, controls below */
 @media (max-width:900px) and (min-width:761px){
