@@ -5,15 +5,10 @@ import { MobileConfigDock } from './components/MobileConfigDock';
 import { OrderFormModal } from './components/OrderFormModal';
 import { DesignDialog } from './components/DesignDialog';
 import { useConfigStore } from './store/ConfiguratorStore';
-import { DiamondIcon } from './components/icons';
-import { Icon3D, G } from './components/Icon3D';
-import { ColorTabs } from './components/ColorPicker';
+import { CartIcon, CubeIcon, ShirtIcon, ImageIcon, DiamondIcon, FeatureIcons } from './components/icons';
 import './fonts.css';
 import './index.css';
 import './app.css';
-import './icons3d.css';
-import './glass-navy.css';
-import './fit.css';
 
 const A = import.meta.env.BASE_URL + 'assets/';
 const SWATCHES = ['#0a0a0f', '#f1f1f1', '#7c3aed', '#4f46e5', '#22c8f0', '#f472b6'];
@@ -52,30 +47,42 @@ const App = observer(() => {
           ))}
         </div>
 
-        <div className="pcol">
         <h4>Pick Colors</h4>
-        <ColorTabs modelIndex={modelIndex} />
+        <div className="layers">
+          {store.parts.length === 0 && <div className="muted">Loading layers…</div>}
+          {store.parts.map((p, i) => (
+            <div className="colors" key={p.id}>
+              <label>Layer {i + 1}</label>
+              <div className="dots">
+                {SWATCHES.map(c => (
+                  <span key={c} role="button" aria-label={`Layer ${i + 1} ${c}`} className={`dot${p.color.toLowerCase() === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => { store.setActivePart(p.id); store.setPartColor(p.id, c); }} />
+                ))}
+                <label className="dot picker" title="Custom colour" style={SWATCHES.includes(p.color.toLowerCase()) ? undefined : { background: p.color }}>
+                  {SWATCHES.includes(p.color.toLowerCase()) ? '＋' : ''}
+                  <input type="color" value={p.color} onChange={e => { store.setActivePart(p.id); store.setPartColor(p.id, e.target.value); }} />
+                </label>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="pcol">
 
         <h4>Fabric</h4>
         <div className="fabrics">
           {FABRICS.map(f => (
             <button key={f.id} className={store.fabricType === f.id ? 'sel' : ''} onClick={() => store.setFabricType(f.id)}>
-              <Icon3D size={36} hue={f.id === 'mesh' ? 'cyan' : f.id === 'knit' ? 'pink' : 'amber'}>{G[f.id as 'mesh' | 'knit' | 'smooth']}</Icon3D><span className="fab-txt"><b>{f.label}</b><small>{f.note}</small></span>
+              <b>{f.label}</b><small>{f.note}</small>
             </button>
           ))}
         </div>
 
         <h4>Add Text &amp; Logo</h4>
-        <button className="addtext" onClick={() => setDlg(true)}><Icon3D size={40} hue="violet">{G.text}</Icon3D><Icon3D size={40} hue="cyan">{G.image}</Icon3D><span>{items ? `Text & Logo (${items})` : 'Add Text & Logo'}</span><em>›</em></button>
-        </div>
+        <button className="addtext" onClick={() => setDlg(true)}><b>T</b><u /><ImageIcon /><span>{items ? `Text & Logo (${items})` : 'Add Text & Logo'}</span><em>›</em></button>
       </aside>
 
       <main className="stage">
         <div className="views" aria-label="Camera views">
           {VIEWS.map(([v, l]) => (
-            <button key={v} className={v === view ? 'on' : ''} onClick={() => changeView(v)}><Icon3D size={34} hue={v === 'front' ? 'violet' : v === 'back' ? 'cyan' : v === 'left' ? 'pink' : 'amber'}>{v === 'front' ? G.cube : v === 'back' ? G.shirtBack : v === 'right' ? G.shirtSideR : G.shirtSide}</Icon3D>{l}</button>
+            <button key={v} className={v === view ? 'on' : ''} onClick={() => changeView(v)}>{v === 'front' ? <CubeIcon /> : <ShirtIcon />}{l}</button>
           ))}
         </div>
         <div className="canvas-host"><ThreeCanvas modelIndex={modelIndex} onModelChange={setModelIndex} /></div>
@@ -89,14 +96,14 @@ const App = observer(() => {
         <div className="fabric"><img src={`${A}fabric.jpg`} alt="" /><div className="tag"><DiamondIcon />Premium Performance Fabric</div></div>
         <ul className="feat">
           {([['lightweight', 'Ultra', 'Lightweight'], ['breathable', 'Breathable', 'Fabric'], ['stretch', '4-Way', 'Stretch'], ['wicking', 'Moisture', 'Wicking']] as const).map(([k, a, b]) => (
-            <li key={k}><Icon3D size={46} hue={k === 'lightweight' ? 'violet' : k === 'breathable' ? 'cyan' : k === 'stretch' ? 'pink' : 'amber'}>{G[k === 'lightweight' ? 'feather' : k === 'breathable' ? 'waves' : k === 'stretch' ? 'stretch' : 'drop']}</Icon3D>{a}<br />{b}</li>))}
+            <li key={k}>{FeatureIcons[k]}{a}<br />{b}</li>))}
         </ul>
         <div className="cta">
-          <button className="add" onClick={finish}><Icon3D size={34} hue="cyan">{G.doc}</Icon3D>Generate Order Form</button>
+          <button className="add" onClick={finish}><CartIcon />Generate Order Form</button>
         </div>
       </section>
 
-      <div className="mobile-only"><MobileConfigDock modelIndex={modelIndex} /></div>
+      <div className="mobile-only"><MobileConfigDock /></div>
       {dlg && <DesignDialog onClose={() => setDlg(false)} />}
       <OrderFormModal />
     </div>
