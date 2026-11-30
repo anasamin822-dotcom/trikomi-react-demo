@@ -18,12 +18,18 @@ const FABRICS = [
   { id: 'smooth', label: 'Smooth', note: 'Sleek' },
 ] as const;
 const VIEWS = [['front', 'Front'], ['back', 'Back'], ['left', 'Left'], ['right', 'Right']] as const;
+// Row -> layer, same mapping verified from the live SDK colour order.
+// Rugby: body = layer 3, wide bands = layer 2, thin lines/cuffs = layer 1.
+// Basketball/Soccer: body = layer 2, bands = layer 1, thin lines/trim = layer 3.
+const ROW_LABELS = ['Jersey', 'Strips 1', 'Strips 2'];
+const MODEL_ROW_LAYER = [[2, 1, 0], [1, 0, 2], [1, 0, 2]];
 
 const App = observer(() => {
   const store = useConfigStore();
   const [modelIndex, setModelIndex] = useState(0);
   const [dlg, setDlg] = useState(false);
   const [view, setView] = useState<(typeof VIEWS)[number][0]>('front');
+  const [panelOpen, setPanelOpen] = useState(true);
 
 
   const changeView = (v: typeof view) => { setView(v); store.triggerViewChange(v); };
@@ -31,13 +37,16 @@ const App = observer(() => {
   const items = store.logos.length;
 
   return (
-    <div className="app">
+    <div className={`app${panelOpen ? '' : ' pclosed'}`}>
       <header className="top">
         <div className="brand"><img src={`${A}trikomi-logo.png`} alt="TRIKOMI" /><span>TRIKOMI</span></div>
         <nav><a className="on">Configurator</a></nav>
       </header>
 
       <aside className="panel">
+        <button className="ptoggle in" onClick={() => setPanelOpen(false)} aria-label="Hide panel" title="Hide panel">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
         <h3>Choose Style</h3>
         <div className="styles">
           {AVAILABLE_MODELS.map((m, i) => (
@@ -50,9 +59,9 @@ const App = observer(() => {
         <h4>Pick Colors</h4>
         <div className="layers">
           {store.parts.length === 0 && <div className="muted">Loading layers…</div>}
-          {store.parts.map((p, i) => (
+          {(store.parts.length === 3 ? (MODEL_ROW_LAYER[modelIndex] || [2, 1, 0]).map(li => store.parts[li]) : store.parts).map((p, i) => (
             <div className="colors" key={p.id}>
-              <label>Layer {i + 1}</label>
+              <label>{store.parts.length === 3 ? ROW_LABELS[i] : `Layer ${i + 1}`}</label>
               <div className="dots">
                 {SWATCHES.map(c => (
                   <span key={c} role="button" aria-label={`Layer ${i + 1} ${c}`} className={`dot${p.color.toLowerCase() === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => { store.setActivePart(p.id); store.setPartColor(p.id, c); }} />
@@ -80,6 +89,11 @@ const App = observer(() => {
       </aside>
 
       <main className="stage">
+        {!panelOpen && (
+          <button className="ptoggle out" onClick={() => setPanelOpen(true)} aria-label="Show panel" title="Show panel">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+        )}
         <div className="views" aria-label="Camera views">
           {VIEWS.map(([v, l]) => (
             <button key={v} className={v === view ? 'on' : ''} onClick={() => changeView(v)}>{v === 'front' ? <CubeIcon /> : <ShirtIcon />}{l}</button>
