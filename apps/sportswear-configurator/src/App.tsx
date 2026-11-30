@@ -100,10 +100,6 @@ const App = observer(() => {
                 {SWATCHES.map(c => (
                   <span key={c} role="button" aria-label={`Layer ${i + 1} ${c}`} className={`dot${p.color.toLowerCase() === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => { store.setActivePart(p.id); store.setPartColor(p.id, c); }} />
                 ))}
-                <label className="dot picker" title="Custom colour" style={SWATCHES.includes(p.color.toLowerCase()) ? undefined : { background: p.color }}>
-                  {SWATCHES.includes(p.color.toLowerCase()) ? '＋' : ''}
-                  <input type="color" value={p.color} onChange={e => { store.setActivePart(p.id); store.setPartColor(p.id, e.target.value); }} />
-                </label>
               </div>
             </div>
           ))}
