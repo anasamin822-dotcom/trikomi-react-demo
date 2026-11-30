@@ -85,7 +85,7 @@ export class ConfiguratorStore {
 
   setPartsFromColors(colors: string[]) {
     // Premium default color palette
-    const premiumPalette = ['#0a0a0f', '#f472b6', '#4f46e5', '#0A1128', '#780000'];
+    const premiumPalette = ['#1A1A1A', '#D4AF37', '#F0F0F0', '#0A1128', '#780000'];
     
     this.parts = colors.map((colorHex, index) => ({
       id: `part-${index}`,
