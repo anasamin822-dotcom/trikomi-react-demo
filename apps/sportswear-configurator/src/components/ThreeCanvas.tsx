@@ -17,6 +17,8 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
   const containerRef = useRef<HTMLDivElement>(null);
   const configuratorRef = useRef<SportswearConfigurator | null>(null);
   const isInitialRef = useRef(true);
+  const modelIndexRef = useRef(modelIndex);
+  modelIndexRef.current = modelIndex;
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -44,6 +46,20 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
 
     const configurator = new SportswearConfigurator(viewer, configStore, texBase);
     configuratorRef.current = configurator;
+
+    // App-side workaround (SDK files untouched): the SDK's WASM replaceSvgColors path silently keeps
+    // the original SVG colours once the secure module finishes initialising (known bug, disclosed in PR #15),
+    // which hides colour choices and the black/pink/blue default on most loads and every model switch.
+    // Route colour updates through the compositor's own local replacement, which is correct.
+    const compositor = configurator.compositor as any;
+    compositor.updateColors = async (map: Record<string, string>) => {
+      if (!compositor.originalSvgText) return;
+      const json = JSON.stringify(map);
+      if (compositor.lastColorsStr === json) return;
+      compositor.lastColorsStr = json;
+      compositor.currentSvgText = compositor.localUpdateColors(map);
+      await compositor.updateSvgBaseTexture();
+    };
 
     // React application bridge: sync store updates to GPU compositor
     configStore.onLogoTransform = (id, transform) => {
@@ -96,6 +112,19 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
       reaction(() => configStore.isLoading, (loading) => { if (!loading) applyConsistentZoom(); }),
     ];
 
+    // Default jersey colours matched to his reference jersey (black / blue / violet). Applied per model because the
+    // body/bands/lines layer order differs (rugby body=2, basketball/soccer body=1).
+    const DEFAULT_ROW_COLORS = ['#0a0a0f', '#3d65d7', '#8b3cf0']; // rows: Jersey, Strips 1, Strips 2 - sampled from his reference jersey (black body, blue bands, violet trim)
+    const MODEL_ROW_LAYER = [[2, 1, 0], [1, 0, 2], [1, 0, 2]];
+    const defaultsDisposer = reaction(() => configStore.parts, (parts) => {
+      if (!parts || parts.length !== 3) return;
+      const rowLayer = MODEL_ROW_LAYER[modelIndexRef.current] || [2, 1, 0];
+      DEFAULT_ROW_COLORS.forEach((c, row) => {
+        const part = parts[rowLayer[row]];
+        if (part && part.color.toLowerCase() !== c) configStore.setPartColor(part.id, c);
+      });
+    });
+
     const currentModelDef = AVAILABLE_MODELS[0];
     const url = contextStore?.options?.model || currentModelDef.url;
     const svgUrl = currentModelDef.svg;
@@ -109,6 +138,7 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
       dom.removeEventListener('pointerup', handleGlobalPointerUp);
       dom.removeEventListener('pointercancel', handleGlobalPointerUp);
       zoomDisposers.forEach(d => d());
+      defaultsDisposer();
       configurator.dispose();
       viewer.dispose();
     };
@@ -133,29 +163,6 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <div ref={containerRef} className="viewer-box" style={{ width: "100%", height: "100%" }} />
 
-      {/* Left Carousel Arrow */}
-      <button
-        className="carousel-arrow left"
-        onClick={() => onModelChange(modelIndex > 0 ? modelIndex - 1 : AVAILABLE_MODELS.length - 1)}
-        aria-label="Previous Model"
-        title={AVAILABLE_MODELS[(modelIndex > 0 ? modelIndex - 1 : AVAILABLE_MODELS.length - 1)].name}
-      >
-        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-      </button>
-
-      {/* Right Carousel Arrow */}
-      <button
-        className="carousel-arrow right"
-        onClick={() => onModelChange(modelIndex < AVAILABLE_MODELS.length - 1 ? modelIndex + 1 : 0)}
-        aria-label="Next Model"
-        title={AVAILABLE_MODELS[(modelIndex < AVAILABLE_MODELS.length - 1 ? modelIndex + 1 : 0)].name}
-      >
-        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
-      </button>
     </div>
   );
 });

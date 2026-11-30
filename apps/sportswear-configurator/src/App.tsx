@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { ThreeCanvas, AVAILABLE_MODELS } from './components/ThreeCanvas';
 import { MobileConfigDock } from './components/MobileConfigDock';
@@ -23,6 +23,7 @@ const VIEWS = [['front', 'Front'], ['back', 'Back'], ['left', 'Left'], ['right',
 // Basketball/Soccer: body = layer 2, bands = layer 1, thin lines/trim = layer 3.
 const ROW_LABELS = ['Jersey', 'Strips 1', 'Strips 2'];
 const MODEL_ROW_LAYER = [[2, 1, 0], [1, 0, 2], [1, 0, 2]];
+const DEFAULT_ROW_COLORS = ['#0a0a0f', '#3d65d7', '#8b3cf0']; // reference jersey: black body, blue bands, violet trim
 
 const App = observer(() => {
   const store = useConfigStore();
@@ -30,9 +31,42 @@ const App = observer(() => {
   const [dlg, setDlg] = useState(false);
   const [view, setView] = useState<(typeof VIEWS)[number][0]>('front');
   const [panelOpen, setPanelOpen] = useState(true);
+  const stageRef = useRef<HTMLElement | null>(null);
+  const flipFrom = useRef(0);
+  const togglePanel = (open: boolean) => {
+    if (stageRef.current) flipFrom.current = stageRef.current.getBoundingClientRect().left;
+    setPanelOpen(open);
+  };
+  // FLIP: after the panel opens/closes, glide the stage (jersey, view bar, ring) from its old
+  // position to the new one instead of jumping.
+  useEffect(() => {
+    const el = stageRef.current;
+    const before = flipFrom.current;
+    flipFrom.current = 0;
+    if (!el || !before) return;
+    const after = el.getBoundingClientRect().left;
+    const dx = before - after;
+    if (!dx) return;
+    el.style.transition = 'none';
+    el.style.transform = `translateX(${dx}px)`;
+    requestAnimationFrame(() => {
+      el.style.transition = 'transform .45s ease';
+      el.style.transform = '';
+      window.setTimeout(() => { el.style.transition = ''; }, 500);
+    });
+  }, [panelOpen]);
 
 
   const changeView = (v: typeof view) => { setView(v); store.triggerViewChange(v); };
+  const resetDesign = () => {
+    if (store.parts.length === 3) {
+      const rowLayer = MODEL_ROW_LAYER[modelIndex] || [2, 1, 0];
+      DEFAULT_ROW_COLORS.forEach((c, row) => store.setPartColor(store.parts[rowLayer[row]].id, c));
+    }
+    store.clearLogos();
+    store.setFabricType('mesh');
+    changeView('front');
+  };
   const finish = () => { store.triggerGenerateScreenshots(); store.setShowOrderForm(true); };
   const items = store.logos.length;
 
@@ -44,7 +78,7 @@ const App = observer(() => {
       </header>
 
       <aside className="panel">
-        <button className="ptoggle in" onClick={() => setPanelOpen(false)} aria-label="Hide panel" title="Hide panel">
+        <button className="ptoggle in" onClick={() => togglePanel(false)} aria-label="Hide panel" title="Hide panel">
           <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
         <h3>Choose Style</h3>
@@ -86,11 +120,15 @@ const App = observer(() => {
 
         <h4>Add Text &amp; Logo</h4>
         <button className="addtext" onClick={() => setDlg(true)}><b>T</b><u /><ImageIcon /><span>{items ? `Text & Logo (${items})` : 'Add Text & Logo'}</span><em>›</em></button>
+        <button className="reset" onClick={resetDesign}>
+          <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
+          Reset Design
+        </button>
       </aside>
 
-      <main className="stage">
+      <main className="stage" ref={stageRef}>
         {!panelOpen && (
-          <button className="ptoggle out" onClick={() => setPanelOpen(true)} aria-label="Show panel" title="Show panel">
+          <button className="ptoggle out" onClick={() => togglePanel(true)} aria-label="Show panel" title="Show panel">
             <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
           </button>
         )}

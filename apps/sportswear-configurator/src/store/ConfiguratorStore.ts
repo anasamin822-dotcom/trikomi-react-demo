@@ -85,7 +85,7 @@ export class ConfiguratorStore {
 
   setPartsFromColors(colors: string[]) {
     // Premium default color palette
-    const premiumPalette = ['#1A1A1A', '#D4AF37', '#F0F0F0', '#0A1128', '#780000'];
+    const premiumPalette = ['#0a0a0f', '#3d65d7', '#8b3cf0', '#0A1128', '#780000'];
     
     this.parts = colors.map((colorHex, index) => ({
       id: `part-${index}`,
@@ -163,6 +163,14 @@ export class ConfiguratorStore {
 
   setSelectedText(id: string | null) {
     this.setSelectedLogo(id);
+  }
+
+  clearLogos() {
+    this.logos = [];
+    this.selectedLogoId = null;
+    if (this.onLogosChanged) {
+      this.onLogosChanged();
+    }
   }
 
   setPartColor(id: string, color: string) {
