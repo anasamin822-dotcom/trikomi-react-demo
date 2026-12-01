@@ -119,15 +119,12 @@ export const MobileConfigDock: React.FC<{ modelIndex?: number }> = observer(({ m
           {/* 1. COLOR PANEL: Base and Accent rows like the mockup */}
           {activePanel === 'color' && (
             <div className="tooltip-color-wrap">
-              {([['Base', BASE_COLORS, 0], ['Accent', ACCENT_COLORS, 1]] as const).map(([label, colors, row]) => (
+              {([['Base', BASE_COLORS, 0], ['Accent', ACCENT_COLORS, 1], ['Trim', ACCENT_COLORS, 2]] as const).map(([label, colors, row]) => (
                 <div className="swatch-ribbon" key={label} style={{ alignItems: 'center' }}>
                   <span style={{ fontSize: 12, color: '#d5d7ea', width: 46, flex: 'none' }}>{label}</span>
                   {colors.map(hex => {
                     const rowLayer = MODEL_ROW_LAYER[modelIndex] || [2, 1, 0];
-                    const bodyPart = configStore.parts[rowLayer[0]];
-                    const isSelected = row === 0
-                      ? bodyPart?.color.toLowerCase() === hex.toLowerCase()
-                      : configStore.parts[rowLayer[1]]?.color.toLowerCase() === hex.toLowerCase();
+                    const isSelected = configStore.parts[rowLayer[row]]?.color.toLowerCase() === hex.toLowerCase();
                     return (
                       <button
                         key={hex}
@@ -136,12 +133,7 @@ export const MobileConfigDock: React.FC<{ modelIndex?: number }> = observer(({ m
                         title={`${label} ${hex}`}
                         onClick={() => {
                           if (configStore.parts.length !== 3) return;
-                          if (row === 0) {
-                            configStore.setPartColor(configStore.parts[rowLayer[0]].id, hex);
-                          } else {
-                            configStore.setPartColor(configStore.parts[rowLayer[1]].id, hex);
-                            configStore.setPartColor(configStore.parts[rowLayer[2]].id, hex);
-                          }
+                          configStore.setPartColor(configStore.parts[rowLayer[row]].id, hex);
                         }}
                       />
                     );

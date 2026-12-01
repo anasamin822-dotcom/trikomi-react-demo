@@ -42,6 +42,7 @@ const App = observer(() => {
   const [view, setView] = useState<ViewId>('3d');
   const [base, setBase] = useState(DEFAULT_BASE);
   const [accent, setAccent] = useState(DEFAULT_ACCENT);
+  const [trim, setTrim] = useState('');
   const [patSel, setPatSel] = useState(0);
 
   const applyBase = (c: string, mi = modelIndex) => {
@@ -56,6 +57,12 @@ const App = observer(() => {
     if (store.parts.length === 3) {
       const rowLayer = MODEL_ROW_LAYER[mi] || [2, 1, 0];
       store.setPartColor(store.parts[rowLayer[1]].id, c);
+    }
+  };
+  const applyTrim = (c: string, mi = modelIndex) => {
+    setTrim(c);
+    if (store.parts.length === 3) {
+      const rowLayer = MODEL_ROW_LAYER[mi] || [2, 1, 0];
       store.setPartColor(store.parts[rowLayer[2]].id, c);
     }
   };
@@ -72,6 +79,7 @@ const App = observer(() => {
     }
     setBase(DEFAULT_BASE);
     setAccent(DEFAULT_ACCENT);
+    setTrim('');
     store.clearLogos();
     store.setFabricType('mesh');
     setPatSel(0);
@@ -89,56 +97,75 @@ const App = observer(() => {
       </header>
 
       <aside className="panel">
-        <h3>Choose Style</h3>
-        <div className="styles">
-          {AVAILABLE_MODELS.map((m, i) => (
-            <button key={m.name} className={i === modelIndex ? 'sel' : ''} onClick={() => setModelIndex(i)} aria-label={m.name} title={m.name}>
-              <img src={`${A}${STYLE_IMGS[i]}`} alt="" />
-            </button>
-          ))}
-        </div>
-
-        <h4>Pick Colors</h4>
-        <div className="layers">
-          <div className="colors">
-            <label>Base</label>
-            <div className="dots">
-              {BASE_COLORS.map(c => (
-                <span key={c} role="button" aria-label={`Base ${c}`} className={`dot${base === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => applyBase(c)} />
-              ))}
-            </div>
-          </div>
-          <div className="colors">
-            <label>Accent</label>
-            <div className="dots">
-              {ACCENT_COLORS.map(c => (
-                <span key={c} role="button" aria-label={`Accent ${c}`} className={`dot${accent === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => applyAccent(c)} />
-              ))}
-            </div>
+        <div className="psec">
+          <h3>Choose Style</h3>
+          <div className="styles">
+            {AVAILABLE_MODELS.map((m, i) => (
+              <button key={m.name} className={i === modelIndex ? 'sel' : ''} onClick={() => setModelIndex(i)} aria-label={m.name} title={m.name}>
+                <img src={`${A}${STYLE_IMGS[i]}`} alt="" />
+              </button>
+            ))}
           </div>
         </div>
 
-        <h4>Add Patterns</h4>
-        <div className="patterns">
-          {PATTERNS.map((p, i) => (
-            <button
-              key={p.img}
-              className={(p.fabric ? store.fabricType === p.fabric : patSel === i) ? 'sel' : ''}
-              onClick={() => { setPatSel(i); if (p.fabric) store.setFabricType(p.fabric); }}
-              aria-label={`Pattern ${i + 1}`} title={`Pattern ${i + 1}`}
-            >
-              <img src={`${A}${p.img}`} alt="" />
-            </button>
-          ))}
+        <div className="psec">
+          <h4>Pick Colors</h4>
+          <div className="layers">
+            <div className="colors">
+              <label>Base</label>
+              <div className="dots">
+                {BASE_COLORS.map(c => (
+                  <span key={c} role="button" aria-label={`Base ${c}`} className={`dot${base === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => applyBase(c)} />
+                ))}
+              </div>
+            </div>
+            <div className="colors">
+              <label>Accent</label>
+              <div className="dots">
+                {ACCENT_COLORS.map(c => (
+                  <span key={c} role="button" aria-label={`Accent ${c}`} className={`dot${accent === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => applyAccent(c)} />
+                ))}
+              </div>
+            </div>
+            <div className="colors">
+              <label>Trim</label>
+              <div className="dots">
+                {ACCENT_COLORS.map(c => (
+                  <span key={c} role="button" aria-label={`Trim ${c}`} className={`dot${trim === c ? ' sel' : ''}`} style={{ background: c }} onClick={() => applyTrim(c)} />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
-        <h4>Add Text &amp; Logo</h4>
-        <button className="addtext" onClick={() => setDlg(true)}><b>T</b><u /><ImageIcon /><span>{items ? `Text & Logo (${items})` : 'Add Text & Logo'}</span><em>›</em></button>
-        <div className="panel-divider" />
-        <button className="reset" onClick={resetDesign}>
-          <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
-          Reset Design
-        </button>
+        <div className="psec">
+          <h4>Add Patterns</h4>
+          <div className="patterns">
+            {PATTERNS.map((p, i) => (
+              <button
+                key={p.img}
+                className={(p.fabric ? store.fabricType === p.fabric : patSel === i) ? 'sel' : ''}
+                onClick={() => { setPatSel(i); if (p.fabric) store.setFabricType(p.fabric); }}
+                aria-label={`Pattern ${i + 1}`} title={`Pattern ${i + 1}`}
+              >
+                <img src={`${A}${p.img}`} alt="" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="psec">
+          <h4>Add Text &amp; Logo</h4>
+          <button className="addtext" onClick={() => setDlg(true)}><b>T</b><u /><ImageIcon /><span>{items ? `Text & Logo (${items})` : 'Add Text & Logo'}</span><em>›</em></button>
+        </div>
+
+        <div className="psec">
+          <div className="panel-divider" />
+          <button className="reset" onClick={resetDesign}>
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
+            Reset Design
+          </button>
+        </div>
       </aside>
 
       <main className="stage">
