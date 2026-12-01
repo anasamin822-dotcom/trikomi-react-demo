@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { reaction } from 'mobx';
+import { Box3, Sphere } from 'three';
 import { ThreeViewer, EnvironmentPlugin, OrbitControlsPlugin, CenterModelPlugin, ViewerStore, StatsPlugin, useViewerStore } from '@trikomi/core';
 import { useConfigStore } from '../store/ConfiguratorStore';
 import { SportswearConfigurator, type SportswearModelDef } from '@trikomi/core/sportswear';
@@ -100,12 +101,28 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
       const cam = viewer.camera;
       const orbit = viewer.getPlugin(OrbitControlsPlugin);
       const target = orbit && orbit.controls ? orbit.controls.target.clone() : cam.position.clone().set(0, 0, 0);
+      // On narrow/tall stages a fixed distance crops the jersey; pull back just enough to fit its width.
+      let need = FIT_DIST;
+      try {
+        const sphere = new Box3().setFromObject(viewer.scene).getBoundingSphere(new Sphere());
+        const el = viewer.renderer.domElement;
+        const aspect = (el.clientWidth || 1) / (el.clientHeight || 1);
+        const vfov = ((cam as any).fov || 45) * Math.PI / 180;
+        const distV = sphere.radius / Math.tan(vfov / 2);
+        const distH = distV / Math.max(aspect, 0.01);
+        if (isFinite(distH) && sphere.radius > 0.05 && sphere.radius < 5) {
+          need = Math.max(FIT_DIST, Math.max(distV, distH) * 1.04);
+        }
+      } catch { /* keep FIT_DIST */ }
       const dir = cam.position.clone().sub(target);
       if (dir.lengthSq() === 0) return;
-      dir.normalize().multiplyScalar(FIT_DIST);
+      dir.normalize().multiplyScalar(need);
       cam.position.copy(target.clone().add(dir));
       if (orbit && orbit.controls) orbit.controls.update();
     };
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(applyConsistentZoom, 250); };
+    window.addEventListener('resize', onResize);
     // Registered after the configurator's own reactions, so they run after the SDK applies its fixed view position
     const zoomDisposers = [
       reaction(() => configStore.viewTrigger, (t) => { if (t) applyConsistentZoom(); }),

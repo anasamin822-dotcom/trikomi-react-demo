@@ -18,6 +18,7 @@ const FABRICS = [
   { id: 'smooth', label: 'Smooth', note: 'Sleek', img: 'fabric-smooth.jpg' },
 ] as const;
 const VIEWS = [['front', 'Front'], ['back', 'Back'], ['left', 'Left'], ['right', 'Right']] as const;
+const PATTERNS = ['pattern-1.jpg', 'pattern-2.jpg', 'pattern-3.jpg', 'pattern-4.jpg', 'pattern-5.jpg'] as const;
 // Row -> layer, same mapping verified from the live SDK colour order.
 // Rugby: body = layer 3, wide bands = layer 2, thin lines/cuffs = layer 1.
 // Basketball/Soccer: body = layer 2, bands = layer 1, thin lines/trim = layer 3.
@@ -31,6 +32,7 @@ const App = observer(() => {
   const [dlg, setDlg] = useState(false);
   const [view, setView] = useState<(typeof VIEWS)[number][0]>('front');
   const [panelOpen, setPanelOpen] = useState(true);
+  const [pattern, setPattern] = useState(0);
   const stageRef = useRef<HTMLElement | null>(null);
   const flipFrom = useRef(0);
   const togglePanel = (open: boolean) => {
@@ -85,7 +87,7 @@ const App = observer(() => {
         <div className="styles">
           {AVAILABLE_MODELS.map((m, i) => (
             <button key={m.name} className={i === modelIndex ? 'sel' : ''} onClick={() => setModelIndex(i)} aria-label={m.name} title={m.name}>
-              <img src={`${A}model-${['rugby', 'basketball', 'soccer'][i]}.png`} alt="" /><small>{m.name.split(' ')[0]}</small>
+              <img src={`${A}style-${i + 1}.jpg`} alt="" /><small>{m.name.split(' ')[0]}</small>
             </button>
           ))}
         </div>
@@ -102,6 +104,15 @@ const App = observer(() => {
                 ))}
               </div>
             </div>
+          ))}
+        </div>
+
+        <h4>Add Patterns</h4>
+        <div className="patterns">
+          {PATTERNS.map((img, i) => (
+            <button key={img} className={i === pattern ? 'sel' : ''} onClick={() => setPattern(i)} aria-label={`Pattern ${i + 1}`} title={`Pattern ${i + 1}`}>
+              <img src={`${A}${img}`} alt="" />
+            </button>
           ))}
         </div>
 
