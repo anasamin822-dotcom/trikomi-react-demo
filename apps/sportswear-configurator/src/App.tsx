@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { ThreeCanvas, AVAILABLE_MODELS } from './components/ThreeCanvas';
-import { MobileConfigDock } from './components/MobileConfigDock';
 import { OrderFormModal } from './components/OrderFormModal';
 import { DesignDialog } from './components/DesignDialog';
 import { useConfigStore } from './store/ConfiguratorStore';
@@ -44,6 +43,7 @@ const App = observer(() => {
   const [accent, setAccent] = useState(DEFAULT_ACCENT);
   const [trim, setTrim] = useState('');
   const [patSel, setPatSel] = useState(0);
+  const [drawer, setDrawer] = useState<'' | 'styles' | 'colors' | 'patterns' | 'logo'>('');
 
   const applyBase = (c: string, mi = modelIndex) => {
     setBase(c);
@@ -96,8 +96,9 @@ const App = observer(() => {
         <span className="cart"><CartIcon /></span>
       </header>
 
-      <aside className="panel">
-        <div className="psec">
+      <aside className={`panel${drawer ? ' open' : ''}`} data-tab={drawer}>
+        <button className="drawer-handle" onClick={() => setDrawer('')} aria-label="Close panel"><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg></button>
+        <div className="psec" data-s="styles">
           <h3>Choose Style</h3>
           <div className="styles">
             {AVAILABLE_MODELS.map((m, i) => (
@@ -108,7 +109,7 @@ const App = observer(() => {
           </div>
         </div>
 
-        <div className="psec">
+        <div className="psec" data-s="colors">
           <h4>Pick Colors</h4>
           <div className="layers">
             <div className="colors">
@@ -138,7 +139,7 @@ const App = observer(() => {
           </div>
         </div>
 
-        <div className="psec">
+        <div className="psec" data-s="patterns">
           <h4>Add Patterns</h4>
           <div className="patterns">
             {PATTERNS.map((p, i) => (
@@ -154,12 +155,12 @@ const App = observer(() => {
           </div>
         </div>
 
-        <div className="psec">
+        <div className="psec" data-s="logo">
           <h4>Add Text &amp; Logo</h4>
           <button className="addtext" onClick={() => setDlg(true)}><b>T</b><u /><ImageIcon /><span>{items ? `Text & Logo (${items})` : 'Add Text & Logo'}</span><em>›</em></button>
         </div>
 
-        <div className="psec">
+        <div className="psec" data-s="logo">
           <div className="panel-divider" />
           <button className="reset" onClick={resetDesign}>
             <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
@@ -193,7 +194,11 @@ const App = observer(() => {
         </div>
       </section>
 
-      <div className="mobile-only"><MobileConfigDock modelIndex={modelIndex} /></div>
+      <nav className="mdock" aria-label="Customize">
+        {([['styles', 'Styles', <ShirtIcon key="a" />], ['colors', 'Colors', <DiamondIcon key="b" />], ['patterns', 'Patterns', <CubeIcon key="c" />], ['logo', 'Logo', <ImageIcon key="d" />]] as const).map(([k, l, ic]) => (
+          <button key={k} className={drawer === k ? 'on' : ''} onClick={() => setDrawer(drawer === k ? '' : k)}>{ic}<span>{l}</span></button>
+        ))}
+      </nav>
       {dlg && <DesignDialog onClose={() => setDlg(false)} />}
       <OrderFormModal />
     </div>
