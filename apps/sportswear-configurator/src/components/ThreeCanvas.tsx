@@ -9,7 +9,8 @@ import { SportswearConfigurator, type SportswearModelDef } from '@trikomi/core/s
 export const AVAILABLE_MODELS: SportswearModelDef[] = [
   { name: 'Rugby Jersey', url: `${import.meta.env.BASE_URL}models/RugbyJersey.gltf`, svg: `${import.meta.env.BASE_URL}textures/JSY-85 RL.svg`, mat: 'main' },
   { name: 'Basketball Singlet', url: `${import.meta.env.BASE_URL}models/BasketballSinglet.gltf`, svg: `${import.meta.env.BASE_URL}textures/BAS20_01.svg`, mat: 'main' },
-  { name: 'Soccer Jersey', url: `${import.meta.env.BASE_URL}models/SoccerJersey.gltf`, svg: `${import.meta.env.BASE_URL}textures/FTB20_01.svg`, mat: 'main' }
+  { name: 'Soccer Jersey', url: `${import.meta.env.BASE_URL}models/SoccerJersey.gltf`, svg: `${import.meta.env.BASE_URL}textures/FTB20_01.svg`, mat: 'main' },
+  { name: 'Soccer Jersey Away', url: `${import.meta.env.BASE_URL}models/SoccerJersey.gltf`, svg: `${import.meta.env.BASE_URL}textures/FTB20_01.svg`, mat: 'main' }
 ];
 
 export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: number) => void }> = observer(({ modelIndex, onModelChange }) => {
@@ -123,20 +124,38 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     const onResize = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(applyConsistentZoom, 250); };
     window.addEventListener('resize', onResize);
+    // Mockup look: the jersey rests at a slight left tilt (3D view) instead of flat front-on.
+    const TILT_AZ = 0.30; // radians around the vertical axis from the front view
+    const applyTilt = () => {
+      const cam = viewer.camera;
+      const orbit = viewer.getPlugin(OrbitControlsPlugin);
+      const target = orbit && orbit.controls ? orbit.controls.target.clone() : new (cam.position.constructor as any)();
+      const off = cam.position.clone().sub(target);
+      const r = Math.hypot(off.x, off.z);
+      if (r === 0) return;
+      off.x = r * Math.sin(TILT_AZ);
+      off.z = r * Math.cos(TILT_AZ);
+      cam.position.copy(target.clone().add(off));
+      if (orbit && orbit.controls) orbit.controls.update();
+    };
     // Registered after the configurator's own reactions, so they run after the SDK applies its fixed view position
     const zoomDisposers = [
       reaction(() => configStore.viewTrigger, (t) => { if (t) applyConsistentZoom(); }),
-      reaction(() => configStore.isLoading, (loading) => { if (!loading) applyConsistentZoom(); }),
+      reaction(() => configStore.isLoading, (loading) => { if (!loading) { applyConsistentZoom(); } }),
+      reaction(() => configStore.tiltTrigger, () => { applyConsistentZoom(); applyTilt(); }),
     ];
 
     // Default jersey colours matched to his reference jersey (black / blue / violet). Applied per model because the
     // body/bands/lines layer order differs (rugby body=2, basketball/soccer body=1).
-    const DEFAULT_ROW_COLORS = ['#0a0a0f', '#3d65d7', '#8b3cf0']; // rows: Jersey, Strips 1, Strips 2 - sampled from his reference jersey (black body, blue bands, violet trim)
-    const MODEL_ROW_LAYER = [[2, 1, 0], [1, 0, 2], [1, 0, 2]];
+    const DEFAULT_ROW_COLORS = ['#0a0a0f', '#3d65d7', '#8b3cf0']; // body, bands, trim - sampled from his reference jersey
+    const AWAY_ROW_COLORS = ['#000000', '#84e043', '#84e043']; // style 4: black with green accents, like the mockup's 4th card
+    const MODEL_ROW_LAYER = [[2, 1, 0], [1, 0, 2], [1, 0, 2], [1, 0, 2]];
     const defaultsDisposer = reaction(() => configStore.parts, (parts) => {
       if (!parts || parts.length !== 3) return;
-      const rowLayer = MODEL_ROW_LAYER[modelIndexRef.current] || [2, 1, 0];
-      DEFAULT_ROW_COLORS.forEach((c, row) => {
+      const mi = modelIndexRef.current;
+      const rowLayer = MODEL_ROW_LAYER[mi] || [2, 1, 0];
+      const defaults = mi === 3 ? AWAY_ROW_COLORS : DEFAULT_ROW_COLORS;
+      defaults.forEach((c, row) => {
         const part = parts[rowLayer[row]];
         if (part && part.color.toLowerCase() !== c) configStore.setPartColor(part.id, c);
       });
@@ -146,7 +165,10 @@ export const ThreeCanvas: React.FC<{ modelIndex: number; onModelChange: (i: numb
     const url = contextStore?.options?.model || currentModelDef.url;
     const svgUrl = currentModelDef.svg;
 
-    configurator.loadModel({ ...currentModelDef, url, svg: svgUrl }, centerPlugin);
+    configurator.loadModel({ ...currentModelDef, url, svg: svgUrl }, centerPlugin).then(() => {
+      // Default to the mockup's slight left tilt once the first model is in.
+      setTimeout(() => { applyConsistentZoom(); applyTilt(); }, 600);
+    });
 
     return () => {
       configStore.onLogoTransform = undefined;

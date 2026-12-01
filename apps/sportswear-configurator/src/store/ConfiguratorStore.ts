@@ -150,6 +150,12 @@ export class ConfiguratorStore {
     this.viewTrigger = { view, timestamp: Date.now() };
   }
 
+  // App-only: asks the canvas to return to the default tilted "3D" view (not an SDK view).
+  public tiltTrigger: number = 0;
+  triggerTilt() {
+    this.tiltTrigger = Date.now();
+  }
+
   public onLogoTransform?: (id: string, transform: { x: number; y: number; width: number; height: number; rotation: number }) => void;
   public onSelectLogo?: (id: string | null) => void;
   public onLogosChanged?: () => void;
