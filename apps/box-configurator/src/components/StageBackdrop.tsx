@@ -8,6 +8,7 @@ import backdropUrl from '../assets/stage-backdrop.jpg';
  */
 export const StageBackdrop = ({ children }: { children?: React.ReactNode }) => (
   <div
+    className="stage-backdrop"
     style={{
       position: 'absolute',
       inset: 0,
