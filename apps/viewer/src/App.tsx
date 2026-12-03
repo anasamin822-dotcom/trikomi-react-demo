@@ -45,6 +45,19 @@ const App = observer(function App() {
   const [mode, setMode] = useState<'orbit' | 'pan'>('orbit');
   const [gizmoMode, setGizmoMode] = useState<'translate' | 'rotate' | 'scale' | null>(null);
   const [uiHidden, setUiHidden] = useState(false);
+  const [isFs, setIsFs] = useState(false);
+  React.useEffect(() => {
+    const f = () => setIsFs(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', f);
+    return () => document.removeEventListener('fullscreenchange', f);
+  }, []);
+  const toggleFs = () => {
+    const d: any = document;
+    if (d.fullscreenElement) { d.exitFullscreen?.(); return; }
+    const el: any = document.documentElement;
+    if (!el.requestFullscreen) { say('Fullscreen is not supported on this browser'); return; }
+    el.requestFullscreen().catch(() => say('Fullscreen was blocked by the browser'));
+  };
   const [measure, setMeasure] = useState(false);
   const [mInfo, setMInfo] = useState('');
   const mLabel = useRef<HTMLDivElement>(null);
@@ -109,9 +122,10 @@ const App = observer(function App() {
   const setNav = (m: 'orbit' | 'pan') => {
     setMode(m);
     const c: any = orbit()?.controls; if (!c) return;
-    c.enablePan = true;
-    c.mouseButtons = { LEFT: m === 'pan' ? 2 : 0, MIDDLE: 1, RIGHT: m === 'pan' ? 0 : 2 };
-    c.touches = { ONE: m === 'pan' ? 1 : 0, TWO: 2 };
+    // the model always rotates in place around its own centre: panning stays off, so it never moves across the screen
+    c.enablePan = false;
+    c.mouseButtons = { LEFT: 0, MIDDLE: 1, RIGHT: 0 };
+    c.touches = { ONE: 0, TWO: 2 };
   };
 
   // Measure tool: click two points on a model, get the straight-line distance (scene units)
@@ -233,10 +247,15 @@ const App = observer(function App() {
           <LeftPanel tab={leftTab} onTab={setLeftTab} items={items} selected={selected} onSelect={selectItem} onAdd={addPrimitive} open={leftOpen} onClose={() => window.innerWidth <= window.innerHeight && setLeftOpen(false)} picked={picked} onMat={pickMat} />
           <button type="button" className={"lhandle" + (leftOpen ? " lopen" : "")} aria-label={leftOpen ? "Close models panel" : "Open models panel"} aria-expanded={leftOpen} onClick={() => setLeftOpen((o) => !o)}><Icon name={leftOpen ? "i-lt" : "i-rt"} /></button>
           <div className="prem"><b>Premium 3D Experience</b><span>Real-time Ray Tracing</span></div>
-          <button type="button" className="capbtn" onClick={() => exporter()?.takeScreenshot()}><Icon name="i-cam" />Capture Screenshot</button>
+          <button type="button" className="capbtn" onClick={() => { window.location.href = window.location.pathname; }}><Icon name="i-rot" />Reset design</button>
           <Toolbar
             mode={mode} onMode={setNav} gizmo={viewerStore.editingMode ? gizmoMode ?? 'translate' : null} onGizmo={editMode}
-            onZoom={(k) => api.current?.zoomBy(k)} onFrame={() => api.current?.frame()} onReset={() => api.current?.resetView()}
+            shapes={[
+              { label: 'Add cube', icon: 'i-cube', run: actions.Model },
+              { label: 'Add sphere', icon: 'i-globe', run: actions.Environment },
+              { label: 'Add cylinder', icon: 'i-cyl', run: actions.Library },
+            ]}
+            onZoom={(k) => api.current?.zoomBy(k)} onFrame={() => api.current?.frame()} onFullscreen={toggleFs} fullscreen={isFs} onReset={() => api.current?.resetView()}
             onMeasure={() => setMeasure((m) => !m)} measuring={measure}
             onHide={() => setUiHidden((h) => !h)} hidden={uiHidden}
             view={[
@@ -249,14 +268,9 @@ const App = observer(function App() {
               { label: 'Side panel', old: 'Layout', icon: 'i-cols', on: panelOpen, run: actions.Layout },
             ]}
             more={[
-              { group: 'ADD SHAPE', label: 'Add cube', old: 'Model', icon: 'i-cube', run: actions.Model },
-              { group: 'ADD SHAPE', label: 'Add sphere', old: 'Environment', icon: 'i-globe', run: actions.Environment },
-              { group: 'ADD SHAPE', label: 'Add cylinder', old: 'Library', icon: 'i-cyl', run: actions.Library },
               { group: 'EXPORT', label: 'Download GLB', old: 'Download', icon: 'i-dl', run: actions.Download },
-              { group: 'EXPORT', label: 'Screenshot', old: 'Camera', icon: 'i-cam', run: actions.Camera },
               { group: 'TOOLS', label: 'Edit mode', old: 'Pen', icon: 'i-pen', on: viewerStore.editingMode, run: actions.Pen },
-              { group: 'TOOLS', label: 'Start AR (8THAR)', old: '8THAR', icon: 'i-ar', on: viewerStore.isArActive, run: toggleAR },
-              { group: 'TOOLS', label: 'Reset design (reload)', old: 'Reset Design', icon: 'i-rot', run: () => { window.location.href = window.location.pathname; } },
+              { group: 'TOOLS', label: 'Reset design', old: 'Reset Design', icon: 'i-rot', cls: 'po', run: () => { window.location.href = window.location.pathname; } },
             ]}
           />
           {viewerStore.showCameraViews && (

@@ -15,29 +15,19 @@ export function LeftPanel({ tab, onTab, items, selected, onSelect, onAdd, open, 
 }) {
   const list = React.useRef<HTMLDivElement>(null);
   return (
-    <aside className={'lpanel' + (open ? ' open' : '')} aria-label="Models and scene graph">
+    <aside className={'lpanel' + (open ? ' open' : '')} aria-label="Models">
       <div className="ltabs">
         <button type="button" className={tab === 'models' ? 'a' : ''} onClick={() => onTab('models')}><Icon name="i-cube" />Models</button>
-        <button type="button" className={tab === 'graph' ? 'a' : ''} onClick={() => onTab('graph')}><Icon name="i-list" />Scene Graph</button>
       </div>
-      <div className={'lbox' + (tab === 'graph' ? ' wide' : '')}>
+      <div className="lbox">
         <div className="llist" ref={list}>
-          {tab === 'models' && (
+          {(
             <>
               {MT.map(([n, src], i) => (
                 <button key={n} type="button" className={'tile' + (picked === i ? ' a' : '')} title={n + ' knot'} aria-label={n + ' material'} aria-pressed={picked === i} onClick={() => { onSelect('knot'); onMat(i); onClose(); }}>
                   <img src={src} alt="" />
                 </button>
               ))}
-            </>
-          )}
-          {tab === 'graph' && (
-            <>
-              <button type="button" className={'grow' + (selected === 'knot' ? ' a' : '')} onClick={() => onSelect('knot')}><i className="dot knot" />Trefoil knot</button>
-              {items.map((m) => (
-                <button key={m.id} type="button" className={'grow' + (selected === m.id ? ' a' : '')} onClick={() => onSelect(m.id)}><i className={'dot ' + m.kind} />{m.name}</button>
-              ))}
-              {items.length === 0 && <div className="gn">Added shapes appear here.</div>}
             </>
           )}
         </div>

@@ -26,7 +26,6 @@ export function Header({ tab, onTab }: { tab: string; onTab: (t: string) => void
         ))}
       </nav>
       <div className="hr">
-        <button type="button" className="fs" aria-label="Fullscreen" onClick={() => { const d: any = document; if (d.fullscreenElement) d.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(() => {}); }}><Icon name="i-max" /></button>
       </div>
     </header>
   );

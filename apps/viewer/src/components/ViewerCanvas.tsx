@@ -95,6 +95,7 @@ export const ViewerCanvas = observer(({ swatch = null, env = null, centered = fa
     viewer.camera.position.set(camOff.x, 1.7 + camOff.y, camOff.z);
     viewer.camera.lookAt(0, LOOK_Y, 0);
     const orbit = viewer.getPlugin(OrbitControlsPlugin);
+    const az0 = az; // azimuth of the starting camera (the backdrop is aligned there)
     if (orbit && orbit.controls) {
       orbit.controls.target.set(0, LOOK_Y, 0);
       (orbit.controls as any).enablePan = false;
@@ -220,7 +221,11 @@ export const ViewerCanvas = observer(({ swatch = null, env = null, centered = fa
         const bg: any = viewer.scene.background;
         if (bg && bg.userData && bg.userData.stage) {
           bg.offset.x = w / h < 1 ? 0 : PAN_X * fracFull * BG_SIGN * 1.0; // new stage: podium centred at rest, slides left with the knot when the panel opens
-          bg.needsUpdate = false;
+          // the backdrop turns with the orbit: it slides sideways as the camera goes around the model
+          if (bg.wrapS !== THREE.MirroredRepeatWrapping) { bg.wrapS = THREE.MirroredRepeatWrapping; bg.needsUpdate = true; }
+          else bg.needsUpdate = false;
+          const oc: any = orbit && (orbit as any).controls;
+          if (oc && oc.getAzimuthalAngle) bg.offset.x += (oc.getAzimuthalAngle() - az0) / (2 * Math.PI) * 0.5;
         }
       }
       { const fl: any = (viewer.getPlugin(FloorPlugin) as any)?.floor; if (fl) fl.visible = !!viewerStore.floorTransparent; } // Layers: shadow-catching floor on/off (hidden by default = approved look)
