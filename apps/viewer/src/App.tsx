@@ -45,6 +45,9 @@ const App = observer(function App() {
   const [mode, setMode] = useState<'orbit' | 'pan'>('orbit');
   const [gizmoMode, setGizmoMode] = useState<'translate' | 'rotate' | 'scale' | null>(null);
   const [uiHidden, setUiHidden] = useState(false);
+  const [measure, setMeasure] = useState(false);
+  const [mInfo, setMInfo] = useState('');
+  const mLabel = useRef<HTMLDivElement>(null);
   const say = (t: string) => { setToast(t); window.setTimeout(() => setToast(''), 1600); };
 
   // undo / redo history of the selections (material, environment, lighting)
@@ -110,6 +113,66 @@ const App = observer(function App() {
     c.mouseButtons = { LEFT: m === 'pan' ? 2 : 0, MIDDLE: 1, RIGHT: m === 'pan' ? 0 : 2 };
     c.touches = { ONE: m === 'pan' ? 1 : 0, TWO: 2 };
   };
+
+  // Measure tool: click two points on a model, get the straight-line distance (scene units)
+  React.useEffect(() => {
+    if (!measure) return;
+    const viewer: any = V(); if (!viewer) return;
+    const el: HTMLCanvasElement = viewer.renderer.domElement;
+    const objs: any[] = []; const pts: THREE.Vector3[] = [];
+    const clear = () => { objs.splice(0).forEach((o) => { viewer.scene.remove(o); o.geometry?.dispose(); o.material?.dispose(); }); pts.length = 0; };
+    const ray = new THREE.Raycaster();
+    let down: { x: number; y: number } | null = null;
+    const onDown = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY }; };
+    const onUp = (e: PointerEvent) => {
+      if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) { down = null; return; }
+      down = null;
+      const r = el.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), viewer.camera);
+      const hits: any[] = [];
+      viewer.scene.traverse((o: any) => {
+        if (!o.isMesh || !o.visible || !o.geometry || !o.layers || objs.includes(o) || o.material?.isShadowMaterial || o.material?.isMeshBasicMaterial) return;
+        try { hits.push(...ray.intersectObject(o, false)); } catch { /* skip meshes that cannot be raycast */ }
+      });
+      hits.sort((a, b) => a.distance - b.distance);
+      const hit = hits[0];
+      if (!hit) { setMInfo('Click on the model to place a point'); return; }
+      if (pts.length >= 2) clear();
+      pts.push(hit.point.clone());
+      const size = viewer.camera.position.distanceTo(hit.point) * 0.007;
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd34d, depthTest: false }));
+      dot.position.copy(hit.point); dot.renderOrder = 999; viewer.scene.add(dot); objs.push(dot);
+      if (pts.length === 1) { setMInfo('Click a second point'); return; }
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffd34d, depthTest: false }));
+      line.renderOrder = 998; viewer.scene.add(line); objs.push(line);
+      setMInfo('Distance: ' + pts[0].distanceTo(pts[1]).toFixed(3) + ' units');
+    };
+    el.addEventListener('pointerdown', onDown); el.addEventListener('pointerup', onUp);
+    const prevCursor = el.style.cursor; el.style.cursor = 'crosshair';
+    setMInfo('Click two points on the model');
+    let raf = 0;
+    const tick = () => {
+      const lab = mLabel.current;
+      if (lab) {
+        if (pts.length === 2) {
+          const mid = pts[0].clone().add(pts[1]).multiplyScalar(0.5).project(viewer.camera);
+          const r = el.getBoundingClientRect();
+          lab.style.display = 'block';
+          lab.style.left = r.left + ((mid.x + 1) / 2) * r.width + 'px';
+          lab.style.top = r.top + ((1 - mid.y) / 2) * r.height - 14 + 'px';
+          lab.textContent = pts[0].distanceTo(pts[1]).toFixed(3);
+        } else lab.style.display = 'none';
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setMeasure(false); };
+    window.addEventListener('keydown', key);
+    return () => {
+      cancelAnimationFrame(raf); el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointerup', onUp);
+      window.removeEventListener('keydown', key); el.style.cursor = prevCursor; clear(); setMInfo(''); if (mLabel.current) mLabel.current.style.display = 'none';
+    };
+  }, [measure]);
   const toggleAR = () => {
     const viewer = V(); if (!viewer) return;
     if (viewerStore.isArActive) {
@@ -174,7 +237,7 @@ const App = observer(function App() {
           <Toolbar
             mode={mode} onMode={setNav} gizmo={viewerStore.editingMode ? gizmoMode ?? 'translate' : null} onGizmo={editMode}
             onZoom={(k) => api.current?.zoomBy(k)} onFrame={() => api.current?.frame()} onReset={() => api.current?.resetView()}
-            onMeasure={() => say('Measure is not available in this build yet')}
+            onMeasure={() => setMeasure((m) => !m)} measuring={measure}
             onHide={() => setUiHidden((h) => !h)} hidden={uiHidden}
             view={[
               { label: 'Camera views', old: 'Add', icon: 'i-plus', on: viewerStore.showCameraViews, run: actions.Add },
@@ -204,6 +267,8 @@ const App = observer(function App() {
               ))}
             </div>
           )}
+          {measure && <div className="minfo" role="status">{mInfo}<button type="button" onClick={() => setMeasure(false)}>Done</button></div>}
+          <div className="mlabel" ref={mLabel} />
           {toast && <div className="toast">{toast}</div>}
         </div>
       </div>

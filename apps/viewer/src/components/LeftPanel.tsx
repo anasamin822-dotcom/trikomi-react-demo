@@ -25,7 +25,7 @@ export function LeftPanel({ tab, onTab, items, selected, onSelect, onAdd, open, 
           {tab === 'models' && (
             <>
               {MT.map(([n, src], i) => (
-                <button key={n} type="button" className={'tile' + (picked === i ? ' a' : '')} title={n + ' knot'} aria-label={n + ' material'} aria-pressed={picked === i} onClick={() => { onSelect('knot'); onMat(i); }}>
+                <button key={n} type="button" className={'tile' + (picked === i ? ' a' : '')} title={n + ' knot'} aria-label={n + ' material'} aria-pressed={picked === i} onClick={() => { onSelect('knot'); onMat(i); onClose(); }}>
                   <img src={src} alt="" />
                 </button>
               ))}

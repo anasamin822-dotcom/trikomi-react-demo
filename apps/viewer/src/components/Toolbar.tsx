@@ -25,6 +25,7 @@ export type ToolbarProps = {
   onFrame: () => void;
   onReset: () => void;
   onMeasure: () => void;
+  measuring?: boolean;
   onHide: () => void;
   hidden: boolean;
   view: { label: string; old: string; icon: string; on: boolean; run: () => void }[];
@@ -73,7 +74,7 @@ export function Toolbar(p: ToolbarProps) {
         {B('reset', 'Reset', false, () => { p.onReset(); setPop(null); })}
         <span className="td" />
         {B('view', 'View', false, () => tog('view'), pop === 'view')}
-        {B('measure', 'Measure', false, () => { p.onMeasure(); setPop(null); })}
+        {B('measure', 'Measure', !!p.measuring, () => { p.onMeasure(); setPop(null); })}
         {B('hide', 'Hide', p.hidden, () => { p.onHide(); setPop(null); })}
         {B('more', 'More', false, () => tog('more'), pop === 'more')}
       </div>
