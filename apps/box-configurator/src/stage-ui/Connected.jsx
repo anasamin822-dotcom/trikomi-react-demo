@@ -86,12 +86,13 @@ export const ConnectedStageUI = observer(() => {
     };
   });
 
+  /* In Split the rail drives both panes, otherwise the visible one. */
   const zoom = (factor, in2d) => {
-    if (view === '2d') (in2d === 'in' ? stageActions.zoomIn2d : stageActions.zoomOut2d)?.();
-    else stageActions.zoom3d?.(factor);
+    if (view !== '3d') (in2d === 'in' ? stageActions.zoomIn2d : stageActions.zoomOut2d)?.();
+    if (view !== '2d') stageActions.zoom3d?.(factor);
   };
   const tools = [
-    { key: 'home', icon: <HomeIcon/>, onClick: () => (view === '2d' ? stageActions.recenter2d?.() : stageActions.recenter3d?.()) },
+    { key: 'home', icon: <HomeIcon/>, onClick: () => { if (view !== '3d') stageActions.recenter2d?.(); if (view !== '2d') stageActions.recenter3d?.(); } },
     { key: 'plus', icon: <PlusIcon/>, onClick: () => zoom(0.8, 'in') },
     { key: 'minus', icon: <MinusIcon/>, onClick: () => zoom(1.2, 'out') },
     { key: 'cube', icon: <CubeIcon size={28} strokeWidth={1.8}/>, onClick: () => viewerStore.setShowGrid(!viewerStore.showGrid) },

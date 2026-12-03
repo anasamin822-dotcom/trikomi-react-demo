@@ -1031,3 +1031,58 @@ button.primary-btn:hover {
 .stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*152)}
 .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-left:0}
 .stage-ui-active .main-content > .editor-2d-wrapper:not([style*="none"]) + .canvas-container:not([style*="none"]){border-left:1px solid rgba(255,255,255,.12)}
+
+/* ---- Stage UI: phone layout (portrait, narrow) ---- */
+@media (max-width: 900px) and (orientation: portrait) {
+  .app-container { --mb: calc(64px + 38dvh + 8px); }
+  .app-container.stage-ui-panel-closed { --mb: 64px; }
+  .stage-ui-root { --u: 0.9px; }
+  .stage-ui-root .brand { left: 8px; top: 8px; width: auto; height: 40px; padding: 0 14px; }
+  .stage-ui-root .brand .logo { width: 30px; height: 30px; }
+  .stage-ui-root .brand-name { font-size: 16px; margin-left: 8px; }
+  .stage-ui-root .brand-divider, .stage-ui-root .brand-sub { display: none; }
+  .stage-ui-root .panel-toggle { left: auto; right: 8px; top: 8px; width: 40px; height: 40px; }
+  .stage-ui-root .seg { left: 8px; right: 8px; top: 56px; width: auto; height: 44px; padding: 4px; }
+  .stage-ui-root .seg-item { font-size: 13px; gap: 6px; }
+  .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
+  .stage-ui-root .tools { left: 8px; top: 112px; }
+  .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
+  .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }
+  .stage-ui-root .gizmo, .stage-ui-panel-closed .stage-ui-root .gizmo { left: auto; right: 8px; top: 112px; width: 48px; height: 50px; transform: none; }
+  .stage-ui-root .panel { left: 8px; right: 8px; width: auto; top: auto; bottom: 64px; height: 38dvh; overflow-y: auto; padding: 14px 16px 12px; }
+  .stage-ui-root .panel.closed { transform: translateY(calc(38dvh + 80px)); }
+  .stage-ui-root .bar { left: 8px; right: 116px; width: auto; bottom: 8px; height: 48px; padding: 0 12px; border-radius: 24px; }
+  .stage-ui-root .play { width: 34px; height: 34px; }
+  .stage-ui-root .play svg { width: 14px; height: 14px; }
+  .stage-ui-root .bar-label, .stage-ui-root .bar-end, .stage-ui-root .bar-btn span { display: none; }
+  .stage-ui-root .bar-track { margin: 0 12px; }
+  .stage-ui-root .bar-btn svg { width: 20px; height: 20px; }
+  .stage-ui-root .bar-btn + .bar-btn { margin-left: 12px; }
+  .stage-ui-root .export { left: auto; right: 8px; bottom: 8px; width: 100px; height: 48px; font-size: 14px; gap: 6px; border-radius: 14px; }
+  .stage-ui-root .export svg { width: 16px; height: 16px; }
+
+  .stage-ui-active .canvas-container,
+  .stage-ui-active.stage-ui-panel-closed .canvas-container { margin: 108px 64px var(--mb) 56px; }
+  .stage-ui-active .editor-2d-wrapper { margin: 108px 64px var(--mb) 56px; }
+  .stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper,
+  .stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper { margin: 108px 64px var(--mb) 56px; }
+  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) { flex-direction: column !important; }
+  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .editor-2d-wrapper {
+    margin: 108px 64px 0 56px; height: auto !important; flex: 1 1 0 !important; min-height: 0 !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; }
+  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .canvas-container,
+  .stage-ui-active.stage-ui-panel-closed .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .canvas-container {
+    margin: 0 64px var(--mb) 56px; height: auto !important; flex: 1 1 0 !important; min-height: 0 !important; border-left: 0 !important; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .stage-ui-active .editor-2d-wrapper, .stage-ui-active .canvas-container { width: auto !important; min-width: 0; align-self: stretch; }
+  .stage-ui-active .main-content:not(:has(> .canvas-container:not([style*="none"]))) > .editor-2d-wrapper { flex: 1 1 0; }
+  .stage-ui-root .export { white-space: nowrap; font-size: 13px; gap: 4px; }
+  .stage-ui-root .export svg:last-child:not(:first-child) { display: none; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .stage-ui-root .bar-track { width: auto; flex: 1 1 0; min-width: 24px; margin: 0 14px 0 8px; }
+  .stage-ui-root .bar-btn { height: 34px; padding: 0 10px; margin-left: 8px; border-radius: 12px; }
+  .stage-ui-root .bar-btn + .bar-btn { margin-left: 8px; }
+  .stage-ui-root .bar { right: 112px; padding: 0 8px; }
+  .stage-ui-root .export { width: 98px; padding: 0 6px; }
+}
