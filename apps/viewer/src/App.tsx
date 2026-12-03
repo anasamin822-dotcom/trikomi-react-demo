@@ -261,7 +261,6 @@ const App = observer(function App() {
             view={[
               { label: 'Camera views', old: 'Add', icon: 'i-plus', on: viewerStore.showCameraViews, run: actions.Add },
               { label: 'Auto-rotate', old: 'Redo', icon: 'i-redo', on: viewerStore.autoRotate, run: actions.Redo },
-              { label: 'Grid', old: 'Grid', icon: 'i-grid', on: viewerStore.showGrid, run: actions.Grid },
               { label: 'Environment', old: 'World', icon: 'i-globe', on: viewerStore.showEnvironment, run: actions.World },
               { label: 'Env as background', old: 'Image', icon: 'i-img', on: viewerStore.useEnvAsBackground, run: actions.Image },
               { label: 'Floor transparent', old: 'Layers', icon: 'i-layers', on: viewerStore.floorTransparent, run: actions.Layers },
@@ -269,6 +268,7 @@ const App = observer(function App() {
             ]}
             more={[
               { group: 'EXPORT', label: 'Download GLB', old: 'Download', icon: 'i-dl', run: actions.Download },
+              { group: 'TOOLS', label: 'Grid', old: 'Grid', icon: 'i-grid', on: viewerStore.showGrid, run: actions.Grid },
               { group: 'TOOLS', label: 'Edit mode', old: 'Pen', icon: 'i-pen', on: viewerStore.editingMode, run: actions.Pen },
               { group: 'TOOLS', label: 'Reset design', old: 'Reset Design', icon: 'i-rot', cls: 'po', run: () => { window.location.href = window.location.pathname; } },
             ]}
