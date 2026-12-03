@@ -34,7 +34,6 @@ const write = (key, internal) => {
 
 export const ConnectedStageUI = observer(() => {
   const anim = useRef(null);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [panelOpen, setPanelOpen] = useState(true);
   const view = configStore.viewMode;
@@ -43,12 +42,10 @@ export const ConnectedStageUI = observer(() => {
     configStore.setUnit('mm');
   }, []);
 
-  /* Steps map onto the original sidebar tabs: Style and Design are the two
-   * halves of Appearance (colour/texture, then text/image layers), Finish is Render. */
+  /* Steps map onto the original sidebar tabs: Style is Structure (panel settings,
+   * cutouts, cloth lining, printing), Design is Appearance, Finish is Render. */
   const goStep = (n) => {
     setStep(n);
-    setMoreOpen(false);
-    if (n === 3) setTimeout(() => document.querySelectorAll('.panel-extra .control-card')[1]?.scrollIntoView(), 50);
   };
   const STEP_INFO = {
     1: ['Choose Box Shape', 'Next: Style'],
@@ -126,7 +123,7 @@ export const ConnectedStageUI = observer(() => {
         panelTitle={STEP_INFO[step][0]}
         nextLabel={STEP_INFO[step][1]}
         panelBody={step === 1}
-        panelExtra={step === 1 ? (moreOpen ? <StructureTab/> : null) : step === 4 ? <RenderTab/> : <AppearanceTab/>}
+        panelExtra={step === 2 ? <StructureTab/> : step === 3 ? <AppearanceTab/> : step === 4 ? <RenderTab/> : null}
         onStep={goStep}
         onNext={onNext}
         onGizmo={(k) => stageActions.snap3d?.(snap[k])}
@@ -142,7 +139,6 @@ export const ConnectedStageUI = observer(() => {
         onSelectUnit={(u) => configStore.setUnit(u)}
         onFraction={(key, f) => write(key, MIN + f * (MAX - MIN))}
         onValue={(key, v) => write(key, configStore.convertToInternal(v))}
-        onMore={() => setMoreOpen(o => !o)}
         onPlay={play}
         onFold={(f) => configStore.setUnfoldProgress(1 - f)}
         onExport={() => (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG())}

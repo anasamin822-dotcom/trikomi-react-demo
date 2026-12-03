@@ -81,6 +81,22 @@ export function ChevronDownIcon({ size = 24, color = '#C6C4E4' }) {
   );
 }
 
+export function ChevronLeftIcon({ size = 24, color = '#C6C4E4' }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 6 L8.5 12 L14.5 18"/>
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ size = 24, color = '#C6C4E4' }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9.5 6 L15.5 12 L9.5 18"/>
+    </svg>
+  );
+}
+
 export function ArrowRightIcon({ size = 26, color = '#fff' }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

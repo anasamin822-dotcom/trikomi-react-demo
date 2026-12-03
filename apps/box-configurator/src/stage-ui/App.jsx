@@ -2,7 +2,7 @@ import { BottomBar } from './BottomBar';
 import { BrandPill } from './BrandPill';
 import { ExportButton } from './ExportButton';
 import { GizmoCube } from './GizmoCube';
-import { ArrowRightIcon, CubeIcon, ExpandIcon, GridIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, SplitIcon, TextIcon } from './Icons';
+import { ChevronLeftIcon, ChevronRightIcon, CubeIcon, ExpandIcon, GridIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, SplitIcon, TextIcon } from './Icons';
 import { ControlPanel } from './Panel';
 import { CustomThumb, MailerThumb, OpenTrayThumb, TuckEndThumb } from './ShapeThumbs';
 import { ToolRail } from './ToolRail';
@@ -63,12 +63,11 @@ export function StageUI({
   units = ['in', 'mm', 'cm'],
   activeUnit = 'mm',
   dimensions = DEFAULT_DIMENSIONS,
-  moreSub = 'Panel settings, cutouts, cloth lining, printing',
   nextLabel = 'Next: Style',
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onMore, onPlay, onFold, onAddImage, onExport,
+  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport,
 }) {
   return (
     <div className="app">
@@ -85,8 +84,6 @@ export function StageUI({
         units={units}
         activeUnit={activeUnit}
         dimensions={dimensions}
-        moreTitle="More options"
-        moreSub={moreSub}
         nextLabel={nextLabel}
         onStep={onStep}
         onNext={onNext}
@@ -97,9 +94,8 @@ export function StageUI({
         onSelectUnit={onSelectUnit}
         onFraction={onFraction}
         onValue={onValue}
-        onMore={onMore}
       />
-      <div className="tool-circle panel-toggle" onClick={onTogglePanel} title={panelOpen ? 'Close panel' : 'Open panel'} style={{ transform: panelOpen ? 'none' : 'rotate(180deg)' }}><ArrowRightIcon/></div>
+      <div className="tool-circle panel-toggle" onClick={onTogglePanel} title={panelOpen ? 'Close panel' : 'Open panel'}>{panelOpen ? <ChevronRightIcon/> : <ChevronLeftIcon/>}</div>
       <BottomBar fraction={foldFraction} actions={actions} onPlay={onPlay} onFraction={onFold}/>
       <ExportButton label={exportLabel} onClick={onExport}/>
     </div>

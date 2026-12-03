@@ -1,6 +1,6 @@
 import { Track } from './Track';
 import { useEffect, useState } from 'react';
-import { ArrowRightIcon, ChevronDownIcon, GearIcon } from './Icons';
+import { ArrowRightIcon } from './Icons';
 /* Right configurator panel and its building blocks. */
 
 export function Steps({ steps = [], active, onSelect = () => {} }) {
@@ -71,19 +71,6 @@ function DimensionSlider({ label, value, fraction, onFraction = () => {}, onValu
   );
 }
 
-function MoreOptions({ title = 'More options', sub, onClick }) {
-  return (
-    <div className="more" onClick={onClick} style={{ cursor: 'pointer' }}>
-      <GearIcon/>
-      <div className="more-text">
-        <div className="more-title">{title}</div>
-        <div className="more-sub">{sub}</div>
-      </div>
-      <ChevronDownIcon/>
-    </div>
-  );
-}
-
 export function NextButton({ label, onClick }) {
   return (
     <div className="next-btn" onClick={onClick} style={{ cursor: 'pointer' }}>
@@ -98,10 +85,9 @@ export function ControlPanel({
   shapes, selectedShape,
   units, activeUnit,
   dimensions,
-  moreTitle, moreSub,
   nextLabel,
   open = true, showBody = true, extra, onStep, onNext,
-  onSelectShape, onSelectUnit, onFraction, onValue, onMore,
+  onSelectShape, onSelectUnit, onFraction, onValue,
 }) {
   return (
     <div className={'panel' + (open ? '' : ' closed')}>
@@ -118,7 +104,6 @@ export function ControlPanel({
         <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
       </>)}
-      {showBody && <MoreOptions title={moreTitle} sub={moreSub} onClick={onMore}/>}
       <NextButton label={nextLabel} onClick={onNext}/>
     </div>
   );
