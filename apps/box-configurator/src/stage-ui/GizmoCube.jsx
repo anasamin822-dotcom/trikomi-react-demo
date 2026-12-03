@@ -1,42 +1,42 @@
-/* Orientation cube gizmo (top-right of canvas). */
+/* Orientation cube gizmo (top-right of canvas): frosted-glass cube, soft glowing edges. */
 
 export function GizmoCube({ top = 'Top', front = 'Front', right = 'Right', size = 104, onTop, onFront, onRight }) {
   return (
     <svg className="gizmo" viewBox="0 0 104 108" width={size} height={Math.round(size * 108 / 104)}>
       <defs>
-        <linearGradient id="gz-top" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#8E6BFF"/>
-          <stop offset="1" stopColor="#6A3FF0"/>
+        <linearGradient id="gz-glass-top" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#B9A8FF" stopOpacity="0.34"/>
+          <stop offset="1" stopColor="#8E7CF0" stopOpacity="0.16"/>
         </linearGradient>
-        <linearGradient id="gz-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4F44C4"/>
-          <stop offset="1" stopColor="#3A3199"/>
+        <linearGradient id="gz-glass-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#9B8AF5" stopOpacity="0.22"/>
+          <stop offset="1" stopColor="#6E5CD0" stopOpacity="0.10"/>
         </linearGradient>
-        <linearGradient id="gz-right" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#372DA3"/>
-          <stop offset="1" stopColor="#262072"/>
+        <linearGradient id="gz-glass-right" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7E6BE0" stopOpacity="0.16"/>
+          <stop offset="1" stopColor="#5347A8" stopOpacity="0.08"/>
         </linearGradient>
+        <filter id="gz-edge-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="1.6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
       </defs>
-      {/* soft glow behind the cube */}
-      <path d="M52 8 L94 31 L94 75 L52 98 L10 75 L10 31 Z" fill="#6A24FF" opacity="0.22"/>
-      <path d="M52 4 L98 29 L52 54 L6 29 Z" fill="url(#gz-top)" stroke="#6A3FF0" strokeWidth="8" strokeLinejoin="round" onClick={onTop} style={{ cursor: 'pointer' }}/>
-      <path d="M6 29 L52 54 L52 102 L6 77 Z" fill="url(#gz-front)" stroke="#3A3199" strokeWidth="8" strokeLinejoin="round" onClick={onFront} style={{ cursor: 'pointer' }}/>
-      <path d="M52 54 L98 29 L98 77 L52 102 Z" fill="url(#gz-right)" stroke="#262072" strokeWidth="8" strokeLinejoin="round" onClick={onRight} style={{ cursor: 'pointer' }}/>
-      {/* crisp edges so the three faces read clearly */}
-      <g stroke="#B9A8FF" strokeWidth="1.4" strokeLinecap="round" opacity="0.9" pointerEvents="none" fill="none">
-        <path d="M52 54 L52 100"/>
-        <path d="M52 54 L8 30.5"/>
-        <path d="M52 54 L96 30.5"/>
-        <path d="M52 6 L96 30.5"/>
-        <path d="M52 6 L8 30.5"/>
-        <path d="M8 30.5 L8 75"/>
-        <path d="M96 30.5 L96 75"/>
-        <path d="M8 75 L52 100"/>
-        <path d="M96 75 L52 100"/>
+      {/* glass faces (click targets) */}
+      <path d="M52 6 L96 30 L52 54 L8 30 Z" fill="url(#gz-glass-top)" onClick={onTop} style={{ cursor: 'pointer' }}/>
+      <path d="M8 30 L52 54 L52 102 L8 78 Z" fill="url(#gz-glass-front)" onClick={onFront} style={{ cursor: 'pointer' }}/>
+      <path d="M52 54 L96 30 L96 78 L52 102 Z" fill="url(#gz-glass-right)" onClick={onRight} style={{ cursor: 'pointer' }}/>
+      {/* soft glowing edges */}
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#gz-edge-glow)" pointerEvents="none">
+        <path d="M52 6 L96 30 L52 54 L8 30 Z" stroke="#CFC4FF" strokeWidth="1.7" opacity="0.95"/>
+        <path d="M8 30 L8 78 M96 30 L96 78 M52 54 L52 102" stroke="#AFA0F2" strokeWidth="1.4" opacity="0.8"/>
+        <path d="M8 78 L52 102 L96 78" stroke="#8E7DE0" strokeWidth="1.3" opacity="0.65"/>
       </g>
-      <text pointerEvents="none" x="52" y="31" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#F4F1FF" stroke="#2A1B5E" strokeWidth="3" paintOrder="stroke">{top}</text>
-      <text pointerEvents="none" x="29" y="74" textAnchor="middle" fontSize="14" fontWeight="600" fill="#F4F1FF" stroke="#211852" strokeWidth="3" paintOrder="stroke">{front}</text>
-      <text pointerEvents="none" x="75" y="74" textAnchor="middle" fontSize="14" fontWeight="600" fill="#F4F1FF" stroke="#1B1445" strokeWidth="3" paintOrder="stroke">{right}</text>
+      {/* sheen on the top face */}
+      <path d="M52 12 L86 30 L52 48 L18 30 Z" fill="#FFFFFF" opacity="0.07" pointerEvents="none"/>
+      {/* labels sheared onto each face plane */}
+      <text pointerEvents="none" textAnchor="middle" fontSize="16" fontWeight="600" fill="#EDEAFF" transform="matrix(0.527 0.287 -0.527 0.287 52 33)">{top}</text>
+      <text pointerEvents="none" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#F2F0FF" transform="matrix(0.878 0.479 0 1 30 72)">{front}</text>
+      <text pointerEvents="none" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#E4E0FC" transform="matrix(0.878 -0.479 0 1 74 72)">{right}</text>
     </svg>
   );
 }
