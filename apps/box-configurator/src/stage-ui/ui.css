@@ -34,7 +34,7 @@
 }
 .stage-ui-root .brand-sub{font-size:calc(var(--u)*23);font-weight:400;color:#B9B7DC;white-space:nowrap}
 .stage-ui-root .seg{
-  position:absolute;left:calc(var(--u)*528);top:calc(var(--u)*26);
+  position:absolute;left:max(calc(50% - var(--u)*396),calc(var(--u)*528));top:calc(var(--u)*26);
   width:calc(var(--u)*504);height:calc(var(--u)*62);
   background:#0D0D29;border-radius:calc(var(--u)*31);
   display:flex;align-items:stretch;padding:calc(var(--u)*5);gap:calc(var(--u)*4);
