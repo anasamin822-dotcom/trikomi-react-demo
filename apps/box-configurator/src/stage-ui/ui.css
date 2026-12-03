@@ -158,7 +158,7 @@
 }
 .stage-ui-root .next-btn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
 .stage-ui-root .bar{
-  position:absolute;left:calc(var(--u)*38);top:calc(var(--u)*756);
+  position:absolute;left:calc(var(--u)*38);bottom:calc(var(--u)*26);
   width:calc(var(--u)*1192);height:calc(var(--u)*94);
   background:#16162E;border-radius:calc(var(--u)*32);
   display:flex;align-items:center;padding:0 calc(var(--u)*30) 0 calc(var(--u)*30);
@@ -190,7 +190,7 @@
 .stage-ui-root .bar-btn svg{width:calc(var(--u)*30);height:calc(var(--u)*30)}
 .stage-ui-root .bar-btn + .bar-btn{margin-left:calc(var(--u)*30)}
 .stage-ui-root .export{
-  position:absolute;left:calc(var(--u)*1254);top:calc(var(--u)*758);
+  position:absolute;left:calc(var(--u)*1254);bottom:calc(var(--u)*26);
   width:calc(var(--u)*306);height:calc(var(--u)*94);
   background:var(--purple);border-radius:calc(var(--u)*18);
   display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*14);
