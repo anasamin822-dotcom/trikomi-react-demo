@@ -4,7 +4,7 @@ import { Editor2D } from './Editor2D';
 import { ThreeCanvas } from './ThreeCanvas';
 
 export const MainContent = observer(() => {
-  const [viewMode, setViewMode] = useState<'2d' | '3d' | 'split'>('split');
+  const [viewMode, setViewMode] = useState<'2d' | '3d' | 'split'>('3d');
 
   // Recalculate canvas sizes when view mode (2D, 3D, or Split) changes
   useEffect(() => {

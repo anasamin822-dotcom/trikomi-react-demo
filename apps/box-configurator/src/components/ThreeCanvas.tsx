@@ -9,6 +9,7 @@ import { reaction } from 'mobx';
 const ThreeCanvasToolbar = observer(({ handleZoom, handleRecenterCamera }: { handleZoom: (f: number) => void, handleRecenterCamera: () => void }) => {
   return (
     <div
+      className="three-canvas-toolbar"
       style={{
         position: 'absolute',
         bottom: '16px',
@@ -225,8 +226,8 @@ export const ThreeCanvas = observer(({ }: {}) => {
 
     // 1. Use the shared global Viewer Store
     const engineStore = viewerStore;
-    engineStore.backgroundColor = '#ffffff'; // Default to white
-    engineStore.floorTransparent = false;    // Ensure floor transparency is turned off by default
+    engineStore.backgroundColor = 'transparent'; // Stage backdrop: show the stage image behind the box
+    engineStore.floorTransparent = true;
 
     // 2. Initialize Viewer
     const assetBaseUrl = import.meta.env.PROD ? '../assets/' : '/packages/core/dist/assets/';
@@ -363,7 +364,7 @@ export const ThreeCanvas = observer(({ }: {}) => {
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', position: 'relative', background: 'radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%)' }}>
+    <div style={{ width: '100%', height: '100%', position: 'relative', background: 'transparent' }}>
       <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
 
       <ThreeCanvasToolbar handleZoom={handleZoom} handleRecenterCamera={handleRecenterCamera} />

@@ -340,7 +340,7 @@ input[type="number"] {
 .canvas-container {
   flex: 1;
   position: relative;
-  background: var(--color-bg-base);
+  background: transparent;
   height: 100%;
   min-width: 0;
 }
@@ -933,3 +933,28 @@ button.primary-btn:hover {
 
 
 
+
+/* ---- Stage UI overlay (preview wiring; additive only) ---- */
+.stage-ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+.stage-ui-overlay .brand,
+.stage-ui-overlay .seg,
+.stage-ui-overlay .tools,
+.stage-ui-overlay .gizmo,
+.stage-ui-overlay .panel,
+.stage-ui-overlay .bar,
+.stage-ui-overlay .export {
+  pointer-events: auto;
+}
+.stage-ui-active .editor-panel,
+.stage-ui-active .panel-toggle-btn,
+.stage-ui-active .view-switcher-container,
+.stage-ui-active .editor-2d-container > .header,
+.stage-ui-active .editor-2d-toolbar,
+.stage-ui-active .three-canvas-toolbar {
+  display: none !important; /* overrides inline display on the old floating toolbars */
+}
