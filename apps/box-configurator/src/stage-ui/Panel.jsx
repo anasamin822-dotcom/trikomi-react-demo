@@ -87,7 +87,7 @@ export function ControlPanel({
   dimensions,
   nextLabel, hideNextOnPortrait = false,
   open = true, showBody = true, extra, onStep, onNext,
-  onSelectShape, onSelectUnit, onFraction, onValue,
+  onSelectShape, onSelectUnit, onFraction, onValue, actions = [],
 }) {
   return (
     <div className={'panel' + (open ? '' : ' closed')}>
@@ -104,6 +104,16 @@ export function ControlPanel({
         <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
       </>)}
+      {actions.length > 0 && (
+        <div className="panel-actions">
+          {actions.map(a => (
+            <div key={a.key} className="panel-action" onClick={a.onClick} style={{ cursor: 'pointer' }}>
+              {a.icon}
+              <span>{a.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
       <NextButton label={nextLabel} onClick={onNext} hideOnPortrait={hideNextOnPortrait}/>
     </div>
   );

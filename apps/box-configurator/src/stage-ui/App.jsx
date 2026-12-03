@@ -95,9 +95,10 @@ export function StageUI({
         onSelectUnit={onSelectUnit}
         onFraction={onFraction}
         onValue={onValue}
+        actions={actions}
       />
       <div className="tool-circle panel-toggle" onClick={onTogglePanel} title={panelOpen ? 'Close panel' : 'Open panel'}>{panelOpen ? <ChevronRightIcon/> : <ChevronLeftIcon/>}</div>
-      <BottomBar fraction={foldFraction} actions={actions} onPlay={onPlay} onFraction={onFold}/>
+      <BottomBar fraction={foldFraction} onPlay={onPlay} onFraction={onFold}/>
       <ExportButton label={exportLabel} onClick={onExport}/>
     </div>
   );
