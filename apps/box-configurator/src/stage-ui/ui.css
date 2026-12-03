@@ -55,7 +55,7 @@
 .stage-ui-root .seg-item svg{width:calc(var(--u)*26);height:calc(var(--u)*26)}
 .stage-ui-root .seg-item.active{background:var(--purple);color:#fff}
 .stage-ui-root .seg-label-short{display:none}
-.stage-ui-root .tools{position:absolute;left:calc(var(--u)*60);top:calc(var(--u)*100);bottom:calc(var(--u)*122);display:flex;flex-direction:column;justify-content:center}
+.stage-ui-root .tools{position:absolute;left:calc(var(--u)*557);top:calc(var(--u)*100);bottom:calc(var(--u)*122);display:flex;flex-direction:column;justify-content:center;z-index:3}
 .stage-ui-root .tool-circle{
   width:calc(var(--u)*70);height:calc(var(--u)*70);border-radius:50%;
   background:#151628;display:flex;align-items:center;justify-content:center;
