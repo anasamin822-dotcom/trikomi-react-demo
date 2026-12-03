@@ -1024,3 +1024,10 @@ button.primary-btn:hover {
 
 /* 2D view shows the stage backdrop like 3D */
 .stage-ui-active .editor-2d-wrapper{background:transparent;border-right:0}
+
+/* Split view: 2D and 3D side by side in the free area, equal halves */
+.stage-ui-active .editor-2d-wrapper{height:auto;margin:calc(var(--u)*100) 0 calc(var(--u)*122) calc(var(--u)*152);transition:margin .4s ease}
+.stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*440)}
+.stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*152)}
+.stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-left:0}
+.stage-ui-active .main-content > .editor-2d-wrapper:not([style*="none"]) + .canvas-container:not([style*="none"]){border-left:1px solid rgba(255,255,255,.12)}

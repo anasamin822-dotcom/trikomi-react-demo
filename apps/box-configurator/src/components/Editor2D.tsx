@@ -373,7 +373,7 @@ const DesignLayer = observer(({ selectedNodeId, selectedDesignElementId, setSele
 
   return (
     <Layer>
-      <Rect x={0} y={0} width={layoutBounds.width} height={layoutBounds.height} fill="#1a1d24" />
+      <Rect x={0} y={0} width={layoutBounds.width} height={layoutBounds.height} fill={isExport ? "#1a1d24" : "transparent"} />
 
       <Group x={-layoutBounds.minX} y={-layoutBounds.minY}>
         <Group>
@@ -664,11 +664,12 @@ export const Editor2D = observer(() => {
         const h = containerRef.current.offsetHeight;
         setDimensions({ width: w, height: h });
 
-        if (w > 0 && prevWidthRef.current === 0) {
-          setStagePos({
-            x: w / 2 - (configStore.layoutBounds.width / 2) * stageScaleRef.current,
-            y: h / 2 - (configStore.layoutBounds.height / 2) * stageScaleRef.current
-          });
+        if (w > 0 && h > 0) {
+          // keep the whole dieline visible and centred when the pane is resized (split view, panel open/close)
+          const { width: bw, height: bh } = configStore.layoutBounds;
+          const fit = bw > 0 && bh > 0 ? Math.min(0.4, (w - 24) / bw, (h - 24) / bh) : 0.4;
+          setStageScale(fit);
+          setStagePos({ x: w / 2 - (bw / 2) * fit, y: h / 2 - (bh / 2) * fit });
         }
         prevWidthRef.current = w;
       }
