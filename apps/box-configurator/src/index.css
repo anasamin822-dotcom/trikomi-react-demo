@@ -1034,14 +1034,15 @@ button.primary-btn:hover {
 
 /* ---- Stage UI: phone layout (portrait, narrow) ---- */
 @media (max-width: 900px) and (orientation: portrait) {
-  .app-container { --mb: calc(64px + 38dvh + 8px); }
-  .app-container.stage-ui-panel-closed { --mb: 64px; }
+  .app-container { --mb: calc(64px + 38dvh + 48px); }
+  .app-container.stage-ui-panel-closed { --mb: 104px; }
   .stage-ui-root { --u: 0.9px; }
   .stage-ui-root .brand { left: 8px; top: 8px; width: auto; height: 40px; padding: 0 14px; }
   .stage-ui-root .brand .logo { width: 30px; height: 30px; }
   .stage-ui-root .brand-name { font-size: 16px; margin-left: 8px; }
   .stage-ui-root .brand-divider, .stage-ui-root .brand-sub { display: none; }
-  .stage-ui-root .panel-toggle { left: auto; right: 8px; top: 8px; width: 40px; height: 40px; }
+  .stage-ui-root .panel-toggle { left: 50%; margin-left: -20px; top: auto; bottom: calc(64px + 38dvh + 4px); width: 40px; height: 40px; transform: rotate(90deg) !important; transition: bottom .4s ease, transform .3s ease; }
+  .stage-ui-panel-closed .stage-ui-root .panel-toggle { bottom: 64px; transform: rotate(-90deg) !important; }
   .stage-ui-root .seg { left: 8px; right: 8px; top: 56px; width: auto; height: 44px; padding: 4px; }
   .stage-ui-root .seg-item { font-size: 13px; gap: 6px; }
   .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
