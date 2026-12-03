@@ -7,9 +7,11 @@ import { EighthWallSlamSDK } from '@trikomi/core/8thwall';
 import { IconSprite } from './components/Icon';
 import ViewerCanvas from './components/ViewerCanvas';
 import { StageBackdrop } from './components/StageBackdrop';
+import { Icon } from './components/Icon';
 import { Header } from './components/Header';
 import { Panel } from './components/Panel';
 import { Toolbar } from './components/Toolbar';
+import { LeftPanel, SceneItem } from './components/LeftPanel';
 import { DEFAULT_LIGHTING, Lighting } from './components/LightingCard';
 
 type Snap = { env: number; envPicked: number | null; mat: number; picked: number | null; light: Lighting };
@@ -35,6 +37,14 @@ const App = observer(function App() {
   const [autoRot, setAutoRot] = useState(true);
   const [grid, setGrid] = useState(false);
   const viewIdx = useRef(0);
+  const [items, setItems] = useState<SceneItem[]>([]);
+  const meshes = useRef<Record<string, any>>({});
+  const [selected, setSelected] = useState('knot');
+  const [leftTab, setLeftTab] = useState<'models' | 'graph'>('models');
+  const [leftOpen, setLeftOpen] = useState(() => window.innerWidth > window.innerHeight);
+  const [mode, setMode] = useState<'orbit' | 'pan'>('orbit');
+  const [gizmoMode, setGizmoMode] = useState<'translate' | 'rotate' | 'scale' | null>(null);
+  const [uiHidden, setUiHidden] = useState(false);
   const say = (t: string) => { setToast(t); window.setTimeout(() => setToast(''), 1600); };
 
   // undo / redo history of the selections (material, environment, lighting)
@@ -84,6 +94,21 @@ const App = observer(function App() {
     const node = modelManager.convert(mesh);
     viewer.runtimeRoot.add(node);
     viewerStore.setCurrentModel(mesh);
+    const id = 'm' + Date.now() + Math.floor(Math.random() * 1000);
+    meshes.current[id] = mesh;
+    setItems((l) => [...l, { id, name: mesh.name, kind: type }]);
+    setSelected(id);
+  };
+  const selectItem = (id: string) => {
+    setSelected(id);
+    if (id !== 'knot' && meshes.current[id]) viewerStore.setCurrentModel(meshes.current[id]);
+  };
+  const setNav = (m: 'orbit' | 'pan') => {
+    setMode(m);
+    const c: any = orbit()?.controls; if (!c) return;
+    c.enablePan = true;
+    c.mouseButtons = { LEFT: m === 'pan' ? 2 : 0, MIDDLE: 1, RIGHT: m === 'pan' ? 0 : 2 };
+    c.touches = { ONE: m === 'pan' ? 1 : 0, TWO: 2 };
   };
   const toggleAR = () => {
     const viewer = V(); if (!viewer) return;
@@ -105,7 +130,7 @@ const App = observer(function App() {
     // so Back reloads the viewer's main page. This also releases the camera.
     window.location.href = window.location.pathname;
   };
-  const editMode = (m: 'translate' | 'rotate' | 'scale') => { viewerStore.setEditingMode(true); gizmo()?.setMode(m); };
+  const editMode = (m: 'translate' | 'rotate' | 'scale') => { viewerStore.setEditingMode(true); gizmo()?.setMode(m); setGizmoMode(m); };
   const onTab = (t: string) => {
     if (t === 'shot') { exporter()?.takeScreenshot(); return; }   // original: ExportPlugin.takeScreenshot
     if (t === 'ar') { if (!viewerStore.isArActive) toggleAR(); if (viewerStore.isArActive) setTab('ar'); return; }
@@ -137,13 +162,40 @@ const App = observer(function App() {
       <div className={panelOpen ? "app" : "app pclosed"}>
         <div className="stagebox">
           <StageBackdrop active={envPicked === null} />
-          <ViewerCanvas swatch={picked} env={envPicked} centered={!panelOpen} light={light} api={api} />
+          <ViewerCanvas swatch={picked} env={envPicked} centered={!panelOpen || uiHidden} light={light} api={api} />
         </div>
-        <div className="ui">
+        <div className={uiHidden ? "ui uihide" : "ui"}>
           <Header tab={tab} onTab={onTab} />
           <Panel light={light} onLight={changeLight} open={panelOpen} onToggle={() => setPanelOpen((o) => !o)} env={env} onEnv={pickEnv} mat={mat} onMat={pickMat} />
-          <button type="button" className="resetbox" onClick={() => { window.location.href = window.location.pathname; }}>Reset Design</button>
-          <Toolbar actions={actions} active={activeMap} onAR={toggleAR} arOn={viewerStore.isArActive} />
+          <LeftPanel tab={leftTab} onTab={setLeftTab} items={items} selected={selected} onSelect={selectItem} onAdd={addPrimitive} open={leftOpen} onClose={() => window.innerWidth <= window.innerHeight && setLeftOpen(false)} picked={picked} onMat={pickMat} />
+          <button type="button" className={"lhandle" + (leftOpen ? " lopen" : "")} aria-label={leftOpen ? "Close models panel" : "Open models panel"} aria-expanded={leftOpen} onClick={() => setLeftOpen((o) => !o)}><Icon name={leftOpen ? "i-lt" : "i-rt"} /></button>
+          <div className="prem"><b>Premium 3D Experience</b><span>Real-time Ray Tracing</span></div>
+          <button type="button" className="capbtn" onClick={() => exporter()?.takeScreenshot()}><Icon name="i-cam" />Capture Screenshot</button>
+          <Toolbar
+            mode={mode} onMode={setNav} gizmo={viewerStore.editingMode ? gizmoMode ?? 'translate' : null} onGizmo={editMode}
+            onZoom={(k) => api.current?.zoomBy(k)} onFrame={() => api.current?.frame()} onReset={() => api.current?.resetView()}
+            onMeasure={() => say('Measure is not available in this build yet')}
+            onHide={() => setUiHidden((h) => !h)} hidden={uiHidden}
+            view={[
+              { label: 'Camera views', old: 'Add', icon: 'i-plus', on: viewerStore.showCameraViews, run: actions.Add },
+              { label: 'Auto-rotate', old: 'Redo', icon: 'i-redo', on: viewerStore.autoRotate, run: actions.Redo },
+              { label: 'Grid', old: 'Grid', icon: 'i-grid', on: viewerStore.showGrid, run: actions.Grid },
+              { label: 'Environment', old: 'World', icon: 'i-globe', on: viewerStore.showEnvironment, run: actions.World },
+              { label: 'Env as background', old: 'Image', icon: 'i-img', on: viewerStore.useEnvAsBackground, run: actions.Image },
+              { label: 'Floor transparent', old: 'Layers', icon: 'i-layers', on: viewerStore.floorTransparent, run: actions.Layers },
+              { label: 'Side panel', old: 'Layout', icon: 'i-cols', on: panelOpen, run: actions.Layout },
+            ]}
+            more={[
+              { group: 'ADD SHAPE', label: 'Add cube', old: 'Model', icon: 'i-cube', run: actions.Model },
+              { group: 'ADD SHAPE', label: 'Add sphere', old: 'Environment', icon: 'i-globe', run: actions.Environment },
+              { group: 'ADD SHAPE', label: 'Add cylinder', old: 'Library', icon: 'i-cyl', run: actions.Library },
+              { group: 'EXPORT', label: 'Download GLB', old: 'Download', icon: 'i-dl', run: actions.Download },
+              { group: 'EXPORT', label: 'Screenshot', old: 'Camera', icon: 'i-cam', run: actions.Camera },
+              { group: 'TOOLS', label: 'Edit mode', old: 'Pen', icon: 'i-pen', on: viewerStore.editingMode, run: actions.Pen },
+              { group: 'TOOLS', label: 'Start AR (8THAR)', old: '8THAR', icon: 'i-ar', on: viewerStore.isArActive, run: toggleAR },
+              { group: 'TOOLS', label: 'Reset design (reload)', old: 'Reset Design', icon: 'i-rot', run: () => { window.location.href = window.location.pathname; } },
+            ]}
+          />
           {viewerStore.showCameraViews && (
             <div className="camviews">
               <div className="cvt">Camera Views</div>

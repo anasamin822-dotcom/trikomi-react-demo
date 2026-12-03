@@ -4,7 +4,7 @@ import original from '../assets/trikomi.png';
 /* VictorShell logo. 'mark' is the violet V from the mockup.
    'original' (default) is the original VictorShell logo from sir's repo. */
 export function Logo({ variant = 'original' }: { variant?: 'mark' | 'original' }) {
-  if (variant === 'original') return <img className="vlogo-img" src={original} alt="VictorShell" />;
+  if (variant === 'original') return <img className="vlogo-img" src={original} alt="Trikomi" />;
   return (
     <svg className="vlogo" viewBox="0 0 100 75" role="img" aria-label="VictorShell">
       <defs>

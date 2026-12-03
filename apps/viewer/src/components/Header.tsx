@@ -13,7 +13,7 @@ export function Header({ tab, onTab }: { tab: string; onTab: (t: string) => void
     <header>
       <div className="brand">
         <Logo />
-        <b>VictorShell</b>
+        <b>Trikomi</b>
         <i></i>
         <span>3D Viewer</span>
       </div>

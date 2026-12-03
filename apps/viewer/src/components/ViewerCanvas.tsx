@@ -84,7 +84,7 @@ export const ViewerCanvas = observer(({ swatch = null, env = null, centered = fa
     viewer.addPlugin(new TransformGizmoPlugin());
 
     // Camera rig panned +x so the scene centers in the free area left of the panel
-    const PAN_FULL = 2.1;
+    const PAN_FULL = 0.45;
     const panFor = () => (window.innerWidth / window.innerHeight < 1 || centeredRef.current ? 0 : PAN_FULL);
     let PAN_X = panFor(); // pan fraction state is kept in panFrac below
     const LOOK_Y = 2.2;
@@ -170,6 +170,12 @@ export const ViewerCanvas = observer(({ swatch = null, env = null, centered = fa
     if (api) api.current = {
       resetView: () => setCam(CAM0.x, CAM0.y, CAM0.z),
       setAutoRotate: (v: boolean) => { autoRotate.current = v; },
+      frame: () => {
+        const c = ctl(); const tg = c ? c.target : new THREE.Vector3(0, LOOK_Y, 0);
+        const L = Math.hypot(CAM0.x, CAM0.y - LOOK_Y, CAM0.z);
+        const d = viewer.camera.position.clone().sub(tg); if (d.lengthSq() < 1e-6) d.set(0, 0.3, 1);
+        d.setLength(L); tg.set(0, LOOK_Y, 0); viewer.camera.position.copy(tg).add(d); if (c) { c.target.copy(tg); c.update(); } else viewer.camera.lookAt(tg);
+      },
       zoomBy: (k: number) => {
         const c = ctl(); const t = c ? c.target : new THREE.Vector3(0, LOOK_Y, 0);
         const d = viewer.camera.position.clone().sub(t); const len = Math.min(16, Math.max(8.5, d.length() * k));
