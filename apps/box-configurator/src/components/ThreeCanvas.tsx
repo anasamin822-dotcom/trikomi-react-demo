@@ -294,10 +294,15 @@ export const ThreeCanvas = observer(({ }: {}) => {
     viewer.camera.position.set(3, 3, 5);
     viewer.camera.lookAt(0, 0, 0);
 
+    let resizeTimer = null;
     const resizeObserver = new ResizeObserver(() => {
-      if (viewer && typeof viewer.handleResize === 'function') {
-        viewer.handleResize();
-      }
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (viewer && typeof viewer.handleResize === 'function') {
+          viewer.handleResize();
+          viewer.needsRender = true;
+        }
+      }, 150);
     });
     if (containerRef.current) {
       resizeObserver.observe(containerRef.current);

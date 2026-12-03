@@ -44,7 +44,7 @@ export interface BoxConfigJson {
 export class ConfigStore {
 
   // Animation State
-  unfoldProgress: number = 0; // 0 = fully folded (closed), 1 = fully unfolded (flat)
+  unfoldProgress: number = 0.28; // 0 = fully folded (closed), 1 = fully unfolded (flat)
 
   // Whole Box Templates (sourced from @trikomi/box package)
   boxTemplates = boxTemplates;
@@ -73,7 +73,7 @@ export class ConfigStore {
       // Deep clone to prevent mutating the original template
       this.rootNode = JSON.parse(JSON.stringify(boxTpl.rootNode));
       this.setSelectedNodeId(this.rootNode.id);
-      this.unfoldProgress = 0; // Reset animation
+      this.unfoldProgress = 0.28; // Reset animation
       
       // Auto-recenter camera or trigger updates
       if (this.viewerInstance) {

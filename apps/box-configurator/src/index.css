@@ -1060,6 +1060,7 @@ button.primary-btn:hover {
 .stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*526)}
 .stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*152)}
 .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-left:0;margin-right:calc(var(--u)*566)}
+.stage-ui-active.stage-ui-panel-closed .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-right:calc(var(--u)*152)}
 .stage-ui-active .main-content > .editor-2d-wrapper:not([style*="none"]) + .canvas-container:not([style*="none"]){border-left:1px solid rgba(255,255,255,.12)}
 
 /* ---- Stage UI: phone layout (portrait, narrow) ---- */
