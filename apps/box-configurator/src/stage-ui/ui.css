@@ -158,7 +158,7 @@
   font-size:calc(var(--u)*24);font-weight:600;color:#fff;
 }
 .stage-ui-root .next-btn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
-.stage-ui-root .panel-actions{display:flex;gap:calc(var(--u)*12);margin-top:calc(var(--u)*16);flex:none}
+.stage-ui-root .panel-actions{display:flex;gap:calc(var(--u)*12);margin-top:calc(var(--u)*16);margin-bottom:calc(var(--u)*16);flex:none}
 .stage-ui-root .panel-action{
   flex:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);
   background:#252641;border-radius:calc(var(--u)*14);height:calc(var(--u)*48);

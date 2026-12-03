@@ -1072,7 +1072,7 @@ button.primary-btn:hover {
   .stage-ui-root .brand-name { font-size: 16px; margin-left: 8px; }
   .stage-ui-root .brand-divider, .stage-ui-root .brand-sub { display: none; }
   .stage-ui-root .panel-toggle { left: 50%; margin-left: -20px; top: auto; bottom: calc(64px + var(--sh) + 4px); width: 40px; height: 40px; transform: rotate(90deg) !important; transition: bottom .4s ease, transform .3s ease; }
-  .stage-ui-panel-closed .stage-ui-root .panel-toggle { bottom: 64px; transform: rotate(-90deg) !important; }
+  .stage-ui-panel-closed .stage-ui-root .panel-toggle { top: auto; bottom: 64px; transform: rotate(-90deg) !important; }
   .stage-ui-root .seg { left: auto; right: 8px; top: 8px; width: auto; height: 40px; padding: 3px; }
   .stage-ui-root .seg-item { font-size: 12px; gap: 4px; padding: 0 9px; }
   .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
@@ -1081,6 +1081,7 @@ button.primary-btn:hover {
   .stage-ui-root .home-btn { left: auto; right: 196px; top: 10px; width: 36px; height: 36px; }
   .stage-ui-root .home-btn svg { width: 18px; height: 18px; }
   .stage-ui-root .tools { left: 8px; top: 60px; bottom: var(--mb); }
+  .app-container:has(.editor-2d-wrapper:not([style*="none"])) .stage-ui-root .tools { left: 8px; }
   .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
   .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }
   .stage-ui-root .gizmo, .stage-ui-panel-closed .stage-ui-root .gizmo { left: auto; right: 8px; top: 64px; width: 48px; height: 50px; transform: none; }
@@ -1144,6 +1145,7 @@ button.primary-btn:hover {
   .stage-ui-root .home-btn { left: auto; right: 196px; top: 10px; width: 36px; height: 36px; }
   .stage-ui-root .home-btn svg { width: 18px; height: 18px; }
   .stage-ui-root .tools { left: 8px; top: 60px; bottom: var(--mb); }
+  .app-container:has(.editor-2d-wrapper:not([style*="none"])) .stage-ui-root .tools { left: 8px; }
   .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
   .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }
   .stage-ui-root .gizmo { right: calc(var(--pw) + 22px); top: 64px; width: 48px; height: 50px; transform: none; transition: right .4s ease; }
