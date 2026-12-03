@@ -5,7 +5,7 @@ import mailer from '../assets/shape-mailer.png';
 import custom from '../assets/shape-custom.png';
 
 const Thumb = ({ src, alt }) => (
-  <img className="thumb" src={src} alt={alt} style={{ width: 'calc(var(--u)*86)', height: 'calc(var(--u)*67)', objectFit: 'contain' }} />
+  <img className="thumb" src={src} alt={alt} style={{ width: 'calc(var(--u)*80)', height: 'calc(var(--u)*58)', objectFit: 'contain' }} />
 );
 
 export function TuckEndThumb() { return <Thumb src={tuckEnd} alt="Tuck End" />; }
