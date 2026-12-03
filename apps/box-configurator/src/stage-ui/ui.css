@@ -59,8 +59,9 @@
 .stage-ui-root .gizmo text{font-family:'Poppins',sans-serif}
 .stage-ui-root .gizmo path[style*='pointer']:hover{filter:brightness(1.18)}
 .stage-ui-root .panel{
-  position:absolute;right:calc(var(--u)*42);top:calc(var(--u)*106);
-  width:calc(var(--u)*386);height:auto;max-height:calc(100dvh - var(--u)*260);
+  --u:clamp(0.6px,min(0.05vw,0.08889dvh),0.7px); /* panel stops growing past the approved 1464x785 size */
+  position:absolute;right:calc(var(--u)*42);top:calc(50% - var(--u)*11);transform:translateY(-50%);
+  width:calc(var(--u)*386);height:auto;max-height:calc(100dvh - var(--u)*222);
   background:var(--panel);border-radius:calc(var(--u)*28);border:1px solid #1E1F3C;
   padding:calc(var(--u)*24) calc(var(--u)*24) calc(var(--u)*16);
   display:flex;flex-direction:column;
