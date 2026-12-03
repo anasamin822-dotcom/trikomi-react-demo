@@ -22,7 +22,7 @@ const App = observer(function App() {
   const qs = new URLSearchParams(window.location.search);
   const [light, setLight] = useState<Lighting>(DEFAULT_LIGHTING);
   const [tab, setTab] = useState('viewer');
-  const [panelOpen, setPanelOpen] = useState(() => !qs.has('closed'));
+  const [panelOpen, setPanelOpen] = useState(() => !qs.has('closed') && !(window.innerWidth <= window.innerHeight)); // phone (portrait): right panel starts closed
   const urlMat = qs.get('mat');
   const [mat, setMat] = useState(() => Number(urlMat ?? 0) || 0);
   // null = untouched: knot keeps sir's original material until a swatch is clicked
@@ -247,7 +247,6 @@ const App = observer(function App() {
           <LeftPanel tab={leftTab} onTab={setLeftTab} items={items} selected={selected} onSelect={selectItem} onAdd={addPrimitive} open={leftOpen} onClose={() => window.innerWidth <= window.innerHeight && setLeftOpen(false)} picked={picked} onMat={pickMat} />
           <button type="button" className={"lhandle" + (leftOpen ? " lopen" : "")} aria-label={leftOpen ? "Close models panel" : "Open models panel"} aria-expanded={leftOpen} onClick={() => setLeftOpen((o) => !o)}><Icon name={leftOpen ? "i-lt" : "i-rt"} /></button>
           <div className="prem"><b>Premium 3D Experience</b><span>Real-time Ray Tracing</span></div>
-          <button type="button" className="capbtn" onClick={() => { window.location.href = window.location.pathname; }}><Icon name="i-rot" />Reset design</button>
           <Toolbar
             mode={mode} onMode={setNav} gizmo={viewerStore.editingMode ? gizmoMode ?? 'translate' : null} onGizmo={editMode}
             shapes={[
@@ -270,7 +269,6 @@ const App = observer(function App() {
               { group: 'EXPORT', label: 'Download GLB', old: 'Download', icon: 'i-dl', run: actions.Download },
               { group: 'TOOLS', label: 'Grid', old: 'Grid', icon: 'i-grid', on: viewerStore.showGrid, run: actions.Grid },
               { group: 'TOOLS', label: 'Edit mode', old: 'Pen', icon: 'i-pen', on: viewerStore.editingMode, run: actions.Pen },
-              { group: 'TOOLS', label: 'Reset design', old: 'Reset Design', icon: 'i-rot', cls: 'po', run: () => { window.location.href = window.location.pathname; } },
             ]}
           />
           {viewerStore.showCameraViews && (

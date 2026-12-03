@@ -92,6 +92,7 @@ export const ViewerCanvas = observer(({ swatch = null, env = null, centered = fa
     const camOff = new THREE.Vector3(0, 4.4 - 1.7, 12.5);
     camOff.applyAxisAngle(new THREE.Vector3(0, 1, 0), az);
     if (window.innerWidth / window.innerHeight < 1) camOff.multiplyScalar(1.5); // phones: knot a little smaller so it sits on the podium
+    else camOff.multiplyScalar(window.innerWidth / window.innerHeight < 1.4 ? 0.92 : 0.82); // laptop/desktop: start closer so the knot fills more of the stage
     viewer.camera.position.set(camOff.x, 1.7 + camOff.y, camOff.z);
     viewer.camera.lookAt(0, LOOK_Y, 0);
     const orbit = viewer.getPlugin(OrbitControlsPlugin);
@@ -213,7 +214,7 @@ export const ViewerCanvas = observer(({ swatch = null, env = null, centered = fa
         const shiftPx = PAN_X * fracFull * w;
         const portraitNow = w / h < 1;
         const shiftY = portraitNow ? h * MOBILE_LIFT : 0; // phones: raise the knot so it stands on the podium
-        if (portraitNow && Math.abs(cam.zoom - 0.7) > 0.001) { cam.zoom = 0.7; cam.updateProjectionMatrix(); } // phones: knot sized to sit on the podium
+        if (portraitNow && Math.abs(cam.zoom - 0.84) > 0.001) { cam.zoom = 0.84; cam.updateProjectionMatrix(); } // phones: knot sized to sit on the podium
         if (w > 0 && cam.setViewOffset) {
           if (shiftPx > 0.01 || shiftY > 0.01) cam.setViewOffset(w, h, shiftPx, shiftY, w, h);
           else if (cam.view && cam.view.enabled) cam.clearViewOffset();
