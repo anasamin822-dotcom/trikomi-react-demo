@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import { ArrowRightIcon, ChevronDownIcon, GearIcon } from './Icons';
 /* Right configurator panel and its building blocks. */
 
-export function Steps({ steps = [], active }) {
+export function Steps({ steps = [], active, onSelect = () => {} }) {
   return (
     <div className="steps">
       {steps.map(s => (
-        <div key={s.num} className={'step' + (s.num === active ? ' active' : '')}>
+        <div key={s.num} className={'step' + (s.num === active ? ' active' : '')} onClick={() => onSelect(s.num)} style={{ cursor: 'pointer' }}>
           <span className="step-num">{s.num}</span>
           <span className="step-label">{s.label}</span>
         </div>
@@ -84,9 +84,9 @@ function MoreOptions({ title = 'More options', sub, onClick }) {
   );
 }
 
-export function NextButton({ label }) {
+export function NextButton({ label, onClick }) {
   return (
-    <div className="next-btn">
+    <div className="next-btn" onClick={onClick} style={{ cursor: 'pointer' }}>
       <span>{label}</span>
       <ArrowRightIcon/>
     </div>
@@ -100,12 +100,14 @@ export function ControlPanel({
   dimensions,
   moreTitle, moreSub,
   nextLabel,
+  showBody = true, onStep, onNext,
   onSelectShape, onSelectUnit, onFraction, onValue, onMore,
 }) {
   return (
     <div className="panel">
-      <Steps steps={steps} active={activeStep}/>
+      <Steps steps={steps} active={activeStep} onSelect={onStep}/>
       <div className="panel-title">{title}</div>
+      {showBody && (<>
       <ShapeCards shapes={shapes} selected={selectedShape} onSelect={onSelectShape}/>
       <div className="dim-row">
         <span className="dim-title">Dimensions</span>
@@ -115,7 +117,8 @@ export function ControlPanel({
         <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
       <MoreOptions title={moreTitle} sub={moreSub} onClick={onMore}/>
-      <NextButton label={nextLabel}/>
+      </>)}
+      <NextButton label={nextLabel} onClick={onNext}/>
     </div>
   );
 }

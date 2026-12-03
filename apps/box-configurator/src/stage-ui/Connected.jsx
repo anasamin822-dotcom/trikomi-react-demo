@@ -32,14 +32,36 @@ const write = (key, internal) => {
 export const ConnectedStageUI = observer(() => {
   const anim = useRef(null);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [step, setStep] = useState(1);
   const view = configStore.viewMode;
 
   useEffect(() => {
     configStore.setUnit('mm');
     const el = document.querySelector('.app-container');
-    if (el) el.classList.toggle('stage-ui-more', moreOpen);
+    if (el) el.classList.toggle('stage-ui-more', moreOpen || step > 1);
     window.dispatchEvent(new Event('resize'));
-  }, [moreOpen]);
+  }, [moreOpen, step]);
+
+  /* Steps map onto the original sidebar tabs: Style and Design are the two
+   * halves of Appearance (colour/texture, then text/image layers), Finish is Render. */
+  const STEP_TAB = { 2: 'appearance', 3: 'appearance', 4: 'render' };
+  const goStep = (n) => {
+    setStep(n);
+    setMoreOpen(false);
+    if (n > 1) configStore.setSidebarTab(STEP_TAB[n]);
+    if (n === 3) setTimeout(() => document.querySelectorAll('.sidebar-content .control-card')[1]?.scrollIntoView(), 50);
+  };
+  const STEP_INFO = {
+    1: ['Choose Box Shape', 'Next: Style'],
+    2: ['Choose Style', 'Next: Design'],
+    3: ['Add Design', 'Next: Finish'],
+    4: ['Finish & Render', 'Export Design'],
+  };
+  const onNext = () => {
+    if (step < 4) goStep(step + 1);
+    else (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG());
+  };
+  const snap = { top: [0, 1, 0.001], front: [0, 0, 1], right: [1, 0, 0] };
 
   const dimensions = ['width', 'height', 'depth'].map(key => {
     const internal = read(key);
@@ -84,6 +106,13 @@ export const ConnectedStageUI = observer(() => {
   return (
     <>
       <StageUI
+        activeStep={step}
+        panelTitle={STEP_INFO[step][0]}
+        nextLabel={STEP_INFO[step][1]}
+        panelBody={step === 1}
+        onStep={goStep}
+        onNext={onNext}
+        onGizmo={(k) => stageActions.snap3d?.(snap[k])}
         activeView={view}
         selectedShape={configStore.activeBoxTemplateId}
         activeUnit={configStore.activeUnit}
@@ -96,7 +125,7 @@ export const ConnectedStageUI = observer(() => {
         onSelectUnit={(u) => configStore.setUnit(u)}
         onFraction={(key, f) => write(key, MIN + f * (MAX - MIN))}
         onValue={(key, v) => write(key, configStore.convertToInternal(v))}
-        onMore={() => setMoreOpen(o => !o)}
+        onMore={() => { configStore.setSidebarTab('structure'); setMoreOpen(o => !o); }}
         onPlay={play}
         onFold={(f) => configStore.setUnfoldProgress(1 - f)}
         onExport={() => (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG())}

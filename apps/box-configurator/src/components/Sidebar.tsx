@@ -7,7 +7,8 @@ import { RenderTab } from './tabs/RenderTab';
 
 export const Sidebar = observer(() => {
   const [isControlsOpen, setIsControlsOpen] = useState(true);
-  const [activeTab, setActiveTab] = useState<'structure' | 'appearance' | 'render'>('structure');
+  const activeTab = configStore.sidebarTab;
+  const setActiveTab = (t: 'structure' | 'appearance' | 'render') => configStore.setSidebarTab(t);
 
   // Dispatch window resize event at the end of the sidebar transition to recalculate canvas widths smoothly
   useEffect(() => {

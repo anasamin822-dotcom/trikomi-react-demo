@@ -68,14 +68,14 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onSelectShape, onSelectUnit, onFraction, onValue, onMore, onPlay, onFold, onAddImage, onExport,
+  onViewSelect, onStep, onNext, onGizmo, panelBody, onSelectShape, onSelectUnit, onFraction, onValue, onMore, onPlay, onFold, onAddImage, onExport,
 }) {
   return (
     <div className="app">
       <BrandPill name={brandName} sub={brandSub}/>
       <ViewSwitcher views={views} active={activeView} onSelect={onViewSelect}/>
       <ToolRail tools={tools}/>
-      <GizmoCube/>
+      <GizmoCube onTop={() => onGizmo?.('top')} onFront={() => onGizmo?.('front')} onRight={() => onGizmo?.('right')}/>
       <ControlPanel
         steps={steps}
         activeStep={activeStep}
@@ -88,6 +88,9 @@ export function StageUI({
         moreTitle="More options"
         moreSub={moreSub}
         nextLabel={nextLabel}
+        onStep={onStep}
+        onNext={onNext}
+        showBody={panelBody}
         onSelectShape={onSelectShape}
         onSelectUnit={onSelectUnit}
         onFraction={onFraction}

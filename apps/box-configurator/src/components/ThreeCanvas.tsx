@@ -364,6 +364,16 @@ export const ThreeCanvas = observer(({ }: {}) => {
     }
   };
 
+  const handleSnapView = (dir: number[]) => {
+    const viewer = viewerRef.current;
+    const controls = viewer?.getPlugin(OrbitControlsPlugin)?.controls;
+    if (!viewer || !controls) return;
+    const dist = viewer.camera.position.distanceTo(controls.target);
+    viewer.camera.position.copy(controls.target).addScaledVector(new THREE.Vector3(...dir).normalize(), dist);
+    controls.update();
+  };
+
+  stageActions.snap3d = handleSnapView;
   stageActions.zoom3d = handleZoom;
   stageActions.recenter3d = handleRecenterCamera;
 
