@@ -3,7 +3,7 @@
 @font-face{font-family:'Poppins';font-weight:600;src:url('fonts/poppins-600.woff2') format('woff2');font-display:block}
 @font-face{font-family:'Poppins';font-weight:700;src:url('fonts/poppins-700.woff2') format('woff2');font-display:block}
 .stage-ui-root{
-  --u:clamp(0.72px,min(0.0625vw,0.11111dvh),2px); 
+  --u:clamp(0.68px,min(0.05vw,0.08889dvh),2px); 
   --purple:#5A10F0;
   --purple-bright:#6A24FF;
   --sel-border:#7B2BFF;
@@ -56,6 +56,7 @@
 .stage-ui-root .gizmo{position:absolute;right:calc(var(--u)*454);top:calc(var(--u)*114);
   width:calc(var(--u)*104);height:calc(var(--u)*108)}
 .stage-ui-root .gizmo text{font-family:'Poppins',sans-serif}
+.stage-ui-root .gizmo path[style*='pointer']:hover{filter:brightness(1.18)}
 .stage-ui-root .panel{
   position:absolute;right:calc(var(--u)*42);top:calc(var(--u)*106);
   width:calc(var(--u)*386);height:auto;bottom:calc(var(--u)*154);

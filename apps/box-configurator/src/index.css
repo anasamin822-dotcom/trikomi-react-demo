@@ -678,6 +678,7 @@ button.primary-btn:hover {
   z-index: 1;
   margin: auto;
   width: 100%;
+  font-size: 14px;
   max-width: 75em;
   padding: 2.5em 2em;
   display: flex;
@@ -978,7 +979,7 @@ button.primary-btn:hover {
 
 /* Centre the 3D canvas in the free area between header, bottom bar, tool rail and panel */
 .app-container {
-  --u: clamp(0.72px, min(0.0625vw, 0.11111dvh), 2px); /* 1 mockup px at 1600x900 */
+  --u: clamp(0.68px, min(0.05vw, 0.08889dvh), 2px); /* 1 mockup px at 2000x1125 */
 }
 .stage-ui-active .canvas-container {
   margin: calc(var(--u)*100) calc(var(--u)*440) calc(var(--u)*122) calc(var(--u)*152);
@@ -1154,6 +1155,6 @@ button.primary-btn:hover {
   .stage-ui-root .tool-circle svg { width: 16px; height: 16px; }
 }
 
-@media (min-width: 1900px) and (min-height: 1000px) { .landing-inner { font-size: 21px; } }
-@media (min-width: 2400px) and (min-height: 1200px) { .landing-inner { font-size: 27px; } }
-@media (min-width: 3200px) and (min-height: 1800px) { .landing-inner { font-size: 37px; } }
+@media (min-width: 1900px) and (min-height: 1000px) { .landing-inner { font-size: 18px; } }
+@media (min-width: 2400px) and (min-height: 1200px) { .landing-inner { font-size: 24px; } }
+@media (min-width: 3200px) and (min-height: 1800px) { .landing-inner { font-size: 32px; } }
