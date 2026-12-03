@@ -2,7 +2,7 @@ import { BottomBar } from './BottomBar';
 import { BrandPill } from './BrandPill';
 import { ExportButton } from './ExportButton';
 import { GizmoCube } from './GizmoCube';
-import { CubeIcon, ExpandIcon, GridIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, SplitIcon, TextIcon } from './Icons';
+import { ArrowRightIcon, CubeIcon, ExpandIcon, GridIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, SplitIcon, TextIcon } from './Icons';
 import { ControlPanel } from './Panel';
 import { CustomThumb, MailerThumb, OpenTrayThumb, TuckEndThumb } from './ShapeThumbs';
 import { ToolRail } from './ToolRail';
@@ -68,7 +68,7 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onStep, onNext, onGizmo, panelBody, onSelectShape, onSelectUnit, onFraction, onValue, onMore, onPlay, onFold, onAddImage, onExport,
+  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onMore, onPlay, onFold, onAddImage, onExport,
 }) {
   return (
     <div className="app">
@@ -90,13 +90,16 @@ export function StageUI({
         nextLabel={nextLabel}
         onStep={onStep}
         onNext={onNext}
+        open={panelOpen}
         showBody={panelBody}
+        extra={panelExtra}
         onSelectShape={onSelectShape}
         onSelectUnit={onSelectUnit}
         onFraction={onFraction}
         onValue={onValue}
         onMore={onMore}
       />
+      <div className="tool-circle panel-toggle" onClick={onTogglePanel} title={panelOpen ? 'Close panel' : 'Open panel'} style={{ transform: panelOpen ? 'none' : 'rotate(180deg)' }}><ArrowRightIcon/></div>
       <BottomBar fraction={foldFraction} actions={actions} onPlay={onPlay} onFraction={onFold}/>
       <ExportButton label={exportLabel} onClick={onExport}/>
     </div>

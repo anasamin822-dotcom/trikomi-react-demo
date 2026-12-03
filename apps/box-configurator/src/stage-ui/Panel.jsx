@@ -100,14 +100,15 @@ export function ControlPanel({
   dimensions,
   moreTitle, moreSub,
   nextLabel,
-  showBody = true, onStep, onNext,
+  open = true, showBody = true, extra, onStep, onNext,
   onSelectShape, onSelectUnit, onFraction, onValue, onMore,
 }) {
   return (
-    <div className="panel">
+    <div className={'panel' + (open ? '' : ' closed')}>
       <Steps steps={steps} active={activeStep} onSelect={onStep}/>
       <div className="panel-title">{title}</div>
-      {showBody && (<>
+      {extra && <div className="panel-extra sidebar-content">{extra}</div>}
+      {showBody && !extra && (<>
       <ShapeCards shapes={shapes} selected={selectedShape} onSelect={onSelectShape}/>
       <div className="dim-row">
         <span className="dim-title">Dimensions</span>
@@ -116,8 +117,8 @@ export function ControlPanel({
       {dimensions.map(d => (
         <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
-      <MoreOptions title={moreTitle} sub={moreSub} onClick={onMore}/>
       </>)}
+      {showBody && <MoreOptions title={moreTitle} sub={moreSub} onClick={onMore}/>}
       <NextButton label={nextLabel} onClick={onNext}/>
     </div>
   );

@@ -5,6 +5,9 @@ import { configStore } from '../store/ConfigStore';
 import { viewerStore } from '@trikomi/core';
 import { stageActions } from './actions';
 import { StageUI } from './App';
+import { StructureTab } from '../components/tabs/StructureTab';
+import { AppearanceTab } from '../components/tabs/AppearanceTab';
+import { RenderTab } from '../components/tabs/RenderTab';
 import { CubeIcon, ExpandIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, TextIcon } from './Icons';
 
 /* Which panel/dimension each box control edits (same updateNodeDimension the
@@ -33,23 +36,19 @@ export const ConnectedStageUI = observer(() => {
   const anim = useRef(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [step, setStep] = useState(1);
+  const [panelOpen, setPanelOpen] = useState(true);
   const view = configStore.viewMode;
 
   useEffect(() => {
     configStore.setUnit('mm');
-    const el = document.querySelector('.app-container');
-    if (el) el.classList.toggle('stage-ui-more', moreOpen || step > 1);
-    window.dispatchEvent(new Event('resize'));
-  }, [moreOpen, step]);
+  }, []);
 
   /* Steps map onto the original sidebar tabs: Style and Design are the two
    * halves of Appearance (colour/texture, then text/image layers), Finish is Render. */
-  const STEP_TAB = { 2: 'appearance', 3: 'appearance', 4: 'render' };
   const goStep = (n) => {
     setStep(n);
     setMoreOpen(false);
-    if (n > 1) configStore.setSidebarTab(STEP_TAB[n]);
-    if (n === 3) setTimeout(() => document.querySelectorAll('.sidebar-content .control-card')[1]?.scrollIntoView(), 50);
+    if (n === 3) setTimeout(() => document.querySelectorAll('.panel-extra .control-card')[1]?.scrollIntoView(), 50);
   };
   const STEP_INFO = {
     1: ['Choose Box Shape', 'Next: Style'],
@@ -62,6 +61,20 @@ export const ConnectedStageUI = observer(() => {
     else (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG());
   };
   const snap = { top: [0, 1, 0.001], front: [0, 0, 1], right: [1, 0, 0] };
+
+  /* Close/open the right panel: the canvas margin transitions in CSS, canvases
+   * are told to resize while it moves. */
+  useEffect(() => {
+    document.querySelector('.app-container')?.classList.toggle('stage-ui-panel-closed', !panelOpen);
+    const t0 = performance.now();
+    let raf;
+    const tick = (t) => {
+      window.dispatchEvent(new Event('resize'));
+      if (t - t0 < 450) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [panelOpen]);
 
   const dimensions = ['width', 'height', 'depth'].map(key => {
     const internal = read(key);
@@ -106,10 +119,13 @@ export const ConnectedStageUI = observer(() => {
   return (
     <>
       <StageUI
+        panelOpen={panelOpen}
+        onTogglePanel={() => setPanelOpen(o => !o)}
         activeStep={step}
         panelTitle={STEP_INFO[step][0]}
         nextLabel={STEP_INFO[step][1]}
         panelBody={step === 1}
+        panelExtra={step === 1 ? (moreOpen ? <StructureTab/> : null) : step === 4 ? <RenderTab/> : <AppearanceTab/>}
         onStep={goStep}
         onNext={onNext}
         onGizmo={(k) => stageActions.snap3d?.(snap[k])}
@@ -125,7 +141,7 @@ export const ConnectedStageUI = observer(() => {
         onSelectUnit={(u) => configStore.setUnit(u)}
         onFraction={(key, f) => write(key, MIN + f * (MAX - MIN))}
         onValue={(key, v) => write(key, configStore.convertToInternal(v))}
-        onMore={() => { configStore.setSidebarTab('structure'); setMoreOpen(o => !o); }}
+        onMore={() => setMoreOpen(o => !o)}
         onPlay={play}
         onFold={(f) => configStore.setUnfoldProgress(1 - f)}
         onExport={() => (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG())}

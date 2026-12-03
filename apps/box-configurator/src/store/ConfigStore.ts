@@ -50,8 +50,6 @@ export class ConfigStore {
   boxTemplates = boxTemplates;
   activeBoxTemplateId: string = 'box-tuck-end';
   landingPageOpen: boolean = true;
-  sidebarTab: 'structure' | 'appearance' | 'render' = 'structure';
-  setSidebarTab(t: 'structure' | 'appearance' | 'render') { this.sidebarTab = t; }
   viewMode: '2d' | '3d' | 'split' = '3d';
   setViewMode(v: '2d' | '3d' | 'split') { this.viewMode = v; }
 
