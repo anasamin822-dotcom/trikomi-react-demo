@@ -1021,3 +1021,6 @@ button.primary-btn:hover {
 .stage-ui-root .gizmo{transition:transform .4s ease}
 .stage-ui-panel-closed .stage-ui-root .gizmo{transform:translateX(calc(var(--u)*420))}
 .stage-ui-root .panel-toggle{pointer-events:auto;position:absolute;left:calc(var(--u)*1490);top:calc(var(--u)*30);width:calc(var(--u)*56);height:calc(var(--u)*56);cursor:pointer;transition:transform .3s ease}
+
+/* 2D view shows the stage backdrop like 3D */
+.stage-ui-active .editor-2d-wrapper{background:transparent;border-right:0}
