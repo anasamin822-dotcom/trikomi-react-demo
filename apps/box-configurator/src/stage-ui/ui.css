@@ -23,7 +23,7 @@
   background:#151628;border-radius:calc(var(--u)*31);
   display:flex;align-items:center;padding:0 calc(var(--u)*28);
 }
-.stage-ui-root .brand .logo{width:calc(var(--u)*34);height:calc(var(--u)*38);flex:none}
+.stage-ui-root .brand .logo{width:calc(var(--u)*46);height:calc(var(--u)*46);margin:0 calc(var(--u)*-6);flex:none;object-fit:contain}
 .stage-ui-root .brand-name{
   font-size:calc(var(--u)*30);font-weight:700;color:var(--text);
   margin-left:calc(var(--u)*12);white-space:nowrap;
