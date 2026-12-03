@@ -11,9 +11,9 @@ import { ViewSwitcher } from './ViewSwitcher';
  * All content is props/data-driven; defaults reproduce the approved mockup. */
 
 const DEFAULT_VIEWS = [
-  { key: '3d',    label: '3D View',    icon: ({ active }) => <CubeIcon size={26} color={active ? '#fff' : '#C6C4E4'} strokeWidth={1.8}/> },
-  { key: '2d',    label: '2D View',    icon: () => <GridIcon size={26}/> },
-  { key: 'split', label: 'Split View', icon: () => <SplitIcon size={26}/> },
+  { key: '3d',    label: '3D View',    short: '3D',    icon: ({ active }) => <CubeIcon size={26} color={active ? '#fff' : '#C6C4E4'} strokeWidth={1.8}/> },
+  { key: '2d',    label: '2D View',    short: '2D',    icon: () => <GridIcon size={26}/> },
+  { key: 'split', label: 'Split View', short: 'Split', icon: () => <SplitIcon size={26}/> },
 ];
 
 const DEFAULT_TOOLS = [
@@ -67,7 +67,7 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport,
+  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false,
 }) {
   return (
     <div className="app">
@@ -85,6 +85,7 @@ export function StageUI({
         activeUnit={activeUnit}
         dimensions={dimensions}
         nextLabel={nextLabel}
+        hideNextOnPortrait={hideNextOnPortrait}
         onStep={onStep}
         onNext={onNext}
         open={panelOpen}

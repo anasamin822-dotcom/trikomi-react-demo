@@ -59,6 +59,23 @@ export const ConnectedStageUI = observer(() => {
   };
   const snap = { top: [0, 1, 0.001], front: [0, 0, 1], right: [1, 0, 0] };
 
+  /* Keep the panel toggle glued to the panel's left edge, vertically centred
+   * (panel height fits its content, so it moves with the step). */
+  useEffect(() => {
+    const place = () => {
+      const t = document.querySelector('.stage-ui-root .panel-toggle');
+      const p = document.querySelector('.stage-ui-root .panel');
+      if (!t) return;
+      const portrait = window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
+      if (!panelOpen || portrait || !p) { t.style.top = ''; return; }
+      const r = p.getBoundingClientRect();
+      t.style.top = Math.round(r.top + r.height / 2 - t.offsetHeight / 2) + 'px';
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [step, panelOpen]);
+
   /* Close/open the right panel: the canvas margin transitions in CSS, canvases
    * are told to resize while it moves. */
   useEffect(() => {
@@ -126,6 +143,7 @@ export const ConnectedStageUI = observer(() => {
         panelExtra={step === 2 ? <StructureTab/> : step === 3 ? <AppearanceTab/> : step === 4 ? <RenderTab/> : null}
         onStep={goStep}
         onNext={onNext}
+        hideNextOnPortrait={step === 4}
         onGizmo={(k) => stageActions.snap3d?.(snap[k])}
         activeView={view}
         selectedShape={configStore.activeBoxTemplateId}

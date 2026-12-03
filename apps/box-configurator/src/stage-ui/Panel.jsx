@@ -71,9 +71,9 @@ function DimensionSlider({ label, value, fraction, onFraction = () => {}, onValu
   );
 }
 
-export function NextButton({ label, onClick }) {
+export function NextButton({ label, onClick, hideOnPortrait = false }) {
   return (
-    <div className="next-btn" onClick={onClick} style={{ cursor: 'pointer' }}>
+    <div className={'next-btn' + (hideOnPortrait ? ' next-hide-portrait' : '')} onClick={onClick} style={{ cursor: 'pointer' }}>
       <span>{label}</span>
       <ArrowRightIcon/>
     </div>
@@ -85,7 +85,7 @@ export function ControlPanel({
   shapes, selectedShape,
   units, activeUnit,
   dimensions,
-  nextLabel,
+  nextLabel, hideNextOnPortrait = false,
   open = true, showBody = true, extra, onStep, onNext,
   onSelectShape, onSelectUnit, onFraction, onValue,
 }) {
@@ -104,7 +104,7 @@ export function ControlPanel({
         <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
       </>)}
-      <NextButton label={nextLabel} onClick={onNext}/>
+      <NextButton label={nextLabel} onClick={onNext} hideOnPortrait={hideNextOnPortrait}/>
     </div>
   );
 }
