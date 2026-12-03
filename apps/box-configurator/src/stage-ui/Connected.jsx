@@ -113,6 +113,8 @@ export const ConnectedStageUI = observer(() => {
     { key: 'expand', icon: <ExpandIcon/>, onClick: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); } },
   ];
   const fileRef = useRef(null);
+  const colorRef = useRef(null);
+  const BOX_COLORS = ['#8B5CF6', '#3B82F6', '#14B8A6', '#22C55E', '#F97316', '#EF4444', '#FFFFFF'];
   const actions = [
     { key: 'add-text', label: 'Add Text', icon: <TextIcon/>, onClick: () => stageActions.addText?.() },
     { key: 'add-image', label: 'Add Image', icon: <ImageIcon/>, onClick: () => fileRef.current?.click() },
@@ -161,7 +163,14 @@ export const ConnectedStageUI = observer(() => {
         onFold={(f) => configStore.setUnfoldProgress(1 - f)}
         onExport={() => (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG())}
         onHome={() => configStore.setLandingPageOpen(true)}
+        boxColors={BOX_COLORS}
+        activeColor={configStore.rootNode?.color}
+        onColor={(c) => configStore.setGlobalBoxColor(c)}
+        onCustomColor={() => colorRef.current?.click()}
+        onDielineExpand={() => configStore.setViewMode('2d')}
+        onDielineDownload={() => configStore.exportDielineToSVG()}
       />
+      <input ref={colorRef} type="color" hidden onChange={(e) => configStore.setGlobalBoxColor(e.target.value)} />
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { stageActions.uploadImage?.(e); e.target.value = ''; }} />
     </>
   );

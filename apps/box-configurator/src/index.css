@@ -966,7 +966,9 @@ button.primary-btn:hover {
 .stage-ui-overlay .gizmo,
 .stage-ui-overlay .panel,
 .stage-ui-overlay .bar,
-.stage-ui-overlay .export {
+.stage-ui-overlay .export,
+.stage-ui-overlay .dieline-panel,
+.stage-ui-overlay .presets-bar {
   pointer-events: auto;
 }
 .stage-ui-active .editor-panel,
@@ -983,9 +985,12 @@ button.primary-btn:hover {
   --u: clamp(0.68px, min(0.05vw, 0.08889dvh), 2px); /* 1 mockup px at 2000x1125 */
 }
 .stage-ui-active .canvas-container {
-  margin: calc(var(--u)*100) calc(var(--u)*526) calc(var(--u)*122) calc(var(--u)*152);
+  margin: calc(var(--u)*100) calc(var(--u)*526) calc(var(--u)*122) calc(var(--u)*572);
   height: auto;
 }
+
+/* Next pinned to the panel bottom (panel stretches from header to above Export) */
+.stage-ui-active .stage-ui-root .next-btn { margin-top: auto; }
 
 /* Panel stretched down to the bottom bar: spread spare height between sections */
 .stage-ui-active .stage-ui-root .dim-row,
@@ -1036,17 +1041,17 @@ button.primary-btn:hover {
 .stage-ui-active .canvas-container{transition:margin .4s ease}
 .stage-ui-active.stage-ui-panel-closed .canvas-container{margin-right:calc(var(--u)*152)}
 .stage-ui-root .panel{transition:transform .4s ease,opacity .3s ease}
-.stage-ui-root .panel.closed{transform:translateX(calc(var(--u)*500)) translateY(-50%);opacity:0;pointer-events:none}
+.stage-ui-root .panel.closed{transform:translateX(calc(var(--u)*500));opacity:0;pointer-events:none}
 .stage-ui-root .gizmo{transition:transform .4s ease}
 .stage-ui-panel-closed .stage-ui-root .gizmo{transform:translateX(calc(var(--u)*506))}
-.stage-ui-root .panel-toggle{--u:clamp(0.62px,min(0.055vw,0.096dvh),0.78px);pointer-events:auto;position:absolute;right:calc(var(--u)*438);top:calc(var(--u)*300);width:calc(var(--u)*56);height:calc(var(--u)*56);cursor:pointer;transition:transform .3s ease,top .3s ease,right .4s ease;z-index:2}
+.stage-ui-root .panel-toggle{--u:clamp(0.62px,min(0.055vw,0.096dvh),1.04px);pointer-events:auto;position:absolute;right:calc(var(--u)*436);top:calc(var(--u)*300);width:calc(var(--u)*56);height:calc(var(--u)*56);cursor:pointer;transition:transform .3s ease,top .3s ease,right .4s ease;z-index:2}
 .stage-ui-panel-closed .stage-ui-root .panel-toggle{right:calc(var(--u)*24);top:50%;transform:translateY(-50%)}
 
 /* 2D view shows the stage backdrop like 3D */
 .stage-ui-active .editor-2d-wrapper{background:transparent;border-right:0}
 
 /* Split view: 2D and 3D side by side in the free area, equal halves */
-.stage-ui-active .editor-2d-wrapper{height:auto;margin:calc(var(--u)*100) 0 calc(var(--u)*122) calc(var(--u)*152);transition:margin .4s ease}
+.stage-ui-active .editor-2d-wrapper{height:auto;margin:calc(var(--u)*100) 0 calc(var(--u)*122) calc(var(--u)*572);transition:margin .4s ease}
 .stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*526)}
 .stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*152)}
 .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-left:0}
@@ -1172,6 +1177,14 @@ button.primary-btn:hover {
   .stage-ui-root .tools { top: 56px; }
   .stage-ui-root .tool-circle { width: 32px; height: 32px; margin-bottom: 4px; }
   .stage-ui-root .tool-circle svg { width: 16px; height: 16px; }
+}
+
+/* Phone/compact layouts: the dieline panel and presets strip are desktop-only */
+@media (max-width: 900px) and (orientation: portrait) {
+  .stage-ui-root .dieline-panel, .stage-ui-root .presets-bar { display: none; }
+}
+@media (max-width: 899px) and (orientation: landscape) {
+  .stage-ui-root .dieline-panel, .stage-ui-root .presets-bar { display: none; }
 }
 
 @media (min-width: 1900px) and (min-height: 1000px) { .landing-inner { font-size: 18px; } }

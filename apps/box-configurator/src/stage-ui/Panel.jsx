@@ -71,6 +71,23 @@ function DimensionSlider({ label, value, fraction, onFraction = () => {}, onValu
   );
 }
 
+/* Box colour swatches: preset paints + a custom picker (last circle).
+ * active: current hex; onColor(hex) applies it. */
+export function ColorRow({ colors = [], active, onColor = () => {}, onCustom = () => {} }) {
+  const norm = (c) => (c || '').toLowerCase();
+  return (
+    <div className="color-block">
+      <span className="color-title">Color</span>
+      <div className="color-row">
+        {colors.map(c => (
+          <span key={c} className={'swatch' + (norm(active) === norm(c) ? ' active' : '')} style={{ background: c }} onClick={() => onColor(c)}/>
+        ))}
+        <span className="swatch custom" onClick={onCustom} title="Custom color"/>
+      </div>
+    </div>
+  );
+}
+
 export function NextButton({ label, onClick, hideOnPortrait = false }) {
   return (
     <div className={'next-btn' + (hideOnPortrait ? ' next-hide-portrait' : '')} onClick={onClick} style={{ cursor: 'pointer' }}>
@@ -87,7 +104,7 @@ export function ControlPanel({
   dimensions,
   nextLabel, hideNextOnPortrait = false,
   open = true, showBody = true, extra, onStep, onNext,
-  onSelectShape, onSelectUnit, onFraction, onValue, actions = [],
+  onSelectShape, onSelectUnit, onFraction, onValue, actions = [], colors, activeColor, onColor, onCustomColor,
 }) {
   return (
     <div className={'panel' + (open ? '' : ' closed')}>
@@ -103,6 +120,7 @@ export function ControlPanel({
       {dimensions.map(d => (
         <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
+      {colors && <ColorRow colors={colors} active={activeColor} onColor={onColor} onCustom={onCustomColor}/>}
       </>)}
       {actions.length > 0 && (
         <div className="panel-actions">

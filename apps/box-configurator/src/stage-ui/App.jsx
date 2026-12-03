@@ -4,6 +4,8 @@ import { ExportButton } from './ExportButton';
 import { GizmoCube } from './GizmoCube';
 import { ChevronLeftIcon, ChevronRightIcon, CubeIcon, ExpandIcon, GridIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, SplitIcon, TextIcon } from './Icons';
 import { ControlPanel } from './Panel';
+import { DielinePanel } from './DielinePanel';
+import { PresetsBar } from './PresetsBar';
 import { CustomThumb, MailerThumb, OpenTrayThumb, TuckEndThumb } from './ShapeThumbs';
 import { ToolRail } from './ToolRail';
 import { ViewSwitcher } from './ViewSwitcher';
@@ -67,7 +69,7 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false, onHome,
+  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false, onHome, boxColors, activeColor, onColor, onCustomColor, onDielineExpand, onDielineDownload,
 }) {
   return (
     <div className="app">
@@ -97,7 +99,13 @@ export function StageUI({
         onFraction={onFraction}
         onValue={onValue}
         actions={actions}
+        colors={boxColors}
+        activeColor={activeColor}
+        onColor={onColor}
+        onCustomColor={onCustomColor}
       />
+      <DielinePanel onExpand={onDielineExpand} onDownload={onDielineDownload}/>
+      <PresetsBar shapes={shapes} selected={selectedShape} onSelect={onSelectShape}/>
       <div className="tool-circle panel-toggle" onClick={onTogglePanel} title={panelOpen ? 'Close panel' : 'Open panel'}>{panelOpen ? <ChevronRightIcon/> : <ChevronLeftIcon/>}</div>
       <BottomBar fraction={foldFraction} onPlay={onPlay} onFraction={onFold}/>
       <ExportButton label={exportLabel} onClick={onExport}/>
