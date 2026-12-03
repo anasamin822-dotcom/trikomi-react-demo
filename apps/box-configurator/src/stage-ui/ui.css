@@ -58,7 +58,7 @@
 .stage-ui-root .gizmo text{font-family:'Poppins',sans-serif}
 .stage-ui-root .panel{
   position:absolute;left:calc(var(--u)*1172);top:calc(var(--u)*106);
-  width:calc(var(--u)*386);height:calc(var(--u)*616);
+  width:calc(var(--u)*386);height:auto;bottom:calc(var(--u)*154);
   background:var(--panel);border-radius:calc(var(--u)*28);border:1px solid #1E1F3C;
   padding:calc(var(--u)*24) calc(var(--u)*24) calc(var(--u)*18);
   display:flex;flex-direction:column;

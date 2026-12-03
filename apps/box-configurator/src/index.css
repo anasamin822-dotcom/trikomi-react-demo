@@ -967,3 +967,7 @@ button.primary-btn:hover {
   margin: calc(var(--u)*100) calc(var(--u)*440) calc(var(--u)*122) calc(var(--u)*152);
   height: auto;
 }
+
+/* Panel stretched down to the bottom bar: spread spare height between sections */
+.stage-ui-active .stage-ui-root .dim-row,
+.stage-ui-active .stage-ui-root .more { margin-top: auto; }
