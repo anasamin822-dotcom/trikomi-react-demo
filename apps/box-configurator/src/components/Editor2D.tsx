@@ -1,4 +1,5 @@
 import { drawUniversalHole, _PathAdapter, DESIGN_SCALE, _DESIGN_CENTER_X, _DESIGN_CENTER_Y, _DESIGN_WIDTH, _DESIGN_HEIGHT, getPatternCanvasCached, getClockwisePath } from '@trikomi/core/box';
+import { stageActions } from '../stage-ui/actions';
 import React, { useState, useEffect, useRef } from 'react';
 import { Stage, Layer, Rect, Transformer, Line, Text, Group, Circle, Image, Shape } from 'react-konva';
 import { observer } from 'mobx-react-lite';
@@ -815,6 +816,12 @@ export const Editor2D = observer(() => {
       });
     }
   };
+
+  stageActions.zoomIn2d = zoomIn;
+  stageActions.zoomOut2d = zoomOut;
+  stageActions.recenter2d = recenter;
+  stageActions.addText = addText;
+  stageActions.uploadImage = handleImageUpload;
 
   return (
     <div className="editor-2d-container" style={{ display: 'flex', flexDirection: 'column', height: '100%', width: '100%' }}>

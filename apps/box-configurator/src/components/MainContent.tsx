@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Editor2D } from './Editor2D';
 import { ThreeCanvas } from './ThreeCanvas';
+import { configStore } from '../store/ConfigStore';
 
 export const MainContent = observer(() => {
-  const [viewMode, setViewMode] = useState<'2d' | '3d' | 'split'>('3d');
+  const viewMode = configStore.viewMode;
+  const setViewMode = (v: '2d' | '3d' | 'split') => configStore.setViewMode(v);
 
   // Recalculate canvas sizes when view mode (2D, 3D, or Split) changes
   useEffect(() => {

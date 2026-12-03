@@ -7,7 +7,7 @@ import {
   findBoxNode, findParentNodeAndEdge,
   propagateWidthChange, clampHoleToBounds,
   applyGlobalAnimationTiming, applyGlobalBoxColor,
-  convertToDisplay, convertToInternal, getFormattedValue,
+  convertToDisplay, convertToInternal, getFormattedValue, DESIGN_SCALE,
 } from '@trikomi/core/box';
 
 // Re-export package types for convenience — UI components can import from here
@@ -50,6 +50,8 @@ export class ConfigStore {
   boxTemplates = boxTemplates;
   activeBoxTemplateId: string = 'box-tuck-end';
   landingPageOpen: boolean = true;
+  viewMode: '2d' | '3d' | 'split' = '3d';
+  setViewMode(v: '2d' | '3d' | 'split') { this.viewMode = v; }
 
   setLandingPageOpen(val: boolean) {
     this.landingPageOpen = val;

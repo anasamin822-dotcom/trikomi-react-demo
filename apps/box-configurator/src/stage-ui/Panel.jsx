@@ -1,3 +1,5 @@
+import { Track } from './Track';
+import { useEffect, useState } from 'react';
 import { ArrowRightIcon, ChevronDownIcon, GearIcon } from './Icons';
 /* Right configurator panel and its building blocks. */
 
@@ -14,53 +16,64 @@ export function Steps({ steps = [], active }) {
   );
 }
 
-export function ShapeCard({ label, thumb, selected }) {
+export function ShapeCard({ label, thumb, selected, onClick }) {
   return (
-    <div className={'card' + (selected ? ' selected' : '')}>
+    <div className={'card' + (selected ? ' selected' : '')} onClick={onClick} style={{ cursor: 'pointer' }}>
       {thumb}
       <div className="card-label">{label}</div>
     </div>
   );
 }
 
-export function ShapeCards({ shapes = [], selected }) {
+export function ShapeCards({ shapes = [], selected, onSelect = () => {} }) {
   return (
     <div className="cards">
       {shapes.map(s => (
-        <ShapeCard key={s.key} label={s.label} thumb={s.thumb} selected={s.key === selected}/>
+        <ShapeCard key={s.key} label={s.label} thumb={s.thumb} selected={s.key === selected} onClick={() => onSelect(s.key)}/>
       ))}
     </div>
   );
 }
 
-export function UnitToggle({ units = ['in', 'mm', 'cm'], active = 'mm' }) {
+export function UnitToggle({ units = ['in', 'mm', 'cm'], active = 'mm', onSelect = () => {} }) {
   return (
     <div className="unit-toggle">
       {units.map(u => (
-        <span key={u} className={'unit' + (u === active ? ' active' : '')}>{u}</span>
+        <span key={u} className={'unit' + (u === active ? ' active' : '')} onClick={() => onSelect(u)} style={{ cursor: 'pointer' }}>{u}</span>
       ))}
     </div>
   );
 }
 
-/* fraction: 0..1 position of fill + thumb along the track */
-export function DimensionSlider({ label, value, fraction }) {
+/* fraction: 0..1 position of fill + thumb along the track.
+ * onFraction: called while dragging; onValue: called with the typed value. */
+function DimensionSlider({ label, value, fraction, onFraction = () => {}, onValue = () => {} }) {
   const pct = fraction * 100 + '%';
+  const [text, setText] = useState(String(value));
+  useEffect(() => { setText(String(value)); }, [value]);
+  const commit = () => { const n = parseFloat(text); if (isFinite(n)) onValue(n); else setText(String(value)); };
   return (
     <div className="slider-row">
       <span className="slider-label">{label}</span>
-      <div className="track">
+      <Track className="track" fraction={fraction} onChange={onFraction}>
         <div className="fill" style={{ width: pct }}></div>
         <div className="thumb-dot" style={{ left: pct }}></div>
-      </div>
-      <span className="val">{value}</span>
+      </Track>
+      <input
+        className="val"
+        value={text}
+        inputMode="decimal"
+        onChange={e => setText(e.target.value)}
+        onBlur={commit}
+        onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+      />
     </div>
   );
 }
 
-export function MoreOptions({ title = 'More options', sub }) {
+function MoreOptions({ title = 'More options', sub, onClick }) {
   return (
-    <div className="more">
+    <div className="more" onClick={onClick} style={{ cursor: 'pointer' }}>
       <GearIcon/>
       <div className="more-text">
         <div className="more-title">{title}</div>
@@ -87,20 +100,21 @@ export function ControlPanel({
   dimensions,
   moreTitle, moreSub,
   nextLabel,
+  onSelectShape, onSelectUnit, onFraction, onValue, onMore,
 }) {
   return (
     <div className="panel">
       <Steps steps={steps} active={activeStep}/>
       <div className="panel-title">{title}</div>
-      <ShapeCards shapes={shapes} selected={selectedShape}/>
+      <ShapeCards shapes={shapes} selected={selectedShape} onSelect={onSelectShape}/>
       <div className="dim-row">
         <span className="dim-title">Dimensions</span>
-        <UnitToggle units={units} active={activeUnit}/>
+        <UnitToggle units={units} active={activeUnit} onSelect={onSelectUnit}/>
       </div>
       {dimensions.map(d => (
-        <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction}/>
+        <DimensionSlider key={d.label} label={d.label} value={d.value} fraction={d.fraction} onFraction={f => onFraction(d.key, f)} onValue={v => onValue(d.key, v)}/>
       ))}
-      <MoreOptions title={moreTitle} sub={moreSub}/>
+      <MoreOptions title={moreTitle} sub={moreSub} onClick={onMore}/>
       <NextButton label={nextLabel}/>
     </div>
   );

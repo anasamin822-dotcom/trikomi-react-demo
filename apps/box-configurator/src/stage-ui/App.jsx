@@ -32,10 +32,10 @@ const DEFAULT_STEPS = [
 ];
 
 const DEFAULT_SHAPES = [
-  { key: 'tuck-end',  label: 'Tuck End',  thumb: <TuckEndThumb/> },
-  { key: 'open-tray', label: 'Open Tray', thumb: <OpenTrayThumb/> },
-  { key: 'mailer',    label: 'Mailer',    thumb: <MailerThumb/> },
-  { key: 'custom',    label: 'Custom',    thumb: <CustomThumb/> },
+  { key: 'box-tuck-end',  label: 'Tuck End',  thumb: <TuckEndThumb/> },
+  { key: 'box-open-tray', label: 'Open Tray', thumb: <OpenTrayThumb/> },
+  { key: 'box-mailer',    label: 'Mailer',    thumb: <MailerThumb/> },
+  { key: 'box-custom',    label: 'Custom',    thumb: <CustomThumb/> },
 ];
 
 const DEFAULT_DIMENSIONS = [
@@ -59,7 +59,7 @@ export function StageUI({
   activeStep = 1,
   panelTitle = 'Choose Box Shape',
   shapes = DEFAULT_SHAPES,
-  selectedShape = 'mailer',
+  selectedShape = 'box-mailer',
   units = ['in', 'mm', 'cm'],
   activeUnit = 'mm',
   dimensions = DEFAULT_DIMENSIONS,
@@ -68,11 +68,12 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
+  onViewSelect, onSelectShape, onSelectUnit, onFraction, onValue, onMore, onPlay, onFold, onAddImage, onExport,
 }) {
   return (
     <div className="app">
       <BrandPill name={brandName} sub={brandSub}/>
-      <ViewSwitcher views={views} active={activeView}/>
+      <ViewSwitcher views={views} active={activeView} onSelect={onViewSelect}/>
       <ToolRail tools={tools}/>
       <GizmoCube/>
       <ControlPanel
@@ -87,9 +88,14 @@ export function StageUI({
         moreTitle="More options"
         moreSub={moreSub}
         nextLabel={nextLabel}
+        onSelectShape={onSelectShape}
+        onSelectUnit={onSelectUnit}
+        onFraction={onFraction}
+        onValue={onValue}
+        onMore={onMore}
       />
-      <BottomBar fraction={foldFraction} actions={actions}/>
-      <ExportButton label={exportLabel}/>
+      <BottomBar fraction={foldFraction} actions={actions} onPlay={onPlay} onFraction={onFold}/>
+      <ExportButton label={exportLabel} onClick={onExport}/>
     </div>
   );
 }

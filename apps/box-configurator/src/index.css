@@ -971,3 +971,10 @@ button.primary-btn:hover {
 /* Panel stretched down to the bottom bar: spread spare height between sections */
 .stage-ui-active .stage-ui-root .dim-row,
 .stage-ui-active .stage-ui-root .more { margin-top: auto; }
+
+/* Wired stage UI: value inputs, original sidebar opened by "More options" */
+.stage-ui-root input.val{border:0;outline:0;font-family:inherit;width:calc(var(--u)*72);color:#E9E7F6}
+.stage-ui-active.stage-ui-more .editor-panel{
+  display:flex !important;position:fixed;left:calc(var(--u)*140);top:calc(var(--u)*100);bottom:calc(var(--u)*130);
+  height:auto;z-index:300;border-radius:16px;border:1px solid var(--color-border);
+}

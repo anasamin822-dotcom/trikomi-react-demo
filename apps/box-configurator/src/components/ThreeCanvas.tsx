@@ -5,6 +5,7 @@ import { ThreeViewer, OrbitControlsPlugin, EnvironmentPlugin, ExportPlugin, SSRP
 import { configStore } from '../store/ConfigStore';
 import { BoxBuilder } from '@trikomi/core/box';
 import { reaction } from 'mobx';
+import { stageActions } from '../stage-ui/actions';
 
 const ThreeCanvasToolbar = observer(({ handleZoom, handleRecenterCamera }: { handleZoom: (f: number) => void, handleRecenterCamera: () => void }) => {
   return (
@@ -362,6 +363,9 @@ export const ThreeCanvas = observer(({ }: {}) => {
       viewer.camera.lookAt(0, 0, 0);
     }
   };
+
+  stageActions.zoom3d = handleZoom;
+  stageActions.recenter3d = handleRecenterCamera;
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', background: 'transparent' }}>
