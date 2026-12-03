@@ -23,6 +23,14 @@
   background:#151628;border-radius:calc(var(--u)*31);
   display:flex;align-items:center;padding:0 calc(var(--u)*28);
 }
+.stage-ui-root .home-btn{
+  position:absolute;left:calc(var(--u)*510);top:calc(var(--u)*28);
+  width:calc(var(--u)*62);height:calc(var(--u)*62);
+  background:#151628;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.stage-ui-root .home-btn:hover{filter:brightness(1.18)}
+.stage-ui-root .home-btn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
 .stage-ui-root .brand .logo{width:calc(var(--u)*46);height:calc(var(--u)*46);margin:0 calc(var(--u)*-6);flex:none;object-fit:contain}
 .stage-ui-root .brand-name{
   font-size:calc(var(--u)*30);font-weight:700;color:var(--text);
@@ -34,7 +42,7 @@
 }
 .stage-ui-root .brand-sub{font-size:calc(var(--u)*23);font-weight:400;color:#B9B7DC;white-space:nowrap}
 .stage-ui-root .seg{
-  position:absolute;left:max(calc(50% - var(--u)*252),calc(var(--u)*528));top:calc(var(--u)*26);
+  position:absolute;left:max(calc(50% - var(--u)*252),calc(var(--u)*592));top:calc(var(--u)*26);
   width:calc(var(--u)*504);height:calc(var(--u)*62);
   background:#0D0D29;border-radius:calc(var(--u)*31);
   display:flex;align-items:stretch;padding:calc(var(--u)*5);gap:calc(var(--u)*4);

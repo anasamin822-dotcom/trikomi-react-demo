@@ -960,6 +960,7 @@ button.primary-btn:hover {
   pointer-events: none;
 }
 .stage-ui-overlay .brand,
+.stage-ui-overlay .home-btn,
 .stage-ui-overlay .seg,
 .stage-ui-overlay .tools,
 .stage-ui-overlay .gizmo,
@@ -1067,6 +1068,8 @@ button.primary-btn:hover {
   .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
   .stage-ui-root .seg-label-full { display: none; }
   .stage-ui-root .seg-label-short { display: inline; }
+  .stage-ui-root .home-btn { left: auto; right: 196px; top: 10px; width: 36px; height: 36px; }
+  .stage-ui-root .home-btn svg { width: 18px; height: 18px; }
   .stage-ui-root .tools { left: 8px; top: 60px; bottom: var(--mb); }
   .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
   .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }
@@ -1128,6 +1131,8 @@ button.primary-btn:hover {
   .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
   .stage-ui-root .seg-label-full { display: none; }
   .stage-ui-root .seg-label-short { display: inline; }
+  .stage-ui-root .home-btn { left: auto; right: 196px; top: 10px; width: 36px; height: 36px; }
+  .stage-ui-root .home-btn svg { width: 18px; height: 18px; }
   .stage-ui-root .tools { left: 8px; top: 60px; bottom: var(--mb); }
   .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
   .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }

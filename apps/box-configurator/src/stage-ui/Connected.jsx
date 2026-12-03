@@ -160,6 +160,7 @@ export const ConnectedStageUI = observer(() => {
         onPlay={play}
         onFold={(f) => configStore.setUnfoldProgress(1 - f)}
         onExport={() => (view === '3d' ? configStore.export3DSnapshot() : configStore.exportDielineToSVG())}
+        onHome={() => configStore.setLandingPageOpen(true)}
       />
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { stageActions.uploadImage?.(e); e.target.value = ''; }} />
     </>

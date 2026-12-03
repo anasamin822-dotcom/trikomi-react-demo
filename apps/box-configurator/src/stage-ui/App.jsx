@@ -67,11 +67,12 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false,
+  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false, onHome,
 }) {
   return (
     <div className="app">
       <BrandPill name={brandName} sub={brandSub}/>
+      <div className="home-btn" onClick={onHome} title="Back to home"><HomeIcon/></div>
       <ViewSwitcher views={views} active={activeView} onSelect={onViewSelect}/>
       <ToolRail tools={tools}/>
       <GizmoCube onTop={() => onGizmo?.('top')} onFront={() => onGizmo?.('front')} onRight={() => onGizmo?.('right')}/>
