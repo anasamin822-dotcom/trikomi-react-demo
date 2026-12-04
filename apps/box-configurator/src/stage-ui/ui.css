@@ -327,3 +327,11 @@
 .stage-ui-root .sp-more{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);margin:calc(var(--u)*4) 0 calc(var(--u)*10);padding:calc(var(--u)*13) calc(var(--u)*16);background:#161733;border:1px solid #23233F;border-radius:calc(var(--u)*14);font-size:calc(var(--u)*14);font-weight:500;color:#EDEDF8;cursor:pointer}
 .stage-ui-root .sp-more:hover{border-color:#6A24FF}
 .stage-ui-root .sp-more-body{display:flex;flex-direction:column;gap:calc(var(--u)*10)}
+.stage-ui-root .sp-pills{display:flex;gap:calc(var(--u)*6);background:#161733;border:1px solid #23233F;border-radius:calc(var(--u)*24);padding:calc(var(--u)*4);margin-bottom:calc(var(--u)*12)}
+.stage-ui-root .sp-pill{flex:1;text-align:center;padding:calc(var(--u)*9) 0;border-radius:calc(var(--u)*20);font-size:calc(var(--u)*15);font-weight:500;color:#B9B7DC;cursor:pointer}
+.stage-ui-root .sp-pill.active{background:var(--purple);color:#fff}
+.stage-ui-root .sp-slide{display:flex;flex-direction:column;gap:calc(var(--u)*8)}
+.stage-ui-root .sp-slide-top{font-size:calc(var(--u)*15);font-weight:500;color:#EDEDF8}
+.stage-ui-root .sp-slide-ends{display:flex;justify-content:space-between;font-size:calc(var(--u)*12);color:#9C99C4}
+.stage-ui-root .sp-card input[type=range]{width:100%;accent-color:#6A24FF}
+.stage-ui-root .sp-hint{display:none}

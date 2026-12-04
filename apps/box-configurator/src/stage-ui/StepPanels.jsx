@@ -28,7 +28,7 @@ const HOLES = [
 ];
 const THUMBS = { 'box-tuck-end': TuckEndThumb, 'box-open-tray': OpenTrayThumb, 'box-mailer': MailerThumb, 'box-custom': CustomThumb };
 
-function More({ label, children }) {
+function Pro({ label, children }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -40,37 +40,68 @@ function More({ label, children }) {
   );
 }
 
+function Pills({ items, value, onChange }) {
+  return (
+    <div className="sp-pills">
+      {items.map(([k, label]) => (
+        <span key={k} className={'sp-pill' + (value === k ? ' active' : '')} onClick={() => onChange(k)}>{label}</span>
+      ))}
+    </div>
+  );
+}
+
+function Slide({ label, left, right, ...rest }) {
+  return (
+    <div className="sp-slide">
+      <div className="sp-slide-top"><span>{label}</span></div>
+      <input type="range" {...rest}/>
+      {left && <div className="sp-slide-ends"><span>{left}</span><span>{right}</span></div>}
+    </div>
+  );
+}
+
+function Switch({ label, checked, onChange }) {
+  return (
+    <div className="sp-field"><span>{label}</span>
+      <label className="toggle-switch"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}/><span className="toggle-slider"></span></label>
+    </div>
+  );
+}
+
+/* Step 2 - Style: Size | Holes | Fold. Angles per panel, timeline, shape style,
+ * flip, hole editor and delete live in "Pro settings" (the original cards). */
 export const StylePanel = observer(() => {
+  const [tab, setTab] = useState('size');
   const nodeId = configStore.selectedNodeId;
   const layout = nodeId ? configStore.flattenedLayout[nodeId] : null;
   const Thumb = THUMBS[configStore.activeBoxTemplateId] || MailerThumb;
-  let size = null;
-  if (layout) {
-    const rot = Math.abs(layout.rotation) % 180 === 90;
-    const dw = Math.round(configStore.convertToDisplay(rot ? layout.h : layout.w) * 10) / 10;
-    const dh = Math.round(configStore.convertToDisplay(rot ? layout.w : layout.h) * 10) / 10;
-    const setW = (v) => configStore.updateNodeDimension(nodeId, rot ? 'height' : 'width', configStore.convertToInternal(v));
-    const setH = (v) => configStore.updateNodeDimension(nodeId, rot ? 'width' : 'height', configStore.convertToInternal(v));
-    size = (
-      <>
-        <div className="sp-title">{layout.node.name} Size</div>
-        <div className="sp-field"><span>Width</span><DimensionInput value={dw} onChange={setW}/></div>
-        <div className="sp-field"><span>Height</span><DimensionInput value={dh} onChange={setH}/></div>
-        <div className="sp-field"><span>Panel Color</span>
-          <input type="color" className="sp-color" value={layout.node.color || '#ffffff'} onChange={(e) => configStore.setNodeColor(nodeId, e.target.value)}/>
-        </div>
-      </>
-    );
-  }
-  return (
-    <>
-      <div className="sp-card">
+  let body;
+  if (tab === 'size') {
+    if (!layout) body = <div className="sp-empty">Tap a panel on the box to edit it</div>;
+    else {
+      const rot = Math.abs(layout.rotation) % 180 === 90;
+      const dw = Math.round(configStore.convertToDisplay(rot ? layout.h : layout.w) * 10) / 10;
+      const dh = Math.round(configStore.convertToDisplay(rot ? layout.w : layout.h) * 10) / 10;
+      const setW = (v) => configStore.updateNodeDimension(nodeId, rot ? 'height' : 'width', configStore.convertToInternal(v));
+      const setH = (v) => configStore.updateNodeDimension(nodeId, rot ? 'width' : 'height', configStore.convertToInternal(v));
+      body = (
         <div className="sp-row">
           <div className="sp-thumb"><Thumb/></div>
-          <div className="sp-col">{size || <div className="sp-empty">Select a panel on the box to edit</div>}</div>
+          <div className="sp-col">
+            <div className="sp-title">{layout.node.name}</div>
+            <div className="sp-field"><span>Width</span><DimensionInput value={dw} onChange={setW}/></div>
+            <div className="sp-field"><span>Height</span><DimensionInput value={dh} onChange={setH}/></div>
+            <div className="sp-field"><span>Color</span>
+              <input type="color" className="sp-color" value={layout.node.color || '#ffffff'} onChange={(e) => configStore.setNodeColor(nodeId, e.target.value)}/>
+            </div>
+          </div>
         </div>
-        <div className="sp-divider"/>
-        <div className="sp-title">Cutouts &amp; Holes</div>
+      );
+    }
+  } else if (tab === 'holes') {
+    const n = layout?.node.holes?.length || 0;
+    body = (
+      <>
         <div className="sp-tiles four">
           {HOLES.map(h => (
             <button key={h.type} className="sp-tile" disabled={!nodeId} onClick={() => configStore.addHole(nodeId, h.type)}>
@@ -78,9 +109,17 @@ export const StylePanel = observer(() => {
             </button>
           ))}
         </div>
-      </div>
-      <div className="sp-hint"><BulbIcon/>Tap to edit size, color or add cutouts</div>
-      <More label="More options: shape, angles & timeline"><StructureTab/></More>
+        <div className="sp-empty">{nodeId ? `${n} hole${n === 1 ? '' : 's'} on ${layout?.node.name}` : 'Tap a panel on the box first'}</div>
+      </>
+    );
+  } else {
+    body = <Slide label="Fold" left="Flat" right="Folded" min="0" max="1" step="0.01" value={1 - configStore.unfoldProgress} onChange={(e) => configStore.setUnfoldProgress(1 - parseFloat(e.target.value))}/>;
+  }
+  return (
+    <>
+      <Pills items={[['size', 'Size'], ['holes', 'Holes'], ['fold', 'Fold']]} value={tab} onChange={setTab}/>
+      <div className="sp-card">{body}</div>
+      <Pro label="Pro settings: holes editor, angles, timeline, flip"><StructureTab/></Pro>
     </>
   );
 });
@@ -93,32 +132,43 @@ const THEMES = [
   { id: 'stripes', label: 'Stripes', bg: 'repeating-linear-gradient(45deg,#6A24FF 0 5px,#EEE9FF 5px 10px)' },
 ];
 
-export const DesignPanel = observer(({ onAddText, onAddImage }) => (
-  <>
-    <div className="sp-card">
-      <div className="sp-title">Choose Theme</div>
-      <div className="sp-themes">
-        {THEMES.map(t => (
-          <div key={t.id} className={'sp-theme' + (configStore.activePattern === t.id ? ' active' : '')} onClick={() => configStore.setActivePattern(t.id)}>
-            <span className="sp-swatch" style={{ background: t.bg || configStore.rootNode.color || '#fff' }}/>
-            <span>{t.label}</span>
-          </div>
-        ))}
+
+/* Step 3 - Design: Look | Add. Layer list and the text/image layer editor sit in Pro settings. */
+export const DesignPanel = observer(({ onAddText, onAddImage }) => {
+  const [tab, setTab] = useState('look');
+  const n = configStore.designElements.length;
+  return (
+    <>
+      <Pills items={[['look', 'Look'], ['add', 'Add']]} value={tab} onChange={setTab}/>
+      <div className="sp-card">
+        {tab === 'look' ? (
+          <>
+            <div className="sp-themes">
+              {THEMES.map(t => (
+                <div key={t.id} className={'sp-theme' + (configStore.activePattern === t.id ? ' active' : '')} onClick={() => configStore.setActivePattern(t.id)}>
+                  <span className="sp-swatch" style={{ background: t.bg || configStore.rootNode.color || '#fff' }}/>
+                  <span>{t.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="sp-field"><span>Box color</span>
+              <input type="color" className="sp-color" value={configStore.rootNode.color || '#ffffff'} onChange={(e) => configStore.setGlobalBoxColor(e.target.value)}/>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="sp-tiles two">
+              <button className="sp-tile wide" onClick={onAddText}><TextIcon/><span>Text</span></button>
+              <button className="sp-tile wide" onClick={onAddImage}><ImageIcon/><span>Image</span></button>
+            </div>
+            <div className="sp-empty">{n} layer{n === 1 ? '' : 's'} on the box</div>
+          </>
+        )}
       </div>
-      <div className="sp-field"><span>Paint Color</span>
-        <input type="color" className="sp-color" value={configStore.rootNode.color || '#ffffff'} onChange={(e) => configStore.setGlobalBoxColor(e.target.value)}/>
-      </div>
-      <div className="sp-divider"/>
-      <div className="sp-title">Add Elements</div>
-      <div className="sp-tiles two">
-        <button className="sp-tile wide" onClick={onAddText}><TextIcon/><span>Add Text</span></button>
-        <button className="sp-tile wide" onClick={onAddImage}><ImageIcon/><span>Add Image</span></button>
-      </div>
-    </div>
-    <div className="sp-hint"><BulbIcon/>Tap the box to edit design</div>
-    <More label="More options: material, layers, text & image"><AppearanceTab/></More>
-  </>
-));
+      <Pro label="Pro settings: layers, text and image editor"><AppearanceTab/></Pro>
+    </>
+  );
+});
 
 const FINISHES = [
   { label: 'Matte', r: 1.0, m: 0.0, bg: 'radial-gradient(circle at 35% 30%,#fff,#B9B6C9 55%,#6D6A80)' },
@@ -127,24 +177,56 @@ const FINISHES = [
   { label: 'Metallic', r: 0.25, m: 0.85, bg: 'radial-gradient(circle at 35% 30%,#fff,#9A9BB0 35%,#1B1B2B)' },
 ];
 
+
+/* Step 4 - Finish: Light | Finish | View. Shaders, backgrounds, camera views sit in Pro settings. */
 export const FinishPanel = observer(() => {
+  const [tab, setTab] = useState('light');
   const [picked, setPicked] = useState(null);
+  let body;
+  if (tab === 'light') {
+    body = (
+      <>
+        <Slide label="Brightness" min="0.5" max="4" step="0.1" value={viewerStore.lightIntensity} onChange={(e) => viewerStore.setLightIntensity(parseFloat(e.target.value))}/>
+        <Slide label="Soft light" min="0" max="3" step="0.1" value={viewerStore.envIntensity} onChange={(e) => viewerStore.setEnvIntensity(parseFloat(e.target.value))}/>
+        <Slide label="Light direction" min="0" max="360" step="5" value={Math.round((viewerStore.envRotation * 180) / Math.PI)} onChange={(e) => viewerStore.setEnvRotation((parseFloat(e.target.value) * Math.PI) / 180)}/>
+      </>
+    );
+  } else if (tab === 'finish') {
+    body = (
+      <>
+        <div className="sp-tiles four">
+          {FINISHES.map(f => {
+            const on = picked ? picked === f.label : (viewerStore.selectedMaterialRoughness === f.r && viewerStore.selectedMaterialMetalness === f.m);
+            return (
+              <button key={f.label} className={'sp-tile' + (on ? ' active' : '')} onClick={() => { setPicked(f.label); viewerStore.setSelectedMaterialRoughness(f.r); viewerStore.setSelectedMaterialMetalness(f.m); }}>
+                <span className="sp-ball" style={{ background: f.bg }}/><span>{f.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        <Slide label="Roughness" min="0" max="1" step="0.05" value={viewerStore.selectedMaterialRoughness} onChange={(e) => viewerStore.setSelectedMaterialRoughness(parseFloat(e.target.value))}/>
+        <Slide label="Metallic" min="0" max="1" step="0.05" value={viewerStore.selectedMaterialMetalness} onChange={(e) => viewerStore.setSelectedMaterialMetalness(parseFloat(e.target.value))}/>
+      </>
+    );
+  } else {
+    body = (
+      <>
+        <Switch label="Auto-rotate" checked={viewerStore.autoRotate} onChange={(v) => viewerStore.setAutoRotate(v)}/>
+        <Switch label="Floor grid" checked={viewerStore.showGrid} onChange={(v) => viewerStore.setShowGrid(v)}/>
+        <Slide label="Zoom lens (field of view)" min="20" max="90" step="1" value={viewerStore.cameraFov} onChange={(e) => {
+          const v = parseInt(e.target.value);
+          viewerStore.setCameraFov(v);
+          const viewer = configStore.viewerInstance;
+          if (viewer && viewer.camera) { viewer.camera.fov = v; viewer.camera.updateProjectionMatrix(); }
+        }}/>
+      </>
+    );
+  }
   return (
-  <>
-    <div className="sp-card">
-      <div className="sp-title">Select Finish</div>
-      <div className="sp-tiles four">
-        {FINISHES.map(f => {
-          const on = picked ? picked === f.label : (viewerStore.selectedMaterialRoughness === f.r && viewerStore.selectedMaterialMetalness === f.m);
-          return (
-            <button key={f.label} className={'sp-tile' + (on ? ' active' : '')} onClick={() => { setPicked(f.label); viewerStore.setSelectedMaterialRoughness(f.r); viewerStore.setSelectedMaterialMetalness(f.m); }}>
-              <span className="sp-ball" style={{ background: f.bg }}/><span>{f.label}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-    <More label="Advanced Options: lighting, finish, shaders, background, camera"><RenderTab/></More>
-  </>
+    <>
+      <Pills items={[['light', 'Light'], ['finish', 'Finish'], ['view', 'View']]} value={tab} onChange={setTab}/>
+      <div className="sp-card">{body}</div>
+      <Pro label="Pro settings: shaders, background, camera views"><RenderTab/></Pro>
+    </>
   );
 });
