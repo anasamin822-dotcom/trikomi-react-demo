@@ -335,3 +335,12 @@
 .stage-ui-root .sp-slide-ends{display:flex;justify-content:space-between;font-size:calc(var(--u)*12);color:#9C99C4}
 .stage-ui-root .sp-card input[type=range]{width:100%;accent-color:#6A24FF}
 .stage-ui-root .sp-hint{display:none}
+.stage-ui-root .sp-card .control-card{background:transparent;border:0;padding:0;box-shadow:none}
+.stage-ui-root .sp-card .control-card:hover{border:0;box-shadow:none}
+.stage-ui-root .sp-hide-first .control-card>div:nth-child(2){display:none!important}
+.stage-ui-root .sp-inline{display:flex;gap:calc(var(--u)*6);align-items:center}
+.stage-ui-root .panel-extra select.sp-select{max-width:calc(var(--u)*150);padding:calc(var(--u)*6) calc(var(--u)*8);border-radius:calc(var(--u)*8);font-size:calc(var(--u)*13)}
+.stage-ui-root .panel-extra button.sp-mini{width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);padding:0;cursor:pointer}
+.stage-ui-root .sp-card .angle-row{flex-direction:column;align-items:flex-start;gap:calc(var(--u)*6)}
+.stage-ui-root .sp-card .angle-row-name{max-width:none}
+.stage-ui-root .sp-card .angle-list{max-height:none;overflow:visible}

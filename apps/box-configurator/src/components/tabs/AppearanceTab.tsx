@@ -135,7 +135,7 @@ const GraphicsOverlayCard = observer(() => {
   );
 });
 
-const ActiveLayersCard = observer(() => {
+export const ActiveLayersCard = observer(() => {
   if (configStore.designElements.length === 0) return null;
 
   return (
@@ -197,7 +197,7 @@ const ActiveLayersCard = observer(() => {
   );
 });
 
-const SelectedLayerEditorCard = observer(() => {
+export const SelectedLayerEditorCard = observer(() => {
   if (!configStore.selectedDesignElementId) return null;
   
   const el = configStore.designElements.find(e => e.id === configStore.selectedDesignElementId);

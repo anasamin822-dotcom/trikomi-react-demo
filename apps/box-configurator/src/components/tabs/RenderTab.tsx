@@ -185,7 +185,7 @@ const MaterialFinishCard = observer(() => {
   );
 });
 
-const AdvancedShadersCard = observer(() => {
+export const AdvancedShadersCard = observer(() => {
   return (
     <div className="control-card">
       <div className="control-card-title">
@@ -234,7 +234,7 @@ const AdvancedShadersCard = observer(() => {
   );
 });
 
-const ViewportBackgroundsCard = observer(() => {
+export const ViewportBackgroundsCard = observer(() => {
   const backdrops = [
     { name: 'Dark Space', color: '#0a0b0d' },
     { name: 'Slate Gray', color: '#1f2937' },
@@ -270,7 +270,7 @@ const ViewportBackgroundsCard = observer(() => {
   );
 });
 
-const CameraViewportsCard = observer(() => {
+export const CameraViewportsCard = observer(() => {
   const snapCamera = (view: 'reset' | 'X' | '-X' | 'Y' | '-Y' | 'Z' | '-Z') => {
     const viewer = configStore.viewerInstance;
     if (!viewer) return;

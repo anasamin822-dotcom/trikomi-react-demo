@@ -5,9 +5,9 @@ import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { viewerStore } from '@trikomi/core';
 import { configStore } from '../store/ConfigStore';
-import { StructureTab, DimensionInput } from '../components/tabs/StructureTab';
-import { AppearanceTab } from '../components/tabs/AppearanceTab';
-import { RenderTab } from '../components/tabs/RenderTab';
+import { AnglesTimelineEditor, CutoutEditorCard, DimensionInput, MasterTimelineEditor } from '../components/tabs/StructureTab';
+import { ActiveLayersCard, SelectedLayerEditorCard } from '../components/tabs/AppearanceTab';
+import { AdvancedShadersCard, CameraViewportsCard, ViewportBackgroundsCard } from '../components/tabs/RenderTab';
 import { ImageIcon, TextIcon } from './Icons';
 import { CustomThumb, MailerThumb, OpenTrayThumb, TuckEndThumb } from './ShapeThumbs';
 
@@ -27,18 +27,6 @@ const HOLES = [
   { type: 'custom', label: 'Custom', icon: <I><path d="M12 5v14M5 12h14"/></I> },
 ];
 const THUMBS = { 'box-tuck-end': TuckEndThumb, 'box-open-tray': OpenTrayThumb, 'box-mailer': MailerThumb, 'box-custom': CustomThumb };
-
-function Pro({ label, children }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <div className="sp-more" onClick={() => setOpen(o => !o)}>
-        <span>{label}</span><Chevron open={open}/>
-      </div>
-      {open && <div className="sp-more-body">{children}</div>}
-    </>
-  );
-}
 
 function Pills({ items, value, onChange }) {
   return (
@@ -97,6 +85,29 @@ export const StylePanel = observer(() => {
           </div>
         </div>
       );
+      if (nodeId !== configStore.rootNode.id) {
+        const tid = layout.node.shapeTemplateId;
+        body = (
+          <>
+            {body}
+            <div className="sp-divider"/>
+            <div className="sp-field"><span>Shape style</span>
+              <span className="sp-inline">
+                <select className="sp-select" value={tid || ''} onChange={(e) => { layout.node.shapeTemplateId = e.target.value || undefined; }}>
+                  <option value="">Default Flap</option>
+                  {Object.values(configStore.templates).filter(t => !t.id.startsWith('temp-hole-')).map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+                </select>
+                <button className="sp-mini" title="Create Custom Shape" onClick={() => configStore.createCustomShapeTemplate(nodeId)}>+</button>
+              </span>
+            </div>
+            {tid && <Switch label="Flip style" checked={!!layout.node.flipped} onChange={(v) => configStore.setNodeFlipped(nodeId, v)}/>}
+            <div className="sp-tiles two">
+              {tid && <button className="sp-tile wide" onClick={() => configStore.setEditingTemplateId(tid)}><span>Edit shape</span></button>}
+              <button className="sp-tile wide" onClick={() => configStore.deleteNode(nodeId)}><span>Remove panel</span></button>
+            </div>
+          </>
+        );
+      }
     }
   } else if (tab === 'holes') {
     const n = layout?.node.holes?.length || 0;
@@ -109,17 +120,23 @@ export const StylePanel = observer(() => {
             </button>
           ))}
         </div>
-        <div className="sp-empty">{nodeId ? `${n} hole${n === 1 ? '' : 's'} on ${layout?.node.name}` : 'Tap a panel on the box first'}</div>
+        {nodeId ? <div className="sp-nocard sp-hide-first"><CutoutEditorCard/></div> : <div className="sp-empty">Tap a panel on the box first</div>}
+      </>
+    );
+  } else if (tab === 'fold') {
+    body = (
+      <>
+        <Slide label="Fold" left="Flat" right="Folded" min="0" max="1" step="0.01" value={1 - configStore.unfoldProgress} onChange={(e) => configStore.setUnfoldProgress(1 - parseFloat(e.target.value))}/>
+        <MasterTimelineEditor/>
       </>
     );
   } else {
-    body = <Slide label="Fold" left="Flat" right="Folded" min="0" max="1" step="0.01" value={1 - configStore.unfoldProgress} onChange={(e) => configStore.setUnfoldProgress(1 - parseFloat(e.target.value))}/>;
+    body = <AnglesTimelineEditor/>;
   }
   return (
     <>
-      <Pills items={[['size', 'Size'], ['holes', 'Holes'], ['fold', 'Fold']]} value={tab} onChange={setTab}/>
+      <Pills items={[['size', 'Size'], ['holes', 'Holes'], ['fold', 'Fold'], ['angles', 'Angles']]} value={tab} onChange={setTab}/>
       <div className="sp-card">{body}</div>
-      <Pro label="Pro settings: holes editor, angles, timeline, flip"><StructureTab/></Pro>
     </>
   );
 });
@@ -162,10 +179,11 @@ export const DesignPanel = observer(({ onAddText, onAddImage }) => {
               <button className="sp-tile wide" onClick={onAddImage}><ImageIcon/><span>Image</span></button>
             </div>
             <div className="sp-empty">{n} layer{n === 1 ? '' : 's'} on the box</div>
+            <ActiveLayersCard/>
+            <SelectedLayerEditorCard/>
           </>
         )}
       </div>
-      <Pro label="Pro settings: layers, text and image editor"><AppearanceTab/></Pro>
     </>
   );
 });
@@ -206,6 +224,7 @@ export const FinishPanel = observer(() => {
         </div>
         <Slide label="Roughness" min="0" max="1" step="0.05" value={viewerStore.selectedMaterialRoughness} onChange={(e) => viewerStore.setSelectedMaterialRoughness(parseFloat(e.target.value))}/>
         <Slide label="Metallic" min="0" max="1" step="0.05" value={viewerStore.selectedMaterialMetalness} onChange={(e) => viewerStore.setSelectedMaterialMetalness(parseFloat(e.target.value))}/>
+        <AdvancedShadersCard/>
       </>
     );
   } else {
@@ -219,6 +238,8 @@ export const FinishPanel = observer(() => {
           const viewer = configStore.viewerInstance;
           if (viewer && viewer.camera) { viewer.camera.fov = v; viewer.camera.updateProjectionMatrix(); }
         }}/>
+        <ViewportBackgroundsCard/>
+        <CameraViewportsCard/>
       </>
     );
   }
@@ -226,7 +247,6 @@ export const FinishPanel = observer(() => {
     <>
       <Pills items={[['light', 'Light'], ['finish', 'Finish'], ['view', 'View']]} value={tab} onChange={setTab}/>
       <div className="sp-card">{body}</div>
-      <Pro label="Pro settings: shaders, background, camera views"><RenderTab/></Pro>
     </>
   );
 });

@@ -278,7 +278,7 @@ const SelectedNodeEditor = observer(() => {
   );
 });
 
-const CutoutEditorCard = observer(() => {
+export const CutoutEditorCard = observer(() => {
   const nodeId = configStore.selectedNodeId;
   if (!nodeId) return null;
   
@@ -390,7 +390,7 @@ const CutoutEditorCard = observer(() => {
   );
 });
 
-const AnglesTimelineEditor = observer(() => {
+export const AnglesTimelineEditor = observer(() => {
   return (
     <div className="control-card">
       <div className="control-card-title">
@@ -468,7 +468,7 @@ const AnglesTimelineEditor = observer(() => {
   );
 });
 
-const MasterTimelineEditor = observer(() => {
+export const MasterTimelineEditor = observer(() => {
   const [globalStart, setGlobalStart] = useState(0);
   const [globalEnd, setGlobalEnd] = useState(1);
 
