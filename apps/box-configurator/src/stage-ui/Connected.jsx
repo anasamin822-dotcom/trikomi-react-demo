@@ -5,9 +5,7 @@ import { configStore } from '../store/ConfigStore';
 import { viewerStore } from '@trikomi/core';
 import { stageActions } from './actions';
 import { StageUI } from './App';
-import { StructureTab } from '../components/tabs/StructureTab';
-import { AppearanceTab } from '../components/tabs/AppearanceTab';
-import { RenderTab } from '../components/tabs/RenderTab';
+import { DesignPanel, DesignIcon, FinishIcon, FinishPanel, StyleIcon, StylePanel } from './StepPanels';
 import { CubeIcon, ExpandIcon, HomeIcon, ImageIcon, MinusIcon, PlusIcon, TextIcon } from './Icons';
 
 /* Which panel/dimension each box control edits (same updateNodeDimension the
@@ -142,7 +140,8 @@ export const ConnectedStageUI = observer(() => {
         panelTitle={STEP_INFO[step][0]}
         nextLabel={STEP_INFO[step][1]}
         panelBody={step === 1}
-        panelExtra={step === 2 ? <StructureTab/> : step === 3 ? <AppearanceTab/> : step === 4 ? <RenderTab/> : null}
+        panelExtra={step === 2 ? <StylePanel/> : step === 3 ? <DesignPanel onAddText={() => stageActions.addText?.()} onAddImage={() => fileRef.current?.click()}/> : step === 4 ? <FinishPanel/> : null}
+        panelHeader={step > 1 ? { icon: [null, null, <StyleIcon/>, <DesignIcon/>, <FinishIcon/>][step], title: ['', '', 'Style', 'Design', 'Finish'][step], step } : null}
         onStep={goStep}
         onNext={onNext}
         hideNextOnPortrait={step === 4}
@@ -153,7 +152,7 @@ export const ConnectedStageUI = observer(() => {
         dimensions={dimensions}
         foldFraction={1 - configStore.unfoldProgress}
         tools={tools}
-        actions={actions}
+        actions={step === 1 ? actions : []}
         onViewSelect={(k) => configStore.setViewMode(k)}
         onSelectShape={(id) => configStore.loadBoxTemplate(id)}
         onSelectUnit={(u) => configStore.setUnit(u)}

@@ -69,7 +69,7 @@ export function StageUI({
   foldFraction = 0.503,
   actions = DEFAULT_ACTIONS,
   exportLabel = 'Export Design',
-  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false, boxColors, activeColor, onColor, onCustomColor, onDielineExpand, onDielineDownload,
+  onViewSelect, onStep, onNext, onGizmo, panelOpen = true, onTogglePanel, panelBody, panelExtra, panelHeader, onSelectShape, onSelectUnit, onFraction, onValue, onPlay, onFold, onAddImage, onExport, hideNextOnPortrait = false, boxColors, activeColor, onColor, onCustomColor, onDielineExpand, onDielineDownload,
 }) {
   return (
     <div className="app">
@@ -93,6 +93,7 @@ export function StageUI({
         open={panelOpen}
         showBody={panelBody}
         extra={panelExtra}
+        header={panelHeader}
         onSelectShape={onSelectShape}
         onSelectUnit={onSelectUnit}
         onFraction={onFraction}

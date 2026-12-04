@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 import { configStore } from '../../store/ConfigStore';
 
-const DimensionInput = ({ value, onChange }: { value: number, onChange: (val: number) => void }) => {
+export const DimensionInput = ({ value, onChange }: { value: number, onChange: (val: number) => void }) => {
   const [localVal, setLocalVal] = useState(value.toString());
 
   useEffect(() => {

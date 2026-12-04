@@ -103,13 +103,19 @@ export function ControlPanel({
   units, activeUnit,
   dimensions,
   nextLabel, hideNextOnPortrait = false,
-  open = true, showBody = true, extra, onStep, onNext,
+  header, open = true, showBody = true, extra, onStep, onNext,
   onSelectShape, onSelectUnit, onFraction, onValue, actions = [], colors, activeColor, onColor, onCustomColor,
 }) {
   return (
     <div className={'panel' + (open ? '' : ' closed')}>
       <Steps steps={steps} active={activeStep} onSelect={onStep}/>
-      <div className="panel-title">{title}</div>
+      {header ? (
+        <div className="panel-head">
+          <span className="ph-icon">{header.icon}</span>
+          <span className="ph-title">{header.title}</span>
+          <span className="ph-step">Step {header.step} / 4</span>
+        </div>
+      ) : <div className="panel-title">{title}</div>}
       {extra && <div className="panel-extra sidebar-content">{extra}</div>}
       {showBody && !extra && (<>
       <ShapeCards shapes={shapes} selected={selectedShape} onSelect={onSelectShape}/>
