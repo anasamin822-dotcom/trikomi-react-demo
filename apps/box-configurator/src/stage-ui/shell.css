@@ -228,6 +228,9 @@
 
 .sx-2d .sx-sp{display:none}
 
+/* controls collapse handle: mobile only */
+.sx-ctoggle{display:none}
+
 /* Narrow / portrait: viewport on top, controls below, no dieline column or rail */
 @media (max-width: 900px) {
   .sx{--u:1px;padding:56px 8px 8px;grid-template-columns:minmax(0,1fr);grid-template-rows:42dvh minmax(0,1fr);row-gap:8px}
@@ -242,6 +245,12 @@
   .sx-nav button.on span{display:inline;font-size:12px}
   .sx-vp{grid-row:1}
   .sx-ctrl{grid-row:2}
+  .sx.sx-split{grid-template-rows:52dvh minmax(0,1fr)}
+  .sx-ctoggle{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;top:calc(42dvh + 51px);transform:translateX(-50%);z-index:3;width:56px;height:26px;border-radius:13px;background:rgba(25,18,62,.55);border:1px solid var(--line);backdrop-filter:blur(12px);color:#cfc9ec;pointer-events:auto}
+  .sx-split .sx-ctoggle{top:calc(52dvh + 51px)}
+  .sx.sx-closed{grid-template-rows:minmax(0,1fr) 0}
+  .sx-closed .sx-ctrl{display:none}
+  .sx-closed .sx-ctoggle{top:auto;bottom:60px}
   .sx-vtoggle{left:50%;top:52px;transform:translateX(-50%)}
   .sx-vtoggle button span{display:none}
   .sx-vtoggle button.on span{display:inline}
@@ -252,6 +261,14 @@
   .sx-row2{grid-template-columns:minmax(0,1fr)}
   .sx-fields{flex-wrap:wrap}
   .sx-te{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Short phones: give the controls a little more room, keep the viewer usable */
+@media (max-width: 900px) and (max-height: 700px) {
+  .sx{grid-template-rows:40dvh minmax(0,1fr)}
+  .sx.sx-split{grid-template-rows:48dvh minmax(0,1fr)}
+  .sx-ctoggle{top:calc(40dvh + 51px)}
+  .sx-split .sx-ctoggle{top:calc(48dvh + 51px)}
 }
 
 

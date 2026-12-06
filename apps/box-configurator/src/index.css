@@ -895,6 +895,7 @@ button.primary-btn:hover {
     min-height: 0 !important;
     border-right: none !important;
     border-bottom: 1px solid var(--color-border) !important;
+    padding-bottom: 58px !important; /* keep the dieline clear of the Auto Rotate row */
   }
 
   .canvas-container {

@@ -35,6 +35,7 @@ export const ConnectedStageUI = observer(() => {
   const [fmt, setFmt] = useState('GLB');
   const [quality, setQuality] = useState('High');
   const [toast, setToast] = useState('');
+  const [ctrlOpen, setCtrlOpen] = useState(true);
   const fileRef = useRef(null);
   const paneRef = useRef(null);
 
@@ -113,7 +114,7 @@ export const ConnectedStageUI = observer(() => {
   ];
 
   return (
-    <div className={'sx sx-' + view}>
+    <div className={'sx sx-' + view + (ctrlOpen ? '' : ' sx-closed')}>
       <div className="sx-brand"><BrandPill name="Trikomi" sub="Packaging Studio"/></div>
       <nav className="sx-nav">
         {NAV.map(([k, label, icon]) => (
@@ -150,6 +151,9 @@ export const ConnectedStageUI = observer(() => {
         </div>
       </div>
 
+      <button className="sx-ctoggle" aria-label={ctrlOpen ? 'Hide controls' : 'Show controls'} title={ctrlOpen ? 'Hide controls' : 'Show controls'} onClick={() => setCtrlOpen(!ctrlOpen)}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={ctrlOpen ? 'M6 9l6 6 6-6' : 'M18 15l-6-6-6 6'}/></svg>
+      </button>
       <aside className="sx-ctrl">
         <div className="sx-scroll">
           {tab === 'build' && <BuildTab/>}
