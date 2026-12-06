@@ -35,7 +35,7 @@ export const ConnectedStageUI = observer(() => {
   const [fmt, setFmt] = useState('GLB');
   const [quality, setQuality] = useState('High');
   const [toast, setToast] = useState('');
-  const [ctrlOpen, setCtrlOpen] = useState(true);
+  const [ctrlOpen, setCtrlOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
   const fileRef = useRef(null);
   const paneRef = useRef(null);
 
