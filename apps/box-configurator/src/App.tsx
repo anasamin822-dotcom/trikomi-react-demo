@@ -8,6 +8,7 @@ import { MainContent } from './components/MainContent';
 import { StageBackdrop } from './components/StageBackdrop';
 import { ConnectedStageUI } from './stage-ui/Connected';
 import './stage-ui/ui.css';
+import './stage-ui/shell.css';
 import { configStore } from './store/ConfigStore';
 import './index.css';
 

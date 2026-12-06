@@ -980,219 +980,22 @@ button.primary-btn:hover {
   display: none !important; /* overrides inline display on the old floating toolbars */
 }
 
-/* Centre the 3D canvas in the free area between header, bottom bar, tool rail and panel */
-.app-container {
-  --u: clamp(0.68px, min(0.05vw, 0.08889dvh), 2px); /* 1 mockup px at 2000x1125 */
+/* Viewport pane: .main-content is pinned to the pane drawn by the stage UI (set from Connected.jsx) */
+.app-container { --u: min(0.078125vw, 0.138889dvh); }
+.stage-ui-active .main-content {
+  position: absolute; flex: none;
+  left: var(--vp-l, 0); top: var(--vp-t, 0); width: var(--vp-w, 100vw); height: var(--vp-h, 100vh);
+  border: 0; z-index: 1;
+  background: transparent;
 }
-.stage-ui-active .canvas-container {
-  margin: calc(var(--u)*100) calc(var(--u)*526) calc(var(--u)*122) calc(var(--u)*572);
-  height: auto;
-}
+.stage-ui-active .editor-2d-wrapper { height: 100%; flex: 1 1 0; border: 0; background: transparent; box-sizing: border-box; padding: calc(var(--u) * 64) calc(var(--u) * 10) calc(var(--u) * 76); }
+.stage-ui-active .canvas-container { height: 100%; flex: 1 1 0; }
+/* Split: 3D on the left, dieline on the right, thin divider */
+.stage-ui-active .editor-2d-wrapper { order: 1; }
+.stage-ui-active .main-content > .editor-2d-wrapper:not([style*="none"]) + .canvas-container:not([style*="none"]) { border-right: 1px solid rgba(255, 255, 255, .12); order: 0; }
 
-/* Next pinned to the panel bottom (panel stretches from header to above Export) */
-.stage-ui-active .stage-ui-root .next-btn { margin-top: auto; }
-
-/* Panel stretched down to the bottom bar: spread spare height between sections */
-.stage-ui-active .stage-ui-root .dim-row,
-.stage-ui-active .stage-ui-root .more { margin-top: auto; }
-
-/* Wired stage UI: value inputs, original sidebar opened by "More options" */
-.stage-ui-root input.val{border:0;outline:0;font-family:inherit;width:calc(var(--u)*72);color:#E9E7F6}
-/* Original tabs shown inside the right panel */
-.stage-ui-root .panel-extra{flex:1;min-height:0;overflow-y:auto;padding:0 calc(var(--u)*4) 0 0;margin-bottom:calc(var(--u)*12);scrollbar-width:thin}
-.stage-ui-root .panel-extra .control-card{background:#161733;border-color:#23233F;border-radius:calc(var(--u)*16);flex:none}
-
-/* Original controls restyled to the stage UI theme (look only, behaviour untouched) */
-.stage-ui-root .panel-extra{scrollbar-color:#3A3B73 transparent}
-.stage-ui-root .panel-extra::-webkit-scrollbar{width:6px}
-.stage-ui-root .panel-extra::-webkit-scrollbar-track{background:transparent}
-.stage-ui-root .panel-extra::-webkit-scrollbar-thumb{background:#3A3B73;border-radius:3px}
-.stage-ui-root .panel-extra>*{flex:none}
-.stage-ui-root .panel-extra .control-card{
-  background:linear-gradient(160deg,#1E1F46 0%,#191A38 100%);border:1px solid #2C2D5C;
-  box-shadow:none;border-radius:calc(var(--u)*18);padding:calc(var(--u)*16);
-}
-.stage-ui-root .panel-extra .control-card:hover{border-color:#6A24FF;box-shadow:0 0 calc(var(--u)*18) rgba(110,36,255,.25)}
-.stage-ui-root .panel-extra .control-card-title{color:#B9B5F0;font-family:'Poppins',sans-serif}
-.stage-ui-root .panel-extra label,
-.stage-ui-root .panel-extra .control-group label{color:#C6C4E4}
-.stage-ui-root .panel-extra button,
-.stage-ui-root .panel-extra .nav-button{
-  background:#262741;border:1px solid #34356A;color:#E9E7F6;border-radius:calc(var(--u)*12);flex-shrink:0;min-height:calc(var(--u)*34);
-}
-.stage-ui-root .panel-extra button:hover,
-.stage-ui-root .panel-extra .nav-button:hover{background:#34258A;border-color:#6A24FF;color:#fff}
-.stage-ui-root .panel-extra button.active,
-.stage-ui-root .panel-extra button.primary-btn{background:#5A10F0;border-color:#6A24FF;color:#fff}
-.stage-ui-root .panel-extra input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=file]),
-.stage-ui-root .panel-extra select,
-.stage-ui-root .panel-extra textarea{
-  background:#12122C;border:1px solid #34356A;color:#F2F2FA;border-radius:calc(var(--u)*10);
-}
-.stage-ui-root .panel-extra input:focus,
-.stage-ui-root .panel-extra select:focus{border-color:#6A24FF;outline:none}
-.stage-ui-root .panel-extra input[type=range]{accent-color:#6A24FF}
-.stage-ui-root .panel-extra input[type=range]::-webkit-slider-thumb{background:#6A24FF;border-color:#fff}
-.stage-ui-root .panel-extra .toggle-switch input:checked + .slider,
-.stage-ui-root .panel-extra input:checked + span{background:#6A24FF}
-.stage-ui-root .more{margin-bottom:calc(var(--u)*8)}
-
-/* Right panel open/close: canvas re-centres smoothly */
-.stage-ui-active .canvas-container{transition:margin .4s ease}
-.stage-ui-active.stage-ui-panel-closed .canvas-container{margin-right:calc(var(--u)*152)}
-.stage-ui-root .panel{transition:transform .4s ease,opacity .3s ease}
-.stage-ui-root .panel.closed{transform:translateX(calc(var(--u)*500));opacity:0;pointer-events:none}
-.stage-ui-root .gizmo{transition:transform .4s ease}
-.stage-ui-panel-closed .stage-ui-root .gizmo{transform:translateX(calc(var(--u)*506))}
-.stage-ui-root .panel-toggle{--u:clamp(0.62px,min(0.055vw,0.096dvh),1.04px);pointer-events:auto;position:absolute;right:calc(var(--u)*436);top:calc(var(--u)*300);width:calc(var(--u)*56);height:calc(var(--u)*56);cursor:pointer;transition:transform .3s ease,top .3s ease,right .4s ease;z-index:2}
-.stage-ui-panel-closed .stage-ui-root .panel-toggle{right:calc(var(--u)*24);top:50%;transform:translateY(-50%)}
-
-/* 2D view shows the stage backdrop like 3D */
-.stage-ui-active .editor-2d-wrapper{background:transparent;border-right:0}
-
-/* Dieline Preview panel only in 3D: in 2D/Split it hides and the tool rail and
- * 2D canvas move back to the freed left edge */
-.app-container:has(.editor-2d-wrapper:not([style*="none"])) .stage-ui-overlay .dieline-panel{display:none}
-.app-container:has(.editor-2d-wrapper:not([style*="none"])) .stage-ui-root .tools{left:calc(var(--u)*60)}
-
-/* Split view: 2D and 3D side by side in the free area, equal halves */
-.stage-ui-active .editor-2d-wrapper{height:auto;margin:calc(var(--u)*100) 0 calc(var(--u)*122) calc(var(--u)*152);transition:margin .4s ease}
-.stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*526)}
-.stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper{margin-right:calc(var(--u)*152)}
-.stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-left:0;margin-right:calc(var(--u)*566)}
-.stage-ui-active.stage-ui-panel-closed .main-content:has(> .editor-2d-wrapper:not([style*="none"])) > .canvas-container{margin-right:calc(var(--u)*152)}
-.stage-ui-active .main-content > .editor-2d-wrapper:not([style*="none"]) + .canvas-container:not([style*="none"]){border-left:1px solid rgba(255,255,255,.12)}
-
-/* ---- Stage UI: phone layout (portrait, narrow) ---- */
-@media (max-width: 900px) and (orientation: portrait) {
-  .app-container { --sh: 42dvh; --mb: calc(64px + var(--sh) + 56px); }
-  .app-container.stage-ui-panel-closed { --mb: 112px; }
-  .stage-ui-root { --u: 0.9px; }
-  .stage-ui-root .brand { left: 8px; top: 8px; width: auto; height: 40px; padding: 0 14px; }
-  .stage-ui-root .brand .logo { width: 30px; height: 30px; }
-  .stage-ui-root .brand-name { font-size: 16px; margin-left: 8px; }
-  .stage-ui-root .brand-divider, .stage-ui-root .brand-sub { display: none; }
-  .stage-ui-root .panel-toggle { left: 50%; margin-left: -20px; top: auto; bottom: calc(64px + var(--sh) + 4px); width: 40px; height: 40px; transform: rotate(90deg) !important; transition: bottom .4s ease, transform .3s ease; }
-  .stage-ui-panel-closed .stage-ui-root .panel-toggle { top: auto; bottom: 64px; transform: rotate(-90deg) !important; }
-  .stage-ui-root .seg { left: auto; right: 8px; top: 8px; width: auto; height: 40px; padding: 3px; }
-  .stage-ui-root .seg-item { font-size: 12px; gap: 4px; padding: 0 9px; }
-  .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
-  .stage-ui-root .seg-label-full { display: none; }
-  .stage-ui-root .seg-label-short { display: inline; }
-  .stage-ui-root .home-btn { left: auto; right: 196px; top: 10px; width: 36px; height: 36px; }
-  .stage-ui-root .home-btn svg { width: 18px; height: 18px; }
-  .stage-ui-root .tools { left: 8px; top: 60px; bottom: var(--mb); }
-  .app-container:has(.editor-2d-wrapper:not([style*="none"])) .stage-ui-root .tools { left: 8px; }
-  .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
-  .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }
-  .stage-ui-root .gizmo, .stage-ui-panel-closed .stage-ui-root .gizmo { left: auto; right: 8px; top: 64px; width: 48px; height: 50px; transform: none; }
-  .stage-ui-root .panel { --u: 0.9px; left: 8px; right: 8px; width: auto; top: auto; bottom: 64px; transform: none; height: var(--sh); overflow-y: auto; padding: 14px 16px 12px; }
-  .stage-ui-root .panel.closed { transform: translateY(calc(var(--sh) + 80px)); }
-  .stage-ui-root .next-btn { height: 42px; font-size: 15px; border-radius: 12px; margin-top: 10px; }
-  .stage-ui-root .next-btn svg { width: 18px; height: 18px; }
-  .stage-ui-root .next-btn.next-hide-portrait { display: none; }
-  .stage-ui-root .bar { left: 8px; right: 116px; width: auto; transform: none; bottom: 8px; height: 48px; padding: 0 12px; border-radius: 24px; }
-  .stage-ui-root .panel-actions { gap: 8px; margin-top: 10px; }
-  .stage-ui-root .panel-action { height: 38px; font-size: 13px; border-radius: 10px; gap: 6px; }
-  .stage-ui-root .panel-action svg { width: 16px; height: 16px; }
-  .stage-ui-root .play { width: 34px; height: 34px; }
-  .stage-ui-root .play svg { width: 14px; height: 14px; }
-  .stage-ui-root .bar-label, .stage-ui-root .bar-end, .stage-ui-root .bar-btn span { display: none; }
-  .stage-ui-root .bar-track { margin: 0 12px; }
-  .stage-ui-root .bar-btn svg { width: 20px; height: 20px; }
-  .stage-ui-root .bar-btn + .bar-btn { margin-left: 12px; }
-  .stage-ui-root .export { left: auto; right: 8px; bottom: 8px; width: 100px; height: 48px; font-size: 14px; gap: 6px; border-radius: 14px; }
-  .stage-ui-root .export svg { width: 16px; height: 16px; }
-
-  .stage-ui-active .canvas-container,
-  .stage-ui-active.stage-ui-panel-closed .canvas-container { margin: 60px 64px var(--mb) 56px; }
-  .stage-ui-active .editor-2d-wrapper { margin: 60px 64px var(--mb) 56px; }
-  .stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper,
-  .stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper { margin: 60px 64px var(--mb) 56px; }
-  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) { flex-direction: column !important; }
-  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .editor-2d-wrapper {
-    margin: 60px 64px 0 56px; height: auto !important; flex: 1 1 0 !important; min-height: 0 !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; }
-  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .canvas-container,
-  .stage-ui-active.stage-ui-panel-closed .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .canvas-container {
-    margin: 0 64px var(--mb) 56px; height: auto !important; flex: 1 1 0 !important; min-height: 0 !important; border-left: 0 !important; }
-}
-@media (max-width: 900px) and (orientation: portrait) {
-  .stage-ui-active .editor-2d-wrapper, .stage-ui-active .canvas-container { width: auto !important; min-width: 0; align-self: stretch; }
-  .stage-ui-active .main-content:not(:has(> .canvas-container:not([style*="none"]))) > .editor-2d-wrapper { flex: 1 1 0; }
-  .stage-ui-root .export { white-space: nowrap; font-size: 13px; gap: 4px; }
-  .stage-ui-root .export svg:last-child:not(:first-child) { display: none; }
-}
-@media (max-width: 900px) and (orientation: portrait) {
-  .stage-ui-root .bar-track { width: auto; flex: 1 1 0; min-width: 24px; margin: 0 14px 0 8px; }
-  .stage-ui-root .bar-btn { height: 34px; padding: 0 10px; margin-left: 8px; border-radius: 12px; }
-  .stage-ui-root .bar-btn + .bar-btn { margin-left: 8px; }
-  .stage-ui-root .bar { right: 112px; padding: 0 8px; }
-  .stage-ui-root .export { width: 98px; padding: 0 6px; }
-}
-
-/* ---- Stage UI: compact landscape (narrow and short windows): side panel ---- */
 @media (max-width: 899px) and (orientation: landscape) {
-  .app-container { --pw: min(330px, 44vw); --mb: 72px; }
-  .stage-ui-root { --u: 0.9px; }
-  .stage-ui-root .brand { left: 8px; top: 8px; width: auto; height: 40px; padding: 0 14px; }
-  .stage-ui-root .brand .logo { width: 30px; height: 30px; }
-  .stage-ui-root .brand-name { font-size: 16px; margin-left: 8px; }
-  .stage-ui-root .brand-divider, .stage-ui-root .brand-sub { display: none; }
-  .stage-ui-root .seg { left: auto; right: 8px; top: 8px; width: auto; height: 40px; padding: 3px; }
-  .stage-ui-root .seg-item { font-size: 12px; gap: 4px; padding: 0 9px; }
-  .stage-ui-root .seg-item svg { width: 16px; height: 16px; }
-  .stage-ui-root .seg-label-full { display: none; }
-  .stage-ui-root .seg-label-short { display: inline; }
-  .stage-ui-root .home-btn { left: auto; right: 196px; top: 10px; width: 36px; height: 36px; }
-  .stage-ui-root .home-btn svg { width: 18px; height: 18px; }
-  .stage-ui-root .tools { left: 8px; top: 60px; bottom: var(--mb); }
-  .app-container:has(.editor-2d-wrapper:not([style*="none"])) .stage-ui-root .tools { left: 8px; }
-  .stage-ui-root .tool-circle { width: 40px; height: 40px; margin-bottom: 6px; }
-  .stage-ui-root .tool-circle svg { width: 20px; height: 20px; }
-  .stage-ui-root .gizmo { right: calc(var(--pw) + 22px); top: 64px; width: 48px; height: 50px; transform: none; transition: right .4s ease; }
-  .stage-ui-panel-closed .stage-ui-root .gizmo { right: 8px; transform: none; }
-  .stage-ui-root .panel { --u: 0.9px; right: 8px; left: auto; width: var(--pw); top: calc(50% - 4px); transform: translateY(-50%); height: auto; max-height: calc(100dvh - 120px); padding: 14px 16px 12px; }
-  .stage-ui-root .panel.closed { transform: translateX(calc(var(--pw) + 24px)) translateY(-50%); }
-  .stage-ui-root .panel-toggle { right: calc(var(--pw) - 12px); left: auto; top: 50%; bottom: auto; margin: 0; width: 40px; height: 40px; transform: none !important; transition: right .4s ease, top .3s ease, transform .3s ease; z-index: 2; }
-  .stage-ui-panel-closed .stage-ui-root .panel-toggle { right: 8px; transform: none !important; }
-  .stage-ui-root .bar { left: 8px; right: 116px; width: auto; transform: none; bottom: 8px; height: 48px; padding: 0 8px; border-radius: 24px; }
-  .stage-ui-root .panel-actions { gap: 8px; margin-top: 10px; }
-  .stage-ui-root .panel-action { height: 36px; font-size: 13px; border-radius: 10px; gap: 6px; }
-  .stage-ui-root .panel-action svg { width: 16px; height: 16px; }
-  .stage-ui-root .play { width: 34px; height: 34px; }
-  .stage-ui-root .play svg { width: 14px; height: 14px; }
-  .stage-ui-root .bar-label, .stage-ui-root .bar-end, .stage-ui-root .bar-btn span { display: none; }
-  .stage-ui-root .bar-track { margin: 0 14px 0 8px; min-width: 24px; }
-  .stage-ui-root .bar-btn { height: 34px; padding: 0 10px; margin-left: 8px; border-radius: 12px; }
-  .stage-ui-root .bar-btn svg { width: 20px; height: 20px; }
-  .stage-ui-root .export { right: 8px; bottom: 8px; width: 100px; height: 48px; font-size: 13px; gap: 4px; border-radius: 14px; white-space: nowrap; padding: 0 6px; }
-  .stage-ui-root .export svg { width: 16px; height: 16px; }
-  .stage-ui-root .export svg:last-child:not(:first-child) { display: none; }
-
-  .stage-ui-active .canvas-container { margin: 60px calc(var(--pw) + 78px) var(--mb) 56px; transition: margin .4s ease; }
-  .stage-ui-active.stage-ui-panel-closed .canvas-container { margin: 60px 64px var(--mb) 56px; }
-  .stage-ui-active .editor-2d-wrapper { margin: 60px calc(var(--pw) + 78px) var(--mb) 56px; }
-  .stage-ui-active.stage-ui-panel-closed .editor-2d-wrapper { margin: 60px 64px var(--mb) 56px; }
-  .stage-ui-active .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper { margin: 60px calc(var(--pw) + 78px) var(--mb) 56px; }
-  .stage-ui-active.stage-ui-panel-closed .main-content:has(> .canvas-container[style*="none"]) .editor-2d-wrapper { margin: 60px 64px var(--mb) 56px; }
-  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .editor-2d-wrapper { margin: 60px 0 var(--mb) 56px; }
-  .stage-ui-active .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .canvas-container { margin: 60px calc(var(--pw) + 78px) var(--mb) 0; }
-  .stage-ui-active.stage-ui-panel-closed .main-content:has(> .editor-2d-wrapper:not([style*="none"])):has(> .canvas-container:not([style*="none"])) > .canvas-container { margin: 60px 64px var(--mb) 0; }
-  .stage-ui-active .editor-2d-wrapper, .stage-ui-active .canvas-container { width: auto !important; min-width: 0; }
   .landing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 899px) and (orientation: landscape) and (max-height: 480px) {
-  .stage-ui-root .tools { top: 56px; }
-  .stage-ui-root .tool-circle { width: 32px; height: 32px; margin-bottom: 4px; }
-  .stage-ui-root .tool-circle svg { width: 16px; height: 16px; }
-}
-
-/* Phone/compact layouts: the dieline panel and presets strip are desktop-only */
-@media (max-width: 900px) and (orientation: portrait) {
-  .stage-ui-root .dieline-panel, .stage-ui-root .presets-bar { display: none; }
-}
-@media (max-width: 899px) and (orientation: landscape) {
-  .stage-ui-root .dieline-panel, .stage-ui-root .presets-bar { display: none; }
 }
 
 @media (min-width: 1900px) and (min-height: 1000px) { .landing-inner { font-size: 18px; } }
@@ -1200,18 +1003,5 @@ button.primary-btn:hover {
 @media (min-width: 3200px) and (min-height: 1800px) { .landing-inner { font-size: 32px; } }
 
 /* Editor floor: soft horizon + faint perspective grid, same violet family as the backdrop */
-.app-container .stage-backdrop::before{
-  content:'';position:absolute;left:0;right:0;top:69%;bottom:0;pointer-events:none;
-  background:
-    linear-gradient(90deg,transparent 8%,rgba(150,125,255,.30) 50%,transparent 92%) top/100% 2px no-repeat,
-    radial-gradient(ellipse at 44% 8%,rgba(165,135,255,.13),transparent 58%) 0 0/120% 75% no-repeat,
-    linear-gradient(to bottom,rgba(88,60,190,.05) 0%,rgba(74,48,168,.14) 30%,rgba(60,38,140,.30) 100%);
-}
-.app-container .stage-backdrop::after{
-  content:'';position:absolute;left:-40%;right:-40%;top:69%;height:106%;pointer-events:none;
-  transform:perspective(420px) rotateX(63deg);transform-origin:top center;
-  background-image:linear-gradient(rgba(160,135,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(160,135,255,.08) 1px,transparent 1px);
-  background-size:52px 52px;
-  -webkit-mask-image:linear-gradient(to bottom,black 22%,transparent 85%);
-  mask-image:linear-gradient(to bottom,black 22%,transparent 85%);
-}
+
+

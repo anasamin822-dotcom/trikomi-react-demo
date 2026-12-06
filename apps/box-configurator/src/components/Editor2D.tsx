@@ -684,9 +684,10 @@ export const Editor2D = observer(() => {
 
         if (w > 0 && h > 0) {
           // keep the whole dieline visible and centred when the pane is resized (split view, panel open/close)
-          const land = configStore.viewMode === '2d' && w > h;
-          setLandscape(land);
           const { width: bw, height: bh } = configStore.layoutBounds;
+          // lay the dieline out horizontally (long side across) in 2D and split
+          const land = configStore.viewMode !== '3d' && bh > bw;
+          setLandscape(land);
           const ew = land ? bh : bw;
           const eh = land ? bw : bh;
           const fit = bw > 0 && bh > 0 ? Math.min(0.4, (w - 24) / ew, (h - 24) / eh) : 0.4;
@@ -850,6 +851,18 @@ export const Editor2D = observer(() => {
   stageActions.recenter2d = recenter;
   stageActions.addText = addText;
   stageActions.uploadImage = handleImageUpload;
+  stageActions.addImageSrc = (src: string, width = 150) => {
+    const img = new window.Image();
+    img.onload = () => {
+      const id = Date.now().toString() + Math.floor(Math.random() * 1000);
+      const b = configStore.layoutBounds;
+      const h = (img.height / img.width) * width;
+      configStore.designElements.push({ id, type: 'logo', src, x: b.minX + b.width / 2 - width / 2, y: b.minY + b.height / 2 - h / 2, width, height: h, scale: 1, rotation: 0 });
+      configStore.setSelectedDesignElementId(id);
+      configStore.setSelectedNodeId(null);
+    };
+    img.src = src;
+  };
 
   return (
     <div className="editor-2d-container" style={{ display: 'flex', flexDirection: 'column', height: '100%', width: '100%' }}>

@@ -352,7 +352,13 @@ export const ThreeCanvas = observer(({ }: {}) => {
       postBox.getCenter(postCenter);
 
       // Position camera at an offset from the center of the box
-      viewer.camera.position.copy(postCenter).add(new THREE.Vector3(3, 3, 5));
+      const cam = viewer.camera as THREE.PerspectiveCamera;
+      const radius = postBox.getSize(new THREE.Vector3()).length() / 2;
+      const fov = THREE.MathUtils.degToRad(cam.fov || 45);
+      const aspect = cam.aspect || 1;
+      const half = Math.min(fov / 2, Math.atan(Math.tan(fov / 2) * aspect));
+      const dist = Math.max(radius / Math.sin(half) * 1.3, 0.1);
+      viewer.camera.position.copy(postCenter).addScaledVector(new THREE.Vector3(3, 3, 5).normalize(), dist);
 
       const orbitPlugin = viewer.getPlugin(OrbitControlsPlugin);
       const controls = orbitPlugin?.controls;

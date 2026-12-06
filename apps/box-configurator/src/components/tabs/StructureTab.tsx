@@ -427,7 +427,7 @@ export const AnglesTimelineEditor = observer(() => {
             <div className="angle-row-inputs">
               {/* Angle */}
               <div className="angle-row-input-group">
-                <span>A:</span>
+                <span>Angle</span>
                 <input
                   type="number"
                   value={node.foldedAngle}
@@ -437,7 +437,7 @@ export const AnglesTimelineEditor = observer(() => {
 
               {/* Start */}
               <div className="angle-row-input-group">
-                <span>S:</span>
+                <span>Start</span>
                 <input
                   type="number"
                   step="0.05"
@@ -450,7 +450,7 @@ export const AnglesTimelineEditor = observer(() => {
 
               {/* End */}
               <div className="angle-row-input-group">
-                <span>E:</span>
+                <span>End</span>
                 <input
                   type="number"
                   step="0.05"

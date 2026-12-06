@@ -36,7 +36,7 @@ const holePath = (hole, factorX, h, scale) => {
 const DielineSvg = observer(() => {
   const { flattenedLayout, layoutBounds } = configStore;
   const scale = DESIGN_SCALE;
-  const pad = 24;
+  const pad = 6;
   const w = Math.max(1, layoutBounds.width);
   const h = Math.max(1, layoutBounds.height);
   /* Same fill the 2D editor uses: the active pattern texture tinted with the
