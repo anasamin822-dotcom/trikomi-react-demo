@@ -9,6 +9,7 @@ import {
   applyGlobalAnimationTiming, applyGlobalBoxColor,
   convertToDisplay, convertToInternal, getFormattedValue,
 } from '@trikomi/core/box';
+import { extraBoxTemplates, extraFlapTemplates } from '../data/extraTemplates';
 
 // Re-export package types for convenience — UI components can import from here
 export type { BoxNode, EdgeType, NodeLayout, LayoutBounds, Cutout, ShapeTemplate, PathCommand };
@@ -47,7 +48,7 @@ export class ConfigStore {
   unfoldProgress: number = 0; // 0 = fully folded (closed), 1 = fully unfolded (flat)
 
   // Whole Box Templates (sourced from @trikomi/box package)
-  boxTemplates = boxTemplates;
+  boxTemplates = [...boxTemplates, ...extraBoxTemplates];
   activeBoxTemplateId: string = 'box-tuck-end';
   landingPageOpen: boolean = true;
 
@@ -59,7 +60,7 @@ export class ConfigStore {
   rootNode: BoxNode = JSON.parse(JSON.stringify(boxTemplates[0].rootNode)) as BoxNode;
 
   // Shape Templates (sourced from @trikomi/box package)
-  templates: Record<string, ShapeTemplate> = flapTemplates.reduce((acc, t) => {
+  templates: Record<string, ShapeTemplate> = [...flapTemplates, ...extraFlapTemplates].reduce((acc, t) => {
     acc[t.id] = t as ShapeTemplate;
     return acc;
   }, {} as Record<string, ShapeTemplate>);

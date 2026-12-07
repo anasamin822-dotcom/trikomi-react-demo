@@ -48,6 +48,13 @@ export const LandingPage = observer(() => {
             );
           }
 
+          const extraCategory: Record<string, string> = {
+            'box-reverse-tuck': 'REVERSE TUCK', 'box-autolock': 'AUTO-LOCK BOTTOM', 'box-gable': 'GABLE TOP',
+            'box-pillow': 'PILLOW BOX', 'box-sleeve': 'SLEEVE', 'box-display': 'COUNTER DISPLAY',
+            'box-rsc': 'SLOTTED CARTON', 'box-rollend': 'ROLL-END MAILER', 'box-hexagon': 'HEXAGON',
+          };
+          if (extraCategory[tpl.id]) category = extraCategory[tpl.id];
+
           return (
             <div
               key={tpl.id}
