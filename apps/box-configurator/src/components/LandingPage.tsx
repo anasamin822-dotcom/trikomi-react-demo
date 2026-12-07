@@ -51,7 +51,7 @@ export const LandingPage = observer(() => {
           const extraCategory: Record<string, string> = {
             'box-reverse-tuck': 'REVERSE TUCK', 'box-autolock': 'AUTO-LOCK BOTTOM', 'box-gable': 'GABLE TOP',
             'box-pillow': 'PILLOW BOX', 'box-sleeve': 'SLEEVE', 'box-display': 'COUNTER DISPLAY',
-            'box-rsc': 'SLOTTED CARTON', 'box-rollend': 'ROLL-END MAILER', 'box-hexagon': 'HEXAGON',
+            'box-rsc': 'SLOTTED CARTON', 'box-hanger': 'HANGER BOX', 'box-pizza': 'PIZZA BOX', 'box-magnetic': 'MAGNETIC CLOSURE', 'box-triangle': 'TRIANGULAR PRISM', 'box-pyramid': 'PYRAMID BOX', 'box-takeaway': 'TAKEAWAY BOX', 'box-envelope': 'ENVELOPE MAILER', 'box-rollend': 'ROLL-END MAILER', 'box-hexagon': 'HEXAGON', 'box-window': 'WINDOW BOX', 'box-doublewall': 'DOUBLE-WALL TRAY', 'box-carrier': 'HANDLE CARRIER', 'box-scoop': 'FRIES SCOOP', 'box-wedge': 'WEDGE CARTON', 'box-tent': 'TABLE TENT',
           };
           if (extraCategory[tpl.id]) category = extraCategory[tpl.id];
 
