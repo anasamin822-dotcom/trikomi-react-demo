@@ -53,29 +53,8 @@ export const extraFlapTemplates: ShapeTemplate[] = [
     path: [
       { type: 'M', x: -0.5, y: 0 },
       { type: 'L', x: 0.5, y: 0 },
-      { type: 'L', x: 0.62, y: 1 },
-      { type: 'L', x: -0.62, y: 1 },
-      { type: 'L', x: -0.5, y: 0 },
-    ],
-  } as ShapeTemplate,
-  {
-    id: 'temp-slope',
-    name: 'Sloped Side',
-    path: [
-      { type: 'M', x: -0.5, y: 0 },
-      { type: 'L', x: 0.5, y: 0 },
-      { type: 'L', x: 0.5, y: 0.36 },
-      { type: 'L', x: -0.5, y: 1 },
-      { type: 'L', x: -0.5, y: 0 },
-    ],
-  } as ShapeTemplate,
-  {
-    id: 'temp-rtri',
-    name: 'Right Triangle Side',
-    path: [
-      { type: 'M', x: -0.5, y: 0 },
-      { type: 'L', x: 0.5, y: 0 },
-      { type: 'L', x: -0.5, y: 1 },
+      { type: 'L', x: 0.56, y: 1 },
+      { type: 'L', x: -0.56, y: 1 },
       { type: 'L', x: -0.5, y: 0 },
     ],
   } as ShapeTemplate,
@@ -191,7 +170,7 @@ export const extraBoxTemplates = [
           top: node('gb-front', 1.5, {
             attachments: {
               top: flap('gb-gum', 0.3, 'temp-gum', { animStart: 0.3, animEnd: 0.55 }),
-              left: node('gb-roof-f', 0.7, { folded: 45, animStart: 0.65, animEnd: 0.85 }),
+              left: node('gb-roof-f', 0.7, { folded: -45, animStart: 0.65, animEnd: 0.85 }),
             },
           }),
         },
@@ -218,60 +197,14 @@ export const extraBoxTemplates = [
     name: 'Pillow Box',
     description: 'Curved pillow-shaped pack with half-moon end closures. Used for apparel, gifts and small retail items.',
     rootNode: root('pw-a', 1.2, 2.2, [0, 0, 0], {
-      top: flap('pw-end-at', 0.5, 'temp-halfmoon', { folded: -60 }),
-      bottom: flap('pw-end-ab', 0.5, 'temp-halfmoon', { folded: -60 }),
+      top: flap('pw-end-at', 0.5, 'temp-halfmoon', { folded: -88 }),
+      bottom: flap('pw-end-ab', 0.5, 'temp-halfmoon', { folded: -88 }),
       right: node('pw-b', 1.2, {
         folded: -170,
         attachments: {
           top: flap('pw-gum', 0.25, 'temp-gum', { folded: -170 }),
-          left: flap('pw-end-bl', 0.5, 'temp-halfmoon', { folded: -60 }),
-          right: flap('pw-end-br', 0.5, 'temp-halfmoon', { folded: -60 }),
-        },
-      }),
-    }),
-  },
-  {
-    id: 'box-sleeve',
-    name: 'Sliding Sleeve',
-    description: 'Open-ended rectangular sleeve that slides over a tray or product. Common for food trays and gift boxes.',
-    rootNode: root('sl-back', 2.2, 0.9, [0, 0, 0], {
-      right: node('sl-right', 1.4, {
-        attachments: {
-          top: node('sl-front', 2.2, {
-            attachments: {
-              top: node('sl-left', 1.4, {
-                attachments: {
-                  top: flap('sl-gum', 0.3, 'temp-gum', { folded: -90 }),
-                },
-              }),
-            },
-          }),
-        },
-      }),
-    }),
-  },
-  {
-    id: 'box-display',
-    name: 'Counter Display Box',
-    description: 'Open tray with a tall back panel for branding. Used on retail counters for small products.',
-    rootNode: root('dp-base', 1.8, 1.2, [90, 0, 0], {
-      bottom: node('dp-front', 0.5),
-      left: node('dp-left', 0.5, {
-        attachments: {
-          left: flap('dp-tab-l1', 0.25, 'temp-sideflap'),
-          right: flap('dp-tab-l2', 0.25, 'temp-sideflap'),
-        },
-      }),
-      right: node('dp-right', 0.5, {
-        attachments: {
-          left: flap('dp-tab-r1', 0.25, 'temp-sideflap'),
-          right: flap('dp-tab-r2', 0.25, 'temp-sideflap'),
-        },
-      }),
-      top: node('dp-back', 2.2, {
-        attachments: {
-          left: flap('dp-wing-l', 0.4, 'temp-sideflap'),
-          right: flap('dp-wing-r', 0.4, 'temp-sideflap'),
+          left: flap('pw-end-bl', 0.5, 'temp-halfmoon', { folded: -88 }),
+          right: flap('pw-end-br', 0.5, 'temp-halfmoon', { folded: -88 }),
         },
       }),
     }),
@@ -531,38 +464,6 @@ export const extraBoxTemplates = [
     }),
   },
   {
-    id: 'box-takeaway',
-    name: 'Takeaway Box (Tapered)',
-    description: 'Food takeaway pail with outward-sloping walls and tab-lock closing flaps. Used for noodles, rice and street food.',
-    rootNode: root('tk-base', 1.6, 1.1, [90, 0, 0], {
-      left: flap('tk-wall-l', 1, 'temp-trapezoid', { folded: -105, animStart: 0, animEnd: 0.4 }),
-      right: flap('tk-wall-r', 1, 'temp-trapezoid', { folded: -105, animStart: 0, animEnd: 0.4 }),
-      bottom: {
-        ...flap('tk-wall-f', 1, 'temp-trapezoid', { folded: -105, animStart: 0, animEnd: 0.4 }),
-        attachments: {
-          top: flap('tk-close-f', 0.55, 'temp-tablock', { folded: -75, animStart: 0.6, animEnd: 0.85 }),
-        },
-      },
-      top: {
-        ...flap('tk-wall-b', 1, 'temp-trapezoid', { folded: -105, animStart: 0, animEnd: 0.4 }),
-        attachments: {
-          top: flap('tk-close-b', 0.55, 'temp-tablock', { folded: -75, animStart: 0.6, animEnd: 0.85 }),
-        },
-      },
-    }),
-  },
-  {
-    id: 'box-envelope',
-    name: 'Envelope Mailer',
-    description: 'Flat envelope-style mailer: body panel with two side flaps, a bottom flap and a closing top flap. Used for documents, apparel and flat items.',
-    rootNode: root('en-body', 2.2, 1.4, [90, 0, 0], {
-      left: flap('en-side-l', 0.9, 'temp-sideflap', { folded: -166, animStart: 0, animEnd: 0.35 }),
-      right: flap('en-side-r', 0.9, 'temp-sideflap', { folded: -166, animStart: 0, animEnd: 0.35 }),
-      bottom: flap('en-bottom', 1, 'temp-tuck', { folded: -171, animStart: 0.35, animEnd: 0.65 }),
-      top: flap('en-closing', 1, 'temp-triangle', { folded: -176, animStart: 0.65, animEnd: 1 }),
-    }),
-  },
-  {
     id: 'box-window',
     name: 'Window Box',
     description: 'Tuck box with a rectangular window cut in the front panel so the product shows through. Used for food, toys and cosmetics.',
@@ -602,77 +503,60 @@ export const extraBoxTemplates = [
     }),
   },
   {
-    id: 'box-doublewall',
-    name: 'Double-Wall Tray',
-    description: 'Tray whose four walls fold over on themselves for a reinforced rim. Used for heavy items, produce and display trays.',
-    rootNode: root('dw-base', 1.6, 1.1, [90, 0, 0], {
-      left: node('dw-wall-l', 0.6, {
-        animStart: 0, animEnd: 0.35,
-        attachments: { top: node('dw-in-l', 0.6, { folded: -178, animStart: 0.4, animEnd: 0.7 }) },
-      }),
-      right: node('dw-wall-r', 0.6, {
-        animStart: 0, animEnd: 0.35,
-        attachments: { top: node('dw-in-r', 0.6, { folded: -178, animStart: 0.4, animEnd: 0.7 }) },
-      }),
-      top: node('dw-wall-b', 0.6, {
-        animStart: 0, animEnd: 0.35,
-        attachments: { top: node('dw-in-b', 0.6, { folded: -178, animStart: 0.4, animEnd: 0.7 }) },
-      }),
-      bottom: node('dw-wall-f', 0.6, {
-        animStart: 0, animEnd: 0.35,
-        attachments: { top: node('dw-in-f', 0.6, { folded: -178, animStart: 0.4, animEnd: 0.7 }) },
-      }),
+    id: 'box-takeaway',
+    name: 'Takeaway Box (Tapered)',
+    description: 'Food takeaway pail with outward-sloping walls and tab-lock closing flaps. Used for noodles, rice and street food.',
+    rootNode: root('tk-base', 1.6, 1.1, [90, 0, 0], {
+      left: flap('tk-wall-l', 1, 'temp-trapezoid', { folded: -97, animStart: 0, animEnd: 0.4 }),
+      right: flap('tk-wall-r', 1, 'temp-trapezoid', { folded: -97, animStart: 0, animEnd: 0.4 }),
+      bottom: {
+        ...flap('tk-wall-f', 1, 'temp-trapezoid', { folded: -97, animStart: 0, animEnd: 0.4 }),
+        attachments: {
+          top: flap('tk-close-f', 0.85, 'temp-tuck', { folded: -80, animStart: 0.6, animEnd: 0.85 }),
+        },
+      },
+      top: {
+        ...flap('tk-wall-b', 1, 'temp-trapezoid', { folded: -97, animStart: 0, animEnd: 0.4 }),
+        attachments: {
+          top: flap('tk-close-b', 0.85, 'temp-tuck', { folded: -80, animStart: 0.6, animEnd: 0.85 }),
+        },
+      },
     }),
   },
   {
     id: 'box-carrier',
-    name: 'Handle Carrier Tray',
-    description: 'Open carry tray with tall end panels and a hand hole. Used for bottles, plants, takeaway drinks and gift hampers.',
+    name: 'Handle Carry Box',
+    description: 'Closed carry box with two lids that meet in the middle and a double-layer hand-hole handle on top. Used for takeaway food, gifts and bakery.',
     rootNode: root('cr-base', 1.6, 1.1, [90, 0, 0], {
-      left: node('cr-end-l', 0.8, {
+      left: node('cr-end-l', 0.8, { animStart: 0, animEnd: 0.4 }),
+      right: node('cr-end-r', 0.8, { animStart: 0, animEnd: 0.4 }),
+      top: node('cr-back', 0.8, {
         animStart: 0, animEnd: 0.4,
-        attachments: { top: node('cr-handle-l', 0.7, { folded: 0, animStart: 0.4, animEnd: 0.5, holes: [{ id: 'cr-hole-l', type: 'euro-hole', x: 0, y: 0.3, width: 0.6, height: 0.2 }] }) },
+        attachments: {
+          top: node('cr-lid-b', 0.55, {
+            folded: -90, animStart: 0.4, animEnd: 0.7,
+            attachments: {
+              top: {
+                ...flap('cr-handle-b', 0.6, 'temp-rounded', { folded: 90, animStart: 0.7, animEnd: 1 }),
+                holes: [{ id: 'cr-hole-b', type: 'euro-hole', x: 0, y: 0.25, width: 0.5, height: 0.2 }],
+              },
+            },
+          }),
+        },
       }),
-      right: node('cr-end-r', 0.8, {
+      bottom: node('cr-front', 0.8, {
         animStart: 0, animEnd: 0.4,
-        attachments: { top: node('cr-handle-r', 0.7, { folded: 0, animStart: 0.4, animEnd: 0.5, holes: [{ id: 'cr-hole-r', type: 'euro-hole', x: 0, y: 0.3, width: 0.6, height: 0.2 }] }) },
-      }),
-      top: node('cr-side-b', 0.5, { animStart: 0, animEnd: 0.4 }),
-      bottom: node('cr-side-f', 0.5, { animStart: 0, animEnd: 0.4 }),
-    }),
-  },
-  {
-    id: 'box-scoop',
-    name: 'Fries Scoop Carton',
-    description: 'Open scoop carton with a tall back and a low sloped front. Used for fries, snacks and street food.',
-    rootNode: root('sc-base', 1.6, 1.1, [90, 0, 0], {
-      left: flap('sc-side-l', 1.4, 'temp-slope', { flipped: true, folded: -90, animStart: 0.35, animEnd: 0.7 }),
-      right: flap('sc-side-r', 1.4, 'temp-slope', { flipped: true, folded: -90, animStart: 0.35, animEnd: 0.7 }),
-      top: node('sc-back', 1.4, { animStart: 0, animEnd: 0.35 }),
-      bottom: node('sc-front', 0.5, { animStart: 0, animEnd: 0.35 }),
-    }),
-  },
-  {
-    id: 'box-wedge',
-    name: 'Wedge Carton (Sandwich / Slice)',
-    description: 'Triangular wedge carton with a sloped lid and open triangle sides. Used for sandwiches, pizza and cake slices.',
-    rootNode: root('wd-base', 1.6, 1.1, [90, 0, 0], {
-      left: flap('wd-side-l', 1, 'temp-rtri', { flipped: true, folded: -90, animStart: 0.35, animEnd: 0.7 }),
-      right: flap('wd-side-r', 1, 'temp-rtri', { flipped: true, folded: -90, animStart: 0.35, animEnd: 0.7 }),
-      top: node('wd-back', 1, {
-        animStart: 0, animEnd: 0.35,
-        attachments: { top: node('wd-slope', 1.49, { folded: -132, animStart: 0.5, animEnd: 1 }) },
-      }),
-    }),
-  },
-  {
-    id: 'box-tent',
-    name: 'Table Tent Display',
-    description: 'A-frame table tent: two leaning panels over a flat base tab. Used for menus, promotions and counter signs.',
-    rootNode: root('tt-base', 1.8, 0.6, [90, 0, 0], {
-      top: node('tt-front', 1.2, {
-        folded: -115, animStart: 0, animEnd: 0.5,
-        attachments: { top: node('tt-back', 1.2, { folded: -130, animStart: 0.5, animEnd: 1 }) },
+        attachments: {
+          top: node('cr-lid-f', 0.55, {
+            folded: -90, animStart: 0.4, animEnd: 0.7,
+            attachments: {
+              top: {
+                ...flap('cr-handle-f', 0.6, 'temp-rounded', { folded: 90, animStart: 0.7, animEnd: 1 }),
+                holes: [{ id: 'cr-hole-f', type: 'euro-hole', x: 0, y: 0.25, width: 0.5, height: 0.2 }],
+              },
+            },
+          }),
+        },
       }),
     }),
   },
